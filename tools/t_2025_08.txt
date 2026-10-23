@@ -1,0 +1,86 @@
+#SHEET 2025_08a | Agosto 2025 (folha 1) | src=2025_08a.jpeg
+480|f|6?|"ou" ao lado|||2º dígito sobrescrito (68 ou 66)
+481|m|1188||||
+482|f|2694||||
+483|m|989||||
+484|f|1312||||
+485|m|1347|Ne|||
+486|m|739||||
+487|m|975||||
+488|f|881||||
+489|f|71||||
+490|f|29||||
+491|f|701||||
+492|m|166|||7.8|
+493|m|17||||
+494|f|412||||
+495|f|103||||
+496|m|1265||||
+497|m|1216||||
+498|m|150|||8.8|
+499|f|74||||
+500|f|402||||
+501|f|24||||
+502|f|313||||
+503|m|75||||
+504|f|1041||||
+505|m|1130||||
+506|f|1040||||
+507|f|1193||||
+508|m|1002||||
+509|f|307||||
+510|m|591|||13.8|
+511|f|345||||
+512|f|994||||
+513|f|1154|||15.8|
+514|f|733||||
+515|f|77||||
+516|f|133||||
+517|f|442||||
+518|f|1124|||17.8|3º dígito sobrescrito (1124)
+519|f|811||||
+520|f|56||||
+521|m|94||||
+522|f|1196||||
+523|f|594||||
+524|f|1090|||20.8|
+525|m|1172||||
+526|m|1131||||
+527|f|777||||
+528|f|697||||
+529|m|81||||
+530|f|978||||
+531|f|920||||
+532|m|1129||||
+533|m|GUACHO|nº do bezerro riscado; morreu; guacho; "PO 143..." (cortado na borda)||25.8|guacho (mãe desconhecida); anotação "PO 143..." cortada — talvez referência a vaca PO 143
+534|m|3?2||||2º dígito sobrescrito (362 ou 302)
+535|f|817||||
+536|f|973|nº do bezerro riscado; morreu|||
+537|f|1156||||último dígito sobrescrito
+538|m|1357|Ne|||
+539|m|997||||
+#EVENTOS
+vaca 563|aborto|aborto|aborto 563
+vaca 1220|aborto|aborto|aborto 1220
+vaca 834|morte de bezerro|pariu e o bezerro morreu|"pariu ... 834 / bez morreu" (palavra entre "pariu" e o número pouco legível)
+vaca 1160 PO|aborto|aborto|aborto 1160 PO (palavra inicial rasurada)
+#SHEET 2025_08b | Agosto 2025 (folha 2) | src=2025_08b.jpeg
+540|m|999|morreu (escrito na col. MES)|||
+541|f|1388|No|||"No" interpretado como Ne (Nelore)
+542|m|613||||
+543|m|735||||
+544|m|746||||
+545|m|685|"morreu 4.11" (escrito na col. MES)|||morte posterior, provavelmente em 04/11
+546|m|69||||
+547|f|480||||
+548|m|1355|Ne|||
+549|f|1224||||
+550|f|1142||||
+551|f|1139||||
+552|m|57||||
+553|m|947||||
+554|f|260||||2º dígito sobrescrito (260)
+555|f|806||||
+556|m|1362|Ne|||
+557|m|592||||
+558|m|1377|Ne; nº do bezerro riscado; morreu|||

@@ -35,7 +35,7 @@
  *      Atualização: Implantar › Gerenciar implantações › lápis › Versão: "Nova versão" › Implantar (a URL não muda).
  */
 const CONFIG = {
-  FOLDER_ID: 'COLE_AQUI_O_ID_DA_PASTA_DO_DRIVE', // pasta do Drive da Itaverá onde fica tudo (PDF, JSON, planilha, base_itavera.json)
+  FOLDER_ID: '15RXuV2L6YFfN01rDFs8Ecr6fEWKYtoKH', // pasta do Drive da Itaverá onde fica tudo (PDF, JSON, planilha, base_itavera.json)
   SHEET_ID: '',            // vazio = a planilha é criada sozinha dentro da pasta na primeira vez (nome abaixo)
   SHEET_NAME: 'Itaverá · Registros de manejo (banco de dados)',
   MAIL_DEFAULT: '',        // e-mail que recebe cada registro (ou Propriedade do script MAIL_DEFAULT)
@@ -79,9 +79,10 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
     const body = JSON.parse(e.postData.contents || '{}');
-    if (body.tipo === 'ping') return json_({ ok: true, mensaje: 'servidor Itaverá pronto (v1.0)' });
+    if (body.tipo === 'ping') return json_({ ok: true, mensaje: 'servidor Itaverá pronto (v1.1)' });
     if (body.tipo === 'pesos') return pesos_(body);
     if (body.tipo === 'base') return base_(body);
+    if (body.tipo === 'base_info') return baseInfo_();
     if (body.tipo === 'respaldo') return respaldo_(body, lock);
     if (body.tipo === 'borrar_respaldo') { lock.waitLock(30000); borrarRespaldo_(planilla_(), String(body.id || '')); return json_({ ok: true, mensaje: 'cópia apagada' }); }
     if (body.tipo === 'recuperar') return recuperar_(body);
@@ -194,7 +195,7 @@ function doPost(e) {
     try { lock.releaseLock(); } catch (x) {}
   }
 }
-function doGet(e) { const ss = planilla_(); return json_({ ok: true, mensaje: 'servidor Itaverá v1.0 (use POST)', planilla: ss.getUrl(), carpeta: DriveApp.getFolderById(CONFIG.FOLDER_ID).getUrl() }); }
+function doGet(e) { const ss = planilla_(); return json_({ ok: true, mensaje: 'servidor Itaverá v1.1 (use POST)', planilla: ss.getUrl(), carpeta: DriveApp.getFolderById(CONFIG.FOLDER_ID).getUrl() }); }
 
 /* ===================== eventos por animal (uma linha por animal e por registro) ===================== */
 function eventosDe_(r, version, esBorrador, ahora) {
@@ -206,7 +207,7 @@ function eventosDe_(r, version, esBorrador, ahora) {
       out.push(Object.assign({}, base, { nro: d.nro_cria || '', animal_id: d.cria_id || '', anca: d.nro_cria || '', brinco: d.nro_boton_cria || '', categoria: d.sexo_cria === 'F' ? 'Bezerra' : 'Bezerro', evento: 'nasceu', detalle: 'mãe ' + (m.nro || ''), cria_id: d.cria_id || '', madre: m.nro || '', sexo: d.sexo_cria || '', raca: d.raca_cria || '', en_base: 'novo' })); break; }
     case 'mortalidad': { if (d.tipo_morte === 'natimorto') out.push(ref(d.madre || { nro: d.nro_boton }, { evento: 'natimorto', detalle: d.causa_probable || '', causa: d.causa_probable || '' })); else out.push(ref(d.animal || { nro: d.nro_boton }, { evento: 'morreu', detalle: d.causa_probable || '', causa: d.causa_probable || '' })); break; }
     case 'enfermidade': (d.animales || []).forEach(x => out.push(ref(x, { evento: 'enfermidade', enfermidade: d.tipo_enfermidade || '', detalle: d.tipo_enfermidade || '' }))); break;
-    case 'medicamento': (d.aplicaciones || []).forEach(p => out.push(ref({ nro: p.brinco, animal_id: p.animal_id, anca: p.anca, brinco: p.brinco_rfid }, { evento: 'medicamento', medicamento: p.medicamento || '', detalle: (p.medicamento || '') + ' ' + p.dosis + ' ' + (p.unidad || '') }))); break;
+    case 'medicamento': (d.aplicaciones || []).forEach(p => out.push(ref({ nro: p.brinco, animal_id: p.animal_id, anca: p.anca, brinco: p.brinco_rfid }, { evento: 'medicamento', medicamento: p.medicamento || '', enfermidade: d.enfermidade || '', detalle: (d.enfermidade ? d.enfermidade + ': ' : '') + (p.medicamento || '') + ' ' + p.dosis + ' ' + (p.unidad || '') }))); break;
     case 'transf_pasto': (d.animales || []).forEach(x => out.push(ref(x, { evento: 'mudou de pasto', lote: d.lote || '', pasto: d.pasto_origen || '', pasto_destino: d.pasto_destino || '', detalle: d.pasto_origen + ' → ' + d.pasto_destino, peso_kg: d.peso_estimado_kg != null ? d.peso_estimado_kg : '', peso_fuente: d.peso_estimado_kg != null ? 'estimado' : '' }))); if (!(d.animales || []).length) out.push(Object.assign({}, base, { nro: '(lote ' + (d.lote || '') + ')', evento: 'mudou de pasto', lote: d.lote || '', pasto: d.pasto_origen || '', pasto_destino: d.pasto_destino || '', detalle: (d.cabecas || '') + ' cab.' })); break;
     case 'transf_lote': (d.animales || []).forEach(x => out.push(ref(x, { evento: 'mudou de lote', lote: x.lote_anterior || d.lote_origen || '', lote_destino: d.lote_destino || '', detalle: (x.lote_anterior || d.lote_origen || '') + ' → ' + (d.lote_destino || ''), peso_kg: d.peso_estimado_kg != null ? d.peso_estimado_kg : '', peso_fuente: 'estimado' }))); break;
     case 'reprodutivo': (d.filas || []).forEach(f => out.push(ref(f, d.protocolo === 'iatf' ? { evento: 'IATF', touro: f.touro || '', detalle: 'touro ' + (f.touro || '') } : { evento: 'diagnóstico', resultado: f.resultado || '', detalle: f.resultado === 'prenhe' ? 'PRENHE' : 'vazia' }))); break;
@@ -215,6 +216,7 @@ function eventosDe_(r, version, esBorrador, ahora) {
     case 'auditoria': { (d.lotes || []).forEach(L => { L.lidos.forEach(x => out.push(ref(x, { evento: 'conferido', lote: L.lote, pasto: L.pasto || '', detalle: d.vacina ? 'vacina ' + d.vacina : '' }))); L.faltantes.forEach(x => out.push(ref(x, { evento: 'faltou', lote: L.lote, detalle: 'não lido em ' + L.lote }))); L.extras.forEach(x => out.push(ref(x, { evento: 'lido em outro lote', lote: x.lote_base || '', lote_destino: L.lote, detalle: 'base: ' + (x.lote_base || 'sem lote') + ' · lido em ' + L.lote }))); L.novos.forEach(x => out.push(ref(x, { evento: 'novo (auditoria)', lote_destino: L.lote, en_base: 'novo' }))); });
       (d.movimentos || []).forEach(m => out.push(ref(m, { evento: 'purgatório → lote', lote: m.de || '', lote_destino: m.para || '', detalle: m.motivo || '' }))); (d.nao_encontrados || []).forEach(m => out.push(ref(m, { evento: 'não encontrado', lote: m.de || '' }))); break; }
     case 'desmama': (d.pares || []).forEach(p => { if (p.bezerro) out.push(ref(p.bezerro, { evento: 'desmamado', peso_kg: p.peso_kg != null ? p.peso_kg : '', peso_fuente: p.peso_kg != null ? 'bascula' : '', madre: p.vaca ? p.vaca.nro : '' })); if (p.vaca) out.push(ref(p.vaca, { evento: 'desmama (vaca)', score: p.score != null ? p.score : '', detalle: 'bezerro ' + (p.bezerro ? p.bezerro.nro : '') })); }); break;
+    case 'brincagem': (d.itens || []).forEach(it => out.push(ref({ nro: it.nro, animal_id: it.animal_id, anca: it.anca, brinco: it.brinco_novo, cat: it.cat }, { evento: 'brincagem SIAP', lote: it.lote || '', detalle: (it.brinco_anterior ? it.brinco_anterior + ' → ' : 'novo: ') + it.brinco_novo }))); break;
     case 'descarte': out.push(ref(d.animal || {}, { evento: 'decisão', resultado: d.decisao || '', detalle: (d.decisao === 'descartar' ? 'DESCARTAR' : 'manter') + (d.motivo ? ' · ' + d.motivo : '') })); break;
   }
   return out;
@@ -267,6 +269,8 @@ function claveEstancia_(clave) { const k = 'fazenda'; if (bloqueado_(k)) return 
 
 /* ===================== base de animais para o app ===================== */
 // Lê base_itavera.json da pasta do Drive (o arquivo mais novo com esse nome) e devolve ao app. Sem senha: só lê.
+// data do base_itavera.json no Drive: o app compara com a sua e baixa a base nova sozinho
+function baseInfo_() { try { const f = archivo_(DriveApp.getFolderById(CONFIG.FOLDER_ID), 'base_itavera.json'); if (!f) return json_({ ok: false, error: 'sem base no Drive' }); return json_({ ok: true, atualizado: f.getLastUpdated().toISOString(), tamanho_kb: Math.round(f.getSize() / 1024) }); } catch (e) { return json_({ ok: false, error: String(e) }); } }
 function base_(body) { try { const f = archivo_(DriveApp.getFolderById(CONFIG.FOLDER_ID), 'base_itavera.json'); if (!f) return json_({ ok: false, error: 'não há base_itavera.json na pasta do Drive' }); const b = JSON.parse(f.getBlob().getDataAsString('UTF-8')); b.gerado_em = b.gerado_em || Utilities.formatDate(f.getLastUpdated(), CONFIG.TZ, 'yyyy-MM-dd HH:mm'); return json_({ ok: true, base: b, atualizado: f.getLastUpdated().toISOString() }); } catch (e) { return json_({ ok: false, error: String(e) }); } }
 function archivo_(carpeta, nombre) { const it = carpeta.getFilesByName(nombre); let best = null; while (it.hasNext()) { const f = it.next(); if (!best || f.getLastUpdated() > best.getLastUpdated()) best = f; } return best; }
 

@@ -1,0 +1,89 @@
+#SHEET 2025_09a | Setembro 2025 (folha 1) | src=2025_09a.jpeg
+559|m|2621||||
+560|f|340||||
+561|f|778||||
+562|m|650||||
+563|f|574||||último dígito sobrescrito (574 ou 575)
+564|m|1125||||
+565|m|323||||
+566|m|878|||5.9|
+567|m|794||||
+568|f|1143|Ne|||
+569|f|1366||||
+570|f|361||||
+571|m|1079||||
+572|f|671|morreu (escrito na col. MES)|||
+573|m|359|||8.9|
+574|f|1380|Ne|||
+575|f|1348|Ne|||
+576|m|1116||||
+577|f|1367|Ne|||
+578|m|1384|Ne|||
+579|m|614||||
+580|m|1369|Ne|||
+581|f|1352|No|||"No" interpretado como Ne (Nelore)
+582|f|1360|Ne; nº do bezerro riscado; morreu|||
+583|f|880||||
+584|m|1105||||
+585|f|1014||||
+586|f|225||||
+587|f|1121|nº do bezerro riscado; "mo" (morreu)|||
+588|m|1177||||nº 588 sobrescrito
+589|m|271||||
+590|f|1181||||
+591|m|370||||
+592|f|603||||
+593|f|917||||
+594|f|702|||17.9|nº 594 sobrescrito
+595|f|1073||||2º dígito pouco nítido (1073 / 1023)
+596|m|860|"?" ao lado|||nº da vaca com "?" na folha
+597|f|924||||
+598|f|874||||
+599|m|45|nº da vaca circulado; "morreu ma..." (cortado na borda — talvez "morreu mãe")||19.9|conferir se a vaca 45 morreu
+600|f|1393|Ne|||
+601|m|1205||||
+602|f|1238||||
+603|m|1359|Ne|||
+604|f|732||||
+605|m|347||||
+606|f|1099||||
+607|m|1081||||
+608|f|1358|Ne||26.9|
+609|m|840||||
+610|m|1136||||
+611|m|1035||||
+612|m|990||||
+613|m|690||||
+614|m|580||||
+615|m|1057||||
+616|m|984||||
+617|m|1145||||
+618|m|628||||
+#SHEET 2025_09b | Setembro 2025 (folha 2) | src=2025_09b.jpeg
+#NOTA_FOLHA Abaixo do 640 há três linhas totalmente rabiscadas (641-643?) — anuladas na própria folha, não transcritas; a numeração de outubro recomeça em 641
+619|f|142||||
+620|f|1295||||
+621|f|1296||||
+622|m|1108||||
+623|f|1289|Ne|||
+624|m|11?4||||3º dígito sobrescrito (1164 ou 1104)
+625|m|1062|||2?.9|marcador sobrescrito (26.9 ou 28.9)
+626|m|1169||||
+627|f|1375|Ne|||
+628|f|1260||||
+629|f|1313||||
+630|f|524||||
+631|m|713||||
+632|f|829||||
+633|m|2?5||||2º dígito sobrescrito (215, 245 ou 275)
+634|f|693||||
+635|f|195||||
+636|m|139|puro|||sexo sobrescrito (m)
+637|f|1387|Ne|||
+638|m|1353|Ne|||
+639|m|1390|Ne|||
+640|f|559||||
+#EVENTOS
+vaca 162 PO|aborto|aborto → descarte|aborto vaca 162 PO -> descarte
+vaca 1050|natimorto|natimorto (lançado no mês de outubro, "leite")|(natimorto vaca 1050 -> mês outubro, leite) — repetido na folha de out/2025 como "já anotado"
+vaca 1379|aborto|aborto|aborto vaca 1379

@@ -1,0 +1,126 @@
+#SHEET 2026_07a | Julho 2026 (folha 1) | src=2026_07a.jpeg
+368|m|1025||||
+369|f|102||||
+370|m|1041||||
+371|f|1419||||
+372|m|684||||
+373|f|1091||||
+374|f|1406||||
+375|f|964|||6.7|
+376|f|1325||||
+377|m|320||||
+378|m|1220||||
+379|m|1420||||
+380|m|1383||||
+381|m|2718||||
+382|f|1417||||
+383|m|307||||
+384|f|949||||
+385|m|1?8|PO||9.7|2º dígito sobrescrito (158 ou 168)
+386|f|1281||||
+387|m|1095||||
+388|f|1137||||
+389|m|1299||||
+390|m|205||||
+391|f|534||||
+392|m|1174||||
+393|m|1065||||
+394|f|428||||
+395|m|17||||
+396|f|1436||||
+397|f|536||||
+398|f|909||||
+399|f|556||||
+400|f|978||||
+401|m|263||||
+402|f|354||||
+403|f|288||||
+404|m|697||||
+405|f|66||||
+406|m|77||||
+407|m|971||||
+408|f|224||||
+409|f|69||||
+410|f|1042||||
+411|m|1318||||
+412|m|1416||||
+413|f|817||||
+414|f|1421||||
+415|?|GUACHO|nº do bezerro riscado; morreu; sexo riscado; guacho; anotação azul "colocar natimorto"(?)|||registro anulado na folha — bezerro guacho que morreu; sexo ilegível (riscado)
+416|f|1441|||15.7|
+417|m|686||||
+418|m|220||||
+419|m|260||||
+420|f|1159||||
+421|m|1319||||
+422|m|844|nº do bezerro riscado; morreu|||
+423|m|442||||
+424|f|2468||||
+425|m|166||||
+426|m|432||||
+427|m|56||||
+#SHEET 2026_07b | Julho 2026 (folha 2) | src=2026_07b.jpeg
+#NOTA_FOLHA Linhas 488-490 escritas fora da grade, abaixo da tabela. O nº 477 está escrito "777" na folha (erro de escrita — tratado como 477)
+428|m|74|||15.7|
+429|f|402||||
+430|f|1193||||
+431|f|1347||||
+432|m|928||||
+433|f|1088||||
+434|m|533||||nº 434 sobrescrito
+435|f|71||||
+436|f|115|PO|||
+437|m|1?9|PO|||2º dígito sobrescrito (169 por cima de 159?)
+438|m|733||||
+439|m|1399||||
+440|f|1410||||
+441|f|1431||||
+442|f|1408||||
+443|f|1426||||
+444|f|1362|vaca escrita como "brinco 4383 = 1362"||27.?|registrado nº de manejo 1362; brinco 4383; marcador "27" cortado
+445|m|1131||||último dígito pouco nítido (1131)
+446|f|150||||
+447|f|1255||||
+448|m|896||||
+449|f|745||||
+450|f|60||||
+451|m|1430|||23.7|
+452|m|811||||
+453|f|812||||
+454|m|613||||
+455|m|1146||||último dígito sobrescrito (1146 ou 1145)
+456|f|492||||
+457|m|469||||
+458|f|782|"morr(eu)" escrito na col. MES|||
+459|f|193||||
+460|f|1046||||
+461|f|1113||||
+462|f|920||||
+463|f|110||||
+464|f|987||||1º dígito reforçado (987)
+465|f|1407||||
+466|f|277|||25.6?|marcador "25.6"/"25.7" — lido 25.7
+467|f|781||||
+468|m|341||||
+469|f|146||||
+470|f|1312||||
+471|m|464||||
+472|f|1159|vaca escrita como "5451 = 1159 puro"|||registrado nº de manejo 1159 (puro); brinco 5451
+473|f|GUACHO|guacho puro; "143" escrito ao lado|||guacho (mãe desconhecida) — "143" pode ser referência à vaca PO 143 (ver também ago/2025 nº 533)
+474|m|2694||||
+475|f|814||||
+476|f|84||||
+477|f|997|nº escrito "777" na folha|||
+478|f|718||||1º dígito com traçado ambíguo: 7 ou 2 (718 ou 218)
+479|f|1442||||
+480|f|1409||||
+481|f|161|PO|||
+482|f|1141||||
+483|m|565||||
+484|m|591||||
+485|m|806||||
+486|m|910||||
+487|m|1445||||
+488|f|455|escrito fora da grade|||
+489|m|1129|escrito fora da grade|||
+490|f|389|escrito fora da grade|||

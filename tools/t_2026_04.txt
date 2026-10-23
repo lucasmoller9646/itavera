@@ -1,0 +1,47 @@
+#SHEET 2026_04 | Abril 2026 | src=2026_04.jpeg
+#NOTA_FOLHA Linha do 189 aparece como referência: "(189 anotado mês 3) m 1382 Ne" — já lançado na folha de março; não é novo nascimento
+#NOTA_FOLHA Pequeno "x" na margem esquerda dos nºs 188, 194, 195, 201, 202, 207, 212 e 213 — todos de vaca PO/pura (marca de controle dos puros)
+182|f|419||||
+183|m|383|Ne|ponto||2º dígito sobrescrito (383)
+184|m|1056|Ne||1.?|marcador cortado na foto
+185|m|319||||
+186|f|301||||
+187|f|943||||
+188|m|135|P.O.; marca "x"|||
+190|m|645||||
+191|m|1201||||
+192|f|706||||
+193|f|35|vaca escrita como "4781 brinco = 35" (brinco 4781 = vaca 35)|||registrado o nº de manejo 35; brinco 4781
+194|f|152|puro; marca "x"||10.4|
+195|m|112|puro; marca "x"||17.4|
+196|m|1339|Ne|||
+197|m|755||||
+198|f|843||||
+199|m|873||||
+200|m|169||||
+201|m|154|puro; marca "x"|||
+202|m|144|puro; marca "x"|||último dígito sobrescrito (144)
+203|f|1297|||22.4|
+204|f|1016||||
+205|m|775||||
+206|m|597||||
+207|f|148|pura; marca "x"|||
+208|f|859|||23.4|
+209|m|395||||
+210|m|2726||||
+211|f|423||||
+212|f|1158|puro; marca "x"|||
+213|f|159|puro; marca "x"|||
+214|m|61||||
+215|f|207||||
+216|m|2663|sexo corrigido: "f" riscado, "m" escrito na col. MES|||
+217|m|278||||
+218|m|1361|Ne|||
+219|m|833||||
+220|f|321||||
+221|f|800||||
+222|f|953||||
+223|f|427||||
+224|f|586||||
+#EVENTOS
+vaca 1433|aborto|aborto|aborto 1433

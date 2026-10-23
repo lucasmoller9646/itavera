@@ -1,0 +1,69 @@
+#SHEET 2026_09 | Setembro 2026 | src=2026_09.jpeg
+#NOTA_FOLHA Na coluna direita (638-672) o sexo foi escrito na coluna MES. Linhas 668-672 escritas fora da grade. Anotação "26.9 nos vacunos(?)" ao lado do 651 — leitura incerta
+608|m|103||||
+609|f|874|Ne|||
+610|m|139?|Ne; ":" ao lado|||nº da vaca sobrescrito (1399, 1390 ou 1398) — conferir
+611|m|1255||||
+612|m|1162|||5.9|
+613|m|1145|Ne|||
+614|m|1358|Ne|||
+615|m|1181|Ne|||
+616|m|142|Ne|||
+617|f|834||||
+618|m|1169|Ne|||
+619|m|1177|Ne||9.9|
+620|m|1?38|marca rabiscada ao lado|||2º dígito sobrescrito (1238 ou 1338) — conferir
+621|f|37||||
+622|m|1093||||
+623|f|993|||11.9|
+624|f|1099||||
+625|f|1329|||13.9|
+626|f|1124||||
+627|m|480||||
+628|m|671|||15.9|
+629|m|1330||||
+630|f|999|nº do bezerro riscado; morreu|||
+631|m|1414||||
+632|m|852||||
+633|m|1472|||18.9|
+634|m|1185||||nº 634 sobrescrito
+635|m|651||||
+636|m|1427|"?" ao lado|||nº da vaca com "?" na folha
+637|m|1233||||
+638|f|940||||
+639|m|1491||||
+640|m|1453||||nº 640 sobrescrito
+641|f|1458||||
+642|m|603||||
+643|m|1478|marca ao lado|||
+644|m|1483||||
+645|m|1495|||24.9|
+646|m|1500||||
+647|f|1449||||
+648|f|702||||
+649|f|1450||||
+650|f|1468||||
+651|m|1296|anotação ao lado: "26.9 nos vacunos(?)"||26.9|
+652|f|1455||||
+653|m|1497|nº do bezerro riscado (sem anotação)|||nº riscado sem motivo escrito — conferir (morte?)
+654|m|1474||||
+655|f|1460||||
+656|m|592||||
+657|f|1454||||
+658|f|1467||||
+659|f|1373|Ne||28.9|
+660|f|1026|Ne|||
+661|m|140|marca rabiscada na col. raça|||
+662|m|100|Ne|||
+663|f|1221|Ne|||
+664|m|1463||||
+665|m|1475||||
+666|m|118|Ne|||
+667|f|508|Ne|||
+668|f|86|escrito fora da grade|||
+669|f|1498|escrito fora da grade|||
+670|f|1354|Ne; escrito fora da grade|||
+671|f|1451|escrito fora da grade|||
+672|f|1403|N; escrito fora da grade; rabisco ao lado|||1º dígito rabiscado (1403 ou 403)
+#EVENTOS
+vaca 887|aborto|aborto|aborto 887 (dígito do meio sobrescrito: 887 ou 837)

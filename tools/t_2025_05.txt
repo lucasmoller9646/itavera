@@ -1,0 +1,63 @@
+#SHEET 2025_05 | Maio 2025 | src=2025_05.jpeg
+#NOTA_FOLHA Pé da folha: "10 f / 20 m" (contagem sem identificação; "20" sobrescrito)
+#NOTA_FOLHA Linhas 252-254, 263, 270, 276-278 têm "ok" na margem esquerda e um ponto na coluna MES
+249|m|427||||
+250|f|1344||||
+251|m|03||||
+252|f|153|PO; "ok" na margem|||
+253|m|135|PO; "ok" na margem|||
+254|m|05|PO; "ok" na margem||8.5|
+255|f|432||||
+256|m|474||||
+257|m|1318|Ne|||
+258|m|187|||10.5|
+259|m|463||||
+260|m|206||||
+261|m|63|nº do bezerro circulado; morreu|||
+262|m|375||||
+263|f|144|PO; "ok" na margem|||
+264|f|155|PO; nº do bezerro circulado; morreu|||
+265|f|1150|PO; nº do bezerro circulado; morreu|||
+266|f|525|||12.5|
+267|m|389||||
+268|m|873||||
+269|f|763||||
+270|m|831|Ne; Leite; nº do bezerro circulado; "ok" na margem||14.5|
+271|m|846||||
+272|f|1153||||
+273|m|1042||||
+274|m|1328|Ne||16.5|
+275|m|383||||
+276|m|1158|puro; "ok" na margem||9.5?|marcador lido "9.5" — fora da ordem cronológica (provável 19.5)
+277|f|152|puro; "ok" na margem|||
+278|m|33|puro; "ok" na margem|||
+279|m|321 / 775|LINHA RISCADA: nº 279 riscado; "foi tatuado"(?) escrito sobre a linha; vaca "321" escrito sobre "775"; "?"|||registro anulado na folha — ver Jun/2025 nº 321 (vaca 321, "já contado")
+280|f|405||||
+281|m|1303||||últimos dígitos reforçados/sobrescritos (1303)
+282|m|1056||||
+283|f|782||||
+284|m|492|"macho ..." (anotação)|||sexo sobrescrito (m sobre f?) — anotação confirma macho
+285|m|464|||20.5|
+286|f|715||||
+287|m|800||||
+288|m|2601||||
+289|m|814||||
+290|f|395||||
+291|f|1223|||23.5|
+292|f|907||||
+293|f|1323|Ne|||
+294|m|859|sexo borrado na col. SEXO; "m" escrito na col. MES|||
+295|f|993||||
+296|f|536|||28.5|
+297|m|904||||dígito do meio borrado (9_4)
+298|m|36||||
+299|m|1011||||
+300|m|04||||
+301|f|723||||
+302|m|360||||
+303|m|1185||||
+304|f|423||||
+305|f|833||||
+306|m|687||||
+307|m|708||||
+308|f|378||||

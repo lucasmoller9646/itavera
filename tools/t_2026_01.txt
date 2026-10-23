@@ -1,0 +1,67 @@
+#SHEET 2026_01 | Janeiro 2026 | src=2026_01.jpeg
+#NOTA_FOLHA Numeração reinicia em 01 em 2026. Traço horizontal sob a linha 24 com anotação vertical na margem: "nacimientos lançados SENACSA" (leitura provável) — indica que os nascimentos até o nº 24 foram declarados ao SENACSA
+#NOTA_FOLHA Linhas 61-64 escritas fora da grade, abaixo da tabela
+01|m|391||||
+02|m|42||||
+03|m|923||||
+04|f|186||||
+05|m|1051||||
+06|f|294||||
+07|m|240||||
+08|m|805||||
+09|m|1182||||
+10|f|256||||
+11|m|1084|morreu (escrito na col. MES)|||
+12|m|703||||
+13|f|317||||
+14|m|977||||
+15|f|467||||
+16|m|1152|número rabiscado ao lado da vaca (anulado)||10.1|
+17|m|1189||||
+18|f|648||||
+19|f|1283||||
+20|f|1087|||14.1|
+21|m|384||||
+22|m|234||||
+23|f|823||||
+24|f|640|traço "lançado SENACSA" abaixo desta linha|||
+25|f|333||||
+26|f|1030||||
+27|f|1363|Ne|||
+28|m|25?|nota pequena ao lado ("mão ... estável"? — ilegível)|||nº da vaca rabiscado/sobrescrito (250, 259 ou 253) — conferir
+29|m|136||||
+30|f|2266||||1º dígito sobrescrito (266 ou 2266) — lista RFID confirma 2266 (parto jan/2026)
+31|m|1349|Ne||19.1|
+32|f|849||||
+33|m|954||||
+34|f|257||||
+35|m|273||||
+36|m|34||||
+37|f|1184||||
+38|f|1266||||
+39|f|638||||
+40|f|512||||
+41|f|242||||
+42|f|25|PO; colchete agrupando 42-44|||
+43|f|151|PO; chave "} PO" abrangendo 43-44|||
+44|m|151|vaca em branco na folha; chave "} PO" junto com o 43 → provável gêmeo do 43 (vaca 151 PO)|||vaca INFERIDA pela chave (gêmeos da 151 PO) — confirmar
+45|f|1186|||23.1|
+46|m|1115||||
+47|f|754||||
+48|f|996|||26.1|
+49|m|818||||
+50|f|485||||
+51|f|847||||
+52|f|1120|Ne|||
+53|f|123||||
+54|m|158||||
+55|m|1304||||
+56|f|619||||
+57|f|154||||
+58|f|797||||
+59|f|50|N pint (Nelore pintado?)|||
+60|f|145|N pint (Nelore pintado?)|||
+61|m|888|escrito fora da grade|||
+62|f|791|escrito fora da grade|||
+63|f|403|escrito fora da grade|||
+64|f|70|PO; escrito fora da grade|||vaca "70 PO" (lido 70PO)

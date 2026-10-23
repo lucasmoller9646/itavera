@@ -1,0 +1,63 @@
+#SHEET 2026_02 | Fevereiro 2026 | src=2026_02.jpeg
+#NOTA_FOLHA Rodapé: coluna esquerda (65-94) "14 f + 16 m, −1 morreu"; coluna direita (95-122) "18 f 10 m" — conferem com a transcrição
+#NOTA_FOLHA Ao lado de vários "Ne" há um "p" a lápis claro e, nas linhas 66, 68 e na chave 96-101, a palavra "pint" — provável "Nelore pintado"
+65|f|951||||
+66|m|835|Ne pint|||
+67|f|1280|||10.2|
+68|f|530|Ne pint|||
+69|m|1381|Ne|||
+70|f|25||||
+71|m|243||||
+72|f|961|||12.2|
+73|f|149||||
+74|m|1234|||15.2|
+75|m|276|Ne p; nº do bezerro riscado; morreu|||nº da vaca sobrescrito (276)
+76|f|85?|Ne p|||nº da vaca sobrescrito (851, 858 ou 841) — conferir
+77|m|738|Ne p|||
+78|m|882|Ne p|||
+79|m|1206||||
+80|f|810||||
+81|f|178|Ne p|||
+82|f|116|PO; nº do bezerro circulado (sem anotação)||18.2|motivo do círculo não anotado
+83|m|111||||
+84|m|1253||||
+85|m|1256|Ne p|||
+86|m|2602||||
+87|m|1106||||
+88|m|906||||
+89|f|799|Ne p|||
+90|f|555||||
+91|m|264|Ne p|||
+92|f|06|Ne p|||
+93|m|1128||||
+94|f|1376|Ne|||
+95|m|589||||
+96|m|163|Ne; chave "pint" (96-101)|||
+97|f|392|Ne; chave "pint" (96-101)|||
+98|f|2203|Ne; chave "pint" (96-101)|||
+99|f|2240|Ne; chave "pint" (96-101)|||
+100|f|1096|Ne; chave "pint" (96-101)|||
+101|f|92|Ne; chave "pint" (96-101)|||
+102|f|1229||||
+103|f|2637||||
+104|f|2676||||
+105|f|710|Ne p|||
+106|f|941||||
+107|f|1132|Ne p|||
+108|m|572||||
+109|f|682|||2?.2|marcador rabiscado (lido 2?.2)
+110|m|280||||
+111|f|211||||
+112|f|666||||
+113|m|14||||
+114|f|1167|Ne p|||
+115|m|552|||28.2|
+116|m|246||||
+117|m|581|Ne p|||
+118|f|453||||
+119|m|314||||
+120|f|396||||
+121|m|60?||||último dígito sobrescrito (606 ou 600)
+122|f|948||||
+#EVENTOS
+vaca 991|natimorto|natimorto, bezerro aleijado|991 natimorto (bezerro aleijado)

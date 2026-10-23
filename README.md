@@ -1,15 +1,41 @@
-# Manejo e rastreabilidade · Fazenda Itaverá — versão 1.1
+# Manejo e rastreabilidade · Estancia Itavera — versão 1.2
 
 App de celular (PWA, funciona sem sinal) para o registro de manejo e a rastreabilidade da Fazenda Itaverá.
 É uma **duplicata do "Registro de manejo" da Rural Bioenergía (v3.11)** adaptada para a Itaverá — outro grupo
 econômico: pasta do Drive, planilha, senhas, e-mail e base de animais próprios, sem nada em comum com a Ypoti.
 
+## Novidades da versão 1.2
+
+- **Servidor e pasta já configurados**: URL `/exec` embutida no app (`DEFAULT_ENDPOINT`) e `FOLDER_ID` no servidor. A URL também
+  está em `config.json`: trocar ali (no GitHub) muda o servidor de todos os celulares, sem reinstalar.
+- **Atualização sozinha**: a cada abertura (e a cada 15 min) o app lê `version.json` no GitHub; se o build mudou, a versão nova entra
+  ao voltar à tela inicial (sem perder rascunhos nem sessões). O `sw.js` busca o `index.html` na rede primeiro. A base de animais nova
+  que se sobe no Drive é baixada sozinha (o servidor informa a data do `base_itavera.json`). Servidor: basta *Gerenciar implantações ›
+  Nova versão* — a URL não muda.
+- **Cópia contínua na nuvem**: rascunhos e registros não publicados sobem no máximo 10–20 s depois de cada mudança; as sessões em
+  andamento (auditoria, desmama, brincagem) também. *Recuperar da nuvem* traz as sessões de volta num telefone novo.
+- **Quem registra** definido em Configuração não é mais perguntado (aparece "Registra: Lucas · trocar").
+- **Sem zoom** de pinça nem de duplo toque no app; o mapa da mortandade tem pinça própria. **Pino fixo** no centro: move-se o mapa.
+- **Ícone** da tela inicial com o emblema da Estancia Itavera.
+- **Vacinação e auditoria**: vacina escolhida numa lista — Aftosa 1 (Jan/Fev, todo o rebanho), Aftosa 2 (Abr/Mai, só terneiros e
+  desmamantes), Brucelose 2 (Abr/Mai, só desmamantes fêmeas e terneiras) ou outra. Quem não é da categoria é contado mas marcado
+  "não vacinar". **Sugestões enquanto se digita** (primeiro os do lote, depois os de outros lotes) e **botão OK** ao lado do campo.
+- **Brincagem SIAP** (módulo novo): nº do animal com busca ativa + parte fixa e parte variável do brinco; o app confere o número final
+  (15 dígitos, código 600/9xx, não repetido na base nem na sessão). Carga massiva pelo CSV da Tru-Test (VID + EID).
+- **Medicamento por enfermidade**: primeiro a enfermidade (protocolo de recria 15/05/26 + orientações técnicas de bezerros e vacas,
+  ou outra), depois o peso estimado: o app sugere os produtos e calcula as doses; confirma-se a lista, escolhem-se os animais, foto
+  opcional. A carga em massa (planilha) continua.
+- **Guia da Fazenda** (módulo novo): mapa dos 34 pastos pintado pela lotação hoje e pela média de 12 meses (anualizada quando há menos
+  dados): azul sem animais, vermelho < 0,7 UA/ha, amarelo 0,7–1,0, verde 1,0–1,4, verde escuro ≥ 1,4. Um toque: lote, cabeças, UA/ha;
+  dois toques: gráfico do histórico. Relatório PDF (mapas, tabela colorida, gráfico mensal, faixas, movimentos) + Excel.
+
 ## O que tem nesta pasta
 
 | Arquivo | O que é |
 |---|---|
-| `index.html` | O app inteiro (um arquivo só, 1,6 MB): interface, bibliotecas (PDF, QR, Excel, mapa) e a **base de animais embutida**. |
-| `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png` | Para instalar na tela inicial e abrir sem sinal. |
+| `index.html` | O app inteiro (um arquivo só, 1,7 MB): interface, bibliotecas (PDF, QR, Excel, mapa) e a **base de animais embutida**. |
+| `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Para instalar na tela inicial e abrir sem sinal. |
+| `version.json`, `config.json` | Gerados pelo montador: o build atual (atualização automática) e a URL do servidor (editável no GitHub). |
 | `base_itavera.json` | A base de animais, lotes e **pastos (34, com hectares e polígonos do GeoPDF)** — a mesma que vai embutida. Suba na pasta do Drive para o app poder atualizá-la pelo servidor. |
 | `servidor_apps_script.gs` | O servidor (Google Apps Script): recebe os registros, guarda no Drive e na planilha, manda e-mail, guarda cópias de segurança. |
 | `IMPLANTACAO.md`, `.gitignore` | Passo a passo da implantação (Drive, Apps Script, GitHub Pages, celulares) e o que nunca vai para o repositório. |

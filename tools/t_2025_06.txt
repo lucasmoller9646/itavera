@@ -1,0 +1,93 @@
+#SHEET 2025_06a | Junho 2025 | src=2025_06a.jpeg
+#NOTA_FOLHA Título "Maio 2025" riscado/sobreposto por "Junho 25". Linhas 309-321 têm "5" na coluna MES (nascidos em maio, lançados na folha de junho)
+#NOTA_FOLHA Chave azul nas linhas 309-312: "sem brincal ⇒ mês 6 junho"; chave nas linhas 313-318: "junto mês 5 brincado 186" (transcrição literal, sentido a confirmar)
+#NOTA_FOLHA Linha azul sob a linha 321 com a anotação "já contado"
+309|f|98|chave azul: "sem brincal ⇒ mês 6 junho"|5||
+310|f|315|chave azul: "sem brincal ⇒ mês 6 junho"|5||
+311|m|479|chave azul: "sem brincal ⇒ mês 6 junho"|5||
+312|f|376|chave azul: "sem brincal ⇒ mês 6 junho"|5||
+313|m|306|chave: "junto mês 5 brincado 186"|5|8.?|marcador de data cortado na foto (só "8." visível)
+314|f|263|chave: "junto mês 5 brincado 186"|5||
+315|m|488|chave: "junto mês 5 brincado 186"|5||
+316|m|533|chave: "junto mês 5 brincado 186"; ponto vermelho|5||
+317|f|282|chave: "junto mês 5 brincado 186"; ponto vermelho|5||
+318|f|418|chave: "junto mês 5 brincado 186"; ponto vermelho|5||
+319|f|727||5||
+320|f|1246|leite|5||
+321|m|775|"já contado"; nº da vaca rasurado, "775" escrito acima; "?" ; obs. "vacuna"(?)|5||mesmo bezerro do nº 279 de maio/2025 (riscado lá como "lançado 321"); vaca lida 775 — conferir
+322|f|1250|Ne; leite ("Neleite")|||
+323|m|1332|Ne|||3º dígito sobrescrito (1332)
+324|m|321|obs. borrada|||nº 324 sobrescrito
+325|m|1336|Ne|||1º dígito sobrescrito (1336)
+326|f|213||||nº da vaca reforçado/sobrescrito
+327|f|46||||
+328|f|205||||
+329|m|586||||
+330|f|1320|Ne|||
+331|m|828|||?.6|marcador de data cortado na foto (só ".6" visível)
+332|m|168||||
+333|m|577||||nº 333 sobrescrito
+334|m|896||||
+335|f|452||||
+336|f|1321|Nelo(re)|||
+337|f|644|"?" ao lado da vaca|||nº da vaca com "?" na folha
+338|f|578|"?" ao lado da vaca|||último dígito sobrescrito (578 ou 579) e "?"
+339|m|926||||
+340|m|86||||
+341|m|538|linha inteira circulada; morreu; "sem leite"; margem: "colocar natimorto"|||
+342|f|781||||
+343|m|902||||
+344|m|1076|"?" ao lado da vaca|||nº da vaca com "?" na folha
+345|m|1335|Ne|||
+346|f|789||||sexo sobrescrito (f/m) — conferir
+347|f|1111||||
+348|f|1021||||
+349|m|350||||
+350|m|762||||
+351|m|745||||
+352|f|193||||
+353|m|569|marca circulada ao lado ("25"/"23"?)|||
+354|m|1316|Ne|||
+355|f|1044|Ne|||
+356|m|310||||
+357|f|02||||
+358|f|929|||24.6|
+359|f|379||||
+360|f|684||||
+361|m|1331|Ne|||
+362|m|371||||
+363|f|1326|Ne|||
+364|m|107||||
+365|f|1342|Ne|||
+366|f|210||||
+367|m|1346|Ne|||
+368|m|293|S|||"S" — provável Simental
+#EVENTOS
+vaca 910|natimorto|natimorto|natimorto vaca 910
+vaca 334|aborto|aborto|aborto vaca 334
+vaca 538|morte de bezerro|bezerro nº 341 morreu — vaca sem leite; "colocar natimorto"|(natimorto ... vaca 538 sem leite ⇒ bezer[ro]...) — texto cortado na borda
+#SHEET 2025_06b | Junho 2025 (2ª folha) | src=2025_06b.jpeg
+369|f|403|Ne leite ("Neleite")|corretivo||
+370|f|288||||
+371|f|2718||||
+372|m|382||||
+373|f|1151||||
+374|f|1160|Sim PO|||
+375|f|686|||29.6|
+376|m|892|palavra pequena na col. MES (provável "morreu")|||conferir se bezerro morreu
+377|f|1338|No|||"No" interpretado como Ne (Nelore)
+378|f|570||||
+379|m|93||||
+380|f|1330|No|||"No" interpretado como Ne (Nelore)
+381|f|80||||
+382|f|11?7|"?" ao lado|||3º dígito borrado (11_7) e "?"
+383|m|741||||
+384|f|7?|"?" ao lado|||2º dígito sobrescrito (76 ou 78) e "?"
+385|m|220||||último dígito pode ser 6 (220 ou 226)
+386|m|824||||
+387|m|137||||
+388|f|563||||
+389|m|894||||
+390|f|354||||
+391|m|223|nº do bezerro riscado; morreu|||
+392|f|812||||

@@ -1,0 +1,67 @@
+#SHEET 2025_12 | Dezembro 2025 | src=2025_12.jpeg
+#NOTA_FOLHA Margem esquerda: "pouco leite" ao lado das linhas 818-819 (sem seta clara); "6.1" e "8.12" perto da linha 826
+816|m|854|nº da vaca entre parênteses com "?"; número rabiscado ao lado ("48"?)|||vaca incerta: 854 com "?" — conferir
+817|f|1261|Ne|||
+818|f|837||||
+819|f|1126|margem: "pouco leite"|||a anotação "pouco leite" está entre 818 e 819 — conferir a qual se refere
+820|f|417||||
+821|m|1144||||
+822|m|510||||
+823|f|482||||
+824|f|1208||||
+825|m|446||||
+826|m|2675|Ne||8.12|marcador escrito "8.17"/"8.12" — lido 8.12
+827|m|1214||||
+828|m|51||||
+829|f|998||||
+830|f|462||||
+831|f|1212|"S nov" (Simental, nascido em novembro?)|||interpretação de "S nov" a confirmar
+832|m|1391|"N nov" (Nelore, nascido em novembro?)|||interpretação de "N nov" a confirmar
+833|f|952||||
+834|m|318||||
+835|m|915||||
+836|m|139|||13.12|
+837|f|1082|No|||"No" interpretado como Ne (Nelore)
+838|m|654||||
+839|m|377|||17.12|
+840|m|476||||
+841|m|380||||
+842|m|1066|Ne|||
+843|m|353||||
+844|f|166|pura; tique "v" ao lado do nº|||
+845|m|1127|||23.12|marcador "23"
+846|f|691||||
+847|f|?49||||1º dígito rabiscado (_49)
+848|m|09||||
+849|m|364||||2º dígito sobrescrito (364 ou 304)
+850|f|803||||
+851|m|839||||
+852|m|537||||
+853|f|1303||||
+854|f|752||||
+855|m|822||||
+856|m|716||||
+857|f|673|||25.12|2º dígito sobrescrito (673 ou 643)
+858|f|1054||||
+859|f|1031||||
+860|f|1063||||
+861|f|958||||
+862|f|689||||
+863|f|125||||
+864|m|869||||
+865|f|1273|||28.12|
+866|f|90||||
+867|f|356||||
+868|m|1364|Ne|||
+869|m|5461|"= 1344(?)" ; PO; tique "v" ao lado do nº|||5461 parece brinco da vaca PO; anotação "=1344" ou "=1341" — conferir
+870|m|16|PO; morreu; tique "v" ao lado do nº|||
+871|m|819||||
+872|m|269||||
+873|m|1166||||
+874|m|1249||||
+#EVENTOS
+vaca 736|aborto|aborto → descarte|736 aborto } descarte
+vaca 1168|aborto|aborto → descarte|1168 " } descarte
+vaca 1104|aborto|aborto → descarte|1104 " } descarte
+vaca 1162 PO|aborto|aborto (marcador 1.1 — provável 01/01/2026)|1.1 1162 PO aborto
+vaca 136 PO|aborto|aborto → descarte|136 PO " => descarte

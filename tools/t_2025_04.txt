@@ -1,0 +1,59 @@
+#SHEET 2025_04 | Abril 2025 | src=2025_04.jpeg
+#NOTA_FOLHA Borda direita da folha cortada na foto: as anotações das linhas 245-247 aparecem só pela metade
+196|f|268||✓||
+197|m|953||✓||
+198|f|737||✓||
+199|f|1302|Nelore|✓||
+200|f|144||✓||
+201|f|582||✓||
+202|m|466||✓|6.4|
+203|f|320||✓||
+204|m|761||✓||
+205|f|246||✓||
+206|m|272||✓||
+207|f|961||✓||
+208|m|301||✓||
+209|m|304||✓||
+210|m|465||✓||
+211|f|597||✓||
+212|f|1119||✓||
+213|f|611||✓||
+214|m|1207||✓|12.4|
+215|m|796||✓||
+216|m|1293|Ne|✓||
+217|f|55||✓||
+218|m|1015||✓|?.4|marcador de data cortado na foto (1º dígito ilegível)
+219|m|943||✓||
+220|m|1317|Ne|✓||
+221|m|836||✓||
+222|m|1034||✓|?.4|marcador de data cortado na foto
+223|m|877||✓||
+224|f|992||✓||
+225|f|1135||✓||
+226|f|1301|Ne|✓||
+227|f|368||✓||
+228|f|1322||✓||
+229|f|1341|Ne|✓||
+230|m|422|Ne|✓||
+231|f|1345||✓||
+232|f|1324|Ne|?||marca "2/?" na coluna MES
+233|f|398||✓|21.4|
+234|m|292||✓||
+235|f|1340|Ne|✓||
+236|m|1333||✓||
+237|m|1218||✓|24.4|
+238|f|1334|Ne|✓||
+239|m|91||✓||
+240|m|197|nº do bezerro circulado; morreu|||
+241|m|706||✓||
+242|f|651||✓||
+243|f|1327|Ne|✓|28.4|
+244|m|1291|Ne|✓||
+245|m|1161|nº do bezerro circulado; morreu; "pu..." (cortado — provável puro)|||texto da observação cortado na borda da foto
+246|m|06|"pu..." (cortado — provável puro); sexo f riscado e "m" escrito na col. MES|||sexo corrigido na folha (f → m); obs. cortada na borda
+247|m|2129|"Le..." em azul (cortado — provável leite)|||obs. cortada na borda da foto
+248|m|985||✓|?|marcador de data ilegível ("1.5"?); último dígito do nº 248 sobrescrito
+#EVENTOS
+vaca 1329|natimorto|natimorto|natimorto 1329
+vaca 1402 pura|aborto|aborto|aborto 1402 pura
+vaca 4 PO|natimorto|natimorto|4 PO natimorto

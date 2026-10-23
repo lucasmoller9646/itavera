@@ -1,0 +1,70 @@
+#SHEET 2025_03 | Março 2025 | src=2025_03.jpeg
+129|f|280||✓||
+130|m|207||✓||
+131|f|941|asterisco (*) ao lado|✓||1º dígito sobrescrito em azul (941)
+132|m|435||✓||
+133|m|2203||✓||
+134|f|92||✓||
+135|m|140||✓|10.3|
+136|m|1106||✓||
+137|m|276||✓||
+138|f|50||✓||
+139|f|530||✓||
+140|f|2240||✓||
+141|m|1128||✓||
+142|f|183||✓||
+143|m|392||✓||
+144|f|1243|nº do bezerro circulado; "morreu" + palavra ilegível; "Leite"|||
+145|m|738||✓||
+146|m|1197||✓||
+147|f|726||✓||
+148|m|774||✓||
+149|f|810||✓||dígito do meio sobrescrito (810)
+150|m|163||✓||
+151|m|1167||✓||
+152|m|145||✓||
+153|m|645||✓||
+154|f|47|Ne|✓||
+155|f|573||✓|13.3|
+156|f|550||✓||
+157|m|1000||✓||
+158|f|710||✓||
+159|m|178||✓||
+160|f|1281|Ne|✓||
+161|m|799||✓||
+162|m|1286|Ne|✓||
+163|m|875||✓||
+164|f|619||✓||
+165|f|264||✓||
+166|m|950||||dígito do meio sobrescrito (950)
+167|f|712|"Sidoscar" (anotação de leitura incerta)||14.3|
+168|m|857||✓||
+169|f|319|nº do bezerro circulado; morreu|||
+170|f|882||✓||
+171|m|06||✓||
+172|m|991||✓|21.3|
+173|m|399|nº do bezerro riscado; morreu|||
+174|m|1096||✓||
+175|f|835||✓||
+176|m|666||✓|23.3|
+177|f|572||||
+178|f|2726||✓||
+179|f|453|anotação ao lado parece "ou 457"|✓|28.3|último dígito sobrescrito: 453 (ou 457)
+180|f|242||✓||
+181|f|1200||✓||
+182|m|652||✓||
+183|m|705||✓||
+184|f|552||✓||
+185|m|130||✓||
+186|f|843||✓||
+187|f|841||✓||
+188|m|1074|"ok"/marca ao lado|✓|30.3|último dígito sobrescrito (1074); marcador de data sobrescrito (lido 30.3)
+189|m|483|escrito fora da grade|✓||
+190|f|239|escrito fora da grade|?||marca "?" antes do sexo
+191|m|951|escrito fora da grade|✓||último dígito sobrescrito: 951 (ou 954)
+192|m|629|escrito fora da grade|✓||
+193|m|14|escrito fora da grade|✓||
+194|f|581|escrito fora da grade|?||marca "?" antes do sexo
+195|m|682|escrito fora da grade|✓||
+#EVENTOS
+vaca 1187|natimorto|natimorto|natimorto 1187

@@ -1,0 +1,62 @@
+#SHEET 2026_03 | Março 2026 | src=2026_03.jpeg
+#NOTA_FOLHA O último registro da coluna direita é o nº 189 (sublinhado), lançado logo após o 181; na folha de abril/2026 há a nota "189 anotado mês 3" confirmando. Os nºs 182-188 foram usados em abril
+123|f|456|||1.3|
+124|m|129||||
+125|f|611||||
+126|f|528||||
+127|m|550|Ne|||
+128|m|796||||
+129|f|1010|sexo corrigido: "m" riscado, "f" escrito na col. MES|||
+130|m|183||||
+131|f|272|Ne|||
+132|m|55|morreu (escrito na col. MES)|||
+133|f|761||||
+134|f|629|Ne|||
+135|f|47||||
+136|m|1345||||
+137|m|239||||
+138|f|851||||
+139|m|1170||||
+140|m|1123||||
+141|f|398||||
+142|m|06|puro||3.3|
+143|f|399||||
+144|f|877|sexo corrigido: "m" riscado, "f" escrito (também na col. MES)|||
+145|f|1412|puro|||
+146|f|466||||
+147|m|1102||||
+148|m|927||||
+149|m|633||||
+150|m|531||||
+151|m|857||||
+152|m|1362|Ne; "br 5355" escrito abaixo (brinco da vaca?)|||nº da vaca parcialmente sob corretivo (1362 ou 1342)
+153|f|1336|Ne|||3º dígito sobrescrito (1336, 1356 ou 1396)
+154|m|1394|Ne|||
+155|m|932||||
+156|f|705|||21.3|
+157|f|875||||
+158|f|275||||
+159|f|688||||
+160|f|600|nº riscado ao lado ("7??") e "4788" escrito à direita (brinco?)|||nº da vaca rasurado (600 / 608) — conferir; 4788 pode ser brinco
+161|f|304|||2?.3|marcador lido 27.3 ou 23.3
+162|m|1262||||
+163|f|368||||
+164|f|160||||
+165|m|744||||
+166|f|582||||
+167|f|422||||
+168|m|435|||25.3|
+169|f|616||||
+170|m|1270||||
+171|f|836||||
+172|m|865|||29.3|
+173|m|63|Ne|||
+174|f|1219||||
+175|f|292||||
+176|m|1034|"134" riscado, corrigido para 1034|||
+177|m|334||||
+178|f|1228||||
+179|m|155|PO|||
+180|f|?33|PO|||dígitos iniciais rabiscados (_33 — 33, 1033 ou 0833?) — conferir
+181|f|1150|PO|||
+189|m|1382|Ne; nº do bezerro sublinhado|||lançado em março fora da sequência; confirmado em abril ("189 anotado mês 3")

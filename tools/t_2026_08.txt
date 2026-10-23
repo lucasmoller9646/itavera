@@ -1,0 +1,132 @@
+#SHEET 2026_08a | Agosto 2026 (folha 1) | src=2026_08a.jpeg
+491|f|1111||||
+492|m|355||||
+493|f|1179||||
+494|f|168||||
+495|f|1076||||
+496|m|293||||
+497|f|1302||||
+498|m|105||||nº 498 sobrescrito
+499|m|926||||
+500|f|777||||
+501|m|1153|||6.8|
+502|m|1403||||
+503|f|739||||
+504|f|1172||||
+505|m|1377||||
+506|f|1438||||
+507|f|1071|||8.8|
+508|f|94||||
+509|f|1037||||
+510|m|1130||||
+511|f|994||||
+512|f|1197||||
+513|m|1142||||
+514|m|1378||||
+515|m|156|PO; nº do bezerro riscado; morreu|||
+516|m|1333||||
+517|f|1344||||
+518|f|968||||
+519|f|735||||
+520|m|891||||
+521|m|57||||
+522|f|907||||
+523|f|883|||15.8|
+524|m|1073||||
+525|m|726|nº do bezerro riscado (sem anotação)|||nº riscado sem motivo escrito — conferir (morte?)
+526|m|146|PO|||
+527|m|1435||||
+528|f|1447||||
+529|m|1156||||
+530|m|328||||
+531|m|409||||
+532|f|144||||
+533|m|1040||||
+534|f|81||||
+535|f|763||||
+536|m|1311||||
+537|f|989||||
+538|m|463||||
+539|f|133||||
+540|f|315||||
+541|f|698||||
+542|f|947||||
+543|f|1446|||19.8|
+544|f|746||||
+545|m|1285||||
+546|f|1336||||
+547|m|24||||
+548|m|832||||
+549|f|1188||||
+550|f|465||||
+#EVENTOS
+vaca 1162 PO|aborto|aborto|1162 PO aborto
+vaca 1114|natimorto|natimorto|1114 natimorto
+vaca 1050|natimorto|natimorto|1050 natimorto (mesma vaca do natimorto de set/2025)
+vaca 574|natimorto|natimorto|574 natimorto
+vaca 1353|aborto|aborto|1353 aborto
+#SHEET 2026_08b | Agosto 2026 (folha 2) | src=2026_08b.jpeg
+#NOTA_FOLHA "S" na coluna de raça = Simental. Rodapé: "567 natimorto" riscado; "1363 aborto" riscado; "Descarte 559, 135?" (último número cortado na borda)
+551|f|1116|Ne|||
+552|m|361|Ne|||
+553|f|1301||||
+554|m|826||||
+555|f|984|Ne|||
+556|m|340|Ne|||
+557|f|580|Ne|||
+558|f|418|S|||
+559|f|1062|Ne|||
+560|f|1108|Ne|||
+561|m|1367|Ne||26.8|
+562|f|359|Ne|||
+563|f|840|Ne; chave "}" unindo 563-564 (gêmeos)|||gêmeo do 564
+564|m|840|Ne; chave "}" unindo 563-564 (gêmeos); vaca em branco|||vaca INFERIDA pela chave (gêmeos da 840) — confirmar
+565|f|816||||
+566|f|778|Ne|||
+567|f|829|Ne; linha riscada; nº circulado; margem "natimorto / morreu"; rodapé "829 natimorto 2 dias"|||bezerro morreu com ~2 dias (registrado como natimorto no rodapé)
+568|f|1164|Ne; nº riscado; "morreu"|||
+569|f|1112|S|||
+570|m|1418|S|||
+571|f|1295|Ne||27.8|
+572|f|1057|Ne|||
+573|m|693|Ne|||
+574|f|628|Ne|||último dígito sobrescrito (628)
+575|f|1023|Ne||28.8|
+576|f|990|Ne|||
+577|f|347|Ne|||
+578|m|992|S|||
+579|m|1348|Ne|||
+580|f|1369|Ne|||
+581|m|22||||
+582|m|1390|Ne||3?.8|marcador "3?.8" (provável 31.8)
+583|m|1139||||
+584|f|881||||
+585|f|1002||||
+586|f|271|Ne|||
+587|f|1384|Ne|||
+588|f|917|Ne|||
+589|f|1125|Ne|||
+590|f|1136|Ne|||
+591|f|370|Ne|||
+592|f|1289|Ne|||
+593|m|1035|Ne|||
+594|f|524|Ne|||
+595|f|732|Ne|||
+596|m|GUACHO|guacho Ne; "559 não aceitou" (vaca 559 rejeitou a cria)|||guacho — anotação sugere ser cria da vaca 559 que não aceitou o bezerro (vaca 559 listada para descarte)
+597|f|75||||
+598|f|268|"brinco" (abreviado) acima|||
+599|f|1278|vaca escrita como "4608 = 1278"|||registrado nº de manejo 1278; brinco 4608
+600|m|2621|Ne|||
+601|m|1205|Ne|||
+602|f|794|Ne|||
+603|m|1359|Ne|||
+604|m|713|Ne|||
+605|f|1079|Ne|||
+606|m|870|Ne|||
+607|f|938||||
+#EVENTOS
+vaca 829|morte de bezerro|natimorto / morreu com 2 dias (bezerro nº 567)|829 natimorto 2 dias
+vaca 1366|natimorto|natimorto|1366 natimorto
+vaca 559|descarte|descarte (não aceitou a cria — guacho nº 596)|Descarte 559
+vaca 135?|descarte|descarte (número cortado na borda da foto)|Descarte ..., 135?
+vaca 1363|anulado|anotação "aborto" riscada na própria folha|[riscado] 1363 aborto

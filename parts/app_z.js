@@ -1,0 +1,2 @@
+/* fim do script principal */
+})();

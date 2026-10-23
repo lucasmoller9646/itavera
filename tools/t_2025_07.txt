@@ -1,0 +1,96 @@
+#SHEET 2025_07a | Julho 2025 (folha 1) | src=2025_07a.jpeg
+#NOTA_FOLHA Nas linhas 423-430 o sexo foi escrito na coluna MES. Parte inferior da folha coberta pela mão na foto (lista de abortos pode continuar)
+393|m|2702||||
+394|m|901||||
+395|f|1095||||
+396|f|449|"?" ao lado|||nº da vaca com "?" na folha
+397|m|355||||
+398|m|84||||
+399|f|429||||
+400|f|1267|Ne|||2º dígito sobrescrito (1267 ou 1207)
+401|f|832|Ne|||
+402|m|110||||
+403|f|970||||
+404|m|621||||
+405|m|1033||||
+406|f|1311|Ne|||
+407|f|1163||||
+408|m|1315|Ne|||
+409|m|455||||
+410|m|116|||6.7|1º dígito do marcador borrado (lido 6.7)
+411|m|1190|"? = 892"|||nº da vaca com "?" e anotação "=892" — conferir (1190 ou 892)
+412|m|944|||8.7|
+413|m|622||||
+414|f|1176||||
+415|m|1174||||
+416|f|1097||||
+417|m|816|||11.7|
+418|m|1148||||
+419|f|949|"?" ao lado|||nº da vaca com "?" na folha
+420|f|562||||2º dígito pouco nítido (562 ou 502)
+421|f|1029||||
+422|m|198|||?.7|marcador cortado na foto
+423|f|987||f||1º caractere rasurado (987 ou 1987)
+424|m|1159||m||
+425|m|277||m||
+426|f|827||f||
+427|m|1230||m||
+428|m|1011||m||dígitos pouco nítidos (1011 ou 1071)
+429|m|1287|Ne|m||último dígito 7 ou 9 (1287 ou 1289)
+430|f|1037||f||
+431|f|1122|||1?.7|marcador pouco legível (1?.7)
+432|m|1195||||
+433|m|883||||
+434|f|1089||||último dígito sobrescrito
+435|m|165||||
+436|m|22||||
+437|f|928||||
+438|f|793|||21.7|
+439|m|1199||||
+440|m|105||||
+441|m|1292||||
+442|f|102||||nº 442 sobrescrito
+443|f|1137||||
+444|m|1233|||23.7|
+445|f|331||||
+446|m|32||||
+447|m|227||||
+448|m|1112||||
+449|f|341|||24.7|
+450|m|798||||
+451|f|1078||||
+452|f|60||||
+#EVENTOS
+vaca 249|aborto|aborto|aborto 249
+vaca 1025|aborto|aborto (marcado com aspas: idem)|" 1025
+vaca 188|aborto|aborto|aborto 188
+vaca 1149|a confirmar|listada abaixo dos abortos, sem rótulo (provável aborto); restante coberto pela mão na foto|1149
+#SHEET 2025_07b | Julho 2025 (folha 2) | src=2025_07b.jpeg
+#NOTA_FOLHA Linhas 453-456 com ponto ao lado do número; marcador de data cortado na margem perto da linha 456/457; um "4" solto na linha seguinte à 479
+453|f|86|puro|||
+454|f|832|leite ½|||mesma vaca 832 aparece no nº 401 (jul/2025) — conferir
+455|f|161|puro|||
+456|m|1401|puro|||
+457|m|844|anotação pequena ilegível (talvez "irmão/gêmeo")|||
+458|f|930||||
+459|f|1254||||
+460|m|1263||||
+461|f|940||||
+462|m|541||||
+463|m|659||||
+464|f|596||||
+465|m|1162||||
+466|f|1073||||
+467|f|852||||
+468|f|1113||||
+469|m|85||||
+470|f|388||||
+471|f|274|nº do bezerro riscado; morreu|||
+472|f|60?||||último dígito sobrescrito (602 ou 607)
+473|m|428||||
+474|m|1319|Ne|||
+475|f|1269||||
+476|f|718||||
+477|f|971||||
+478|f|968||||
+479|f|615||||

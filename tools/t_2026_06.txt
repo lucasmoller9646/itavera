@@ -1,0 +1,94 @@
+#SHEET 2026_06a | Junho 2026 (folha 1) | src=2026_06a.jpeg
+#NOTA_FOLHA Coluna MES usada para marcar "br" (brincado) em quase todas as linhas; sem "br": 313, 325, 327 (e 283/284 com marca pouco nítida)
+280|f|1340|br|||
+281|m|569|br|||
+282|m|525|br|||
+283|f|2702|marca na col. MES pouco nítida|||
+284|f|902|marca na col. MES pouco nítida|||
+285|f|1218|br|||
+286|f|1165|br|||
+287|f|502|br|||
+288|m|894|br|||
+289|m|306|br||8.6|
+290|f|1148|br|||
+291|f|1397|Ne; br||20.6?|marcador "20.6" escrito entre as colunas (pode referir-se ao 320)
+292|m|901|br||15.6|
+293|m|1250|Ne; br|||
+294|m|1254|br|||
+295|m|165|br|||
+296|f|350|br|||
+297|m|188|br|||
+298|f|479|br|||
+299|m|1044|br|||
+300|f|46|br|||
+301|f|1213|br|||
+302|f|1277|br||18.6|
+303|f|1413|br|||
+304|m|1395|br|||
+305|m|541|br|||
+306|m|959|br|||
+307|f|1176|br|||
+308|f|255|br|||nº 308 sobrescrito
+309|f|845|br|||nº 309 sobrescrito
+310|f|1078|br||18.?|marcador parcial ("18")
+311|m|1412|br|||
+312|f|1402|br|||
+313|m|621||||sem "br"
+314|m|459|br|||nº 314 sobrescrito
+315|m|824|br|||nº 315 sobrescrito
+316|m|602|br; "882" riscado e corrigido para 602|||nº 316 sobrescrito
+317|m|403|br|||nº 317 sobrescrito
+318|f|727|br|||
+319|f|1097|br|||
+320|m|658|br|||
+321|f|1314|br|||
+322|f|1411|br|||
+323|f|970|br|||
+324|f|1288|br|||
+325|f|1432||||sem "br"; marcador "22.6"(?) ao lado
+326|f|85|br|||
+327|f|793||||sem "br"
+328|f|1444|br|||
+329|m|1151|br|||
+330|f|339|br|||
+331|m|1160|PO (cortado na borda); br||23.6|
+332|f|331|br|||
+333|m|1423|br|||
+334|m|1133|br|||
+335|m|113|br|||
+336|m|494|br|||
+337|f|1029|br|||
+338|m|1199|br|||
+339|f|1422|br|||
+#EVENTOS
+vaca 147 PO|natimorto|natimorto|147 PO natimorto
+vaca 1425|natimorto|natimorto|1425 natimorto
+#SHEET 2026_06b | Junho 2026 (folha 2) | src=2026_06b.jpeg
+340|f|1263|br|||
+341|f|1298|br|||
+342|m|274||||
+343|m|1089|br||2?.6|marcador rabiscado na margem
+344|f|602|br|||vaca 602 também pariu o nº 316 (jun/2026, folha 1) — conferir duplicidade
+345|m|827|br|||
+346|f|1437||||
+347|m|659|br|||
+348|f|413||||
+349|f|1415|br|||
+350|m|615||||
+351|m|1404|br|||
+352|m|596|"morreu" escrito na margem esquerda|||
+353|m|1407||||
+354|f|249|"b" na col. MES|||
+355|f|1428||||
+356|f|1216||||
+357|f|1269|"(mês 5! anotado)"|||anotação indica nascimento de maio lançado em junho (ou já anotado em maio) — conferir
+358|m|1292|||28.6|
+359|f|1334||||
+360|m|930||||
+361|f|449||||
+362|m|1190||||
+363|m|944||||
+364|f|1434||||
+365|m|32||||
+366|m|1226||||
+367|m|1204||||

@@ -1,0 +1,93 @@
+#SHEET 2025_10a | Outubro 2025 (folha 1) | src=2025_10a.jpeg
+641|m|856|||1.10|
+642|f|244||||
+643|m|161||||
+644|m|1368|Ne||5.10|
+645|m|942||||
+646|m|1373|Ne|||3º dígito sobrescrito sobre corretivo (1373 — conferir)
+647|f|861||||
+648|f|508||||
+649|m|1307||||
+650|m|307||||2º dígito sobrescrito (307 ou 387)
+651|m|1013||||
+652|m|1060|||8.10|
+653|f|709||||
+654|m|1098||||
+655|f|1157||||
+656|m|373|||10.10|
+657|m|543||||
+658|m|184||||
+659|m|1268||||
+660|m|1192||||
+661|m|1017||||
+662|m|1215||||2º dígito sobrescrito (1215 ou 1315)
+663|m|194||||
+664|m|872||||
+665|f|1068||||
+666|f|118||||
+667|m|934|||13.10|
+668|f|408||||
+669|f|1371|Ne|||
+670|m|1389|Ne|||
+671|m|1117||||
+672|m|1279|||15.10|
+673|m|1374|Ne|||
+674|m|1306||||
+675|m|1354|No|||"No" interpretado como Ne (Nelore)
+676|m|1173||||
+677|m|1022||||
+678|m|1026||||
+679|m|1138||||
+680|m|1300||||
+681|f|646||||
+682|f|1110||||
+683|m|740||||
+684|f|1305||||
+685|f|2704||||
+686|f|898||||
+687|m|1308||||
+688|m|1294||||
+689|m|1271||||
+690|m|2725||||
+691|f|219||||
+692|f|566||||
+693|f|965|||21.10|
+694|m|1006||||
+695|f|681||||
+696|m|1274||||
+697|m|02|puro|||
+698|f|618||||
+699|f|1221||||
+700|m|15||||
+#EVENTOS
+vaca 1050|natimorto|natimorto do mês 9 (setembro), "já anotado"|natimorto mês 9 1050 neste ... já anotado
+vaca 1350|natimorto|natimorto; "anca" ("brinco" riscado)|natimorto 1350 [brinco riscado] anca
+vaca 04 pura|anulado|anotação de aborto riscada na própria folha|[riscado] aborto = 04 pura
+#SHEET 2025_10b | Outubro 2025 (folha 2) | src=2025_10b.jpeg
+701|m|1058||||
+702|f|969||||
+703|m|1171||||
+704|m|5456|nº do bezerro (704) riscado; vaca "5456 = 3 anca, Puro"||26.10|5456 parece nº de brinco (vaca PO identificada por "3" na anca) — nº do bezerro anulado na folha
+705|f|2445||||
+706|m|665||||
+707|m|1032||||
+708|f|612|||27.10|
+709|m|1191||||
+710|f|887||||
+711|m|1134||||
+712|f|100||||
+713|m|1258||||
+714|m|786|circulado ao lado: "4532 brinco"|||último dígito sobrescrito (786 ou 788); 4532 = brinco da vaca?
+715|m|759||||
+716|m|1045||||
+717|m|1114||||
+718|f|1257|||?.10|marcador cortado na foto
+719|f|1085||||
+720|m|937||||
+721|m|1083||||
+722|m|760||||1º dígito sobrescrito (760 ou 460)
+723|m|1147||||
+724|f|477||||
+725|m|1103||||
+726|m|1061||||
+727|m|683||||

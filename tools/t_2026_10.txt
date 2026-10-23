@@ -1,0 +1,95 @@
+#SHEET 2026_10a | Outubro 2026 (folha 1) | src=2026_10a.jpeg
+#NOTA_FOLHA Sem marcadores de data nesta folha. Chave "}" ligando 716/717-718 (vacas puras)
+673|f|1462||||
+674|f|1492||||
+675|m|244|Ne|||
+676|f|1503||||
+677|f|1098|Ne|||
+678|f|942|No|||"No" interpretado como Ne (Nelore)
+679|m|1271|Ne|||
+680|m|1171|Ne|||
+681|f|15|Ne|||
+682|m|898|Ne|||
+683|f|01||||
+684|m|1461||||
+685|f|452||||
+686|f|1110|Ne|||
+687|f|219|Ne|||
+688|m|1157|Ne|||
+689|f|1017|Ne|||
+690|m|685||||
+691|m|612|Ne|||
+692|f|861|Ne|||
+693|m|1068|Ne|||
+694|m|872|Ne|||
+695|m|477|Ne|||
+696|f|124||||
+697|m|566|Ne|||
+698|m|1470||||
+699|f|1147|Ne|||
+700|m|1258|Ne|||
+701|m|1493||||
+702|m|543|Ne|||
+703|m|1485||||
+704|m|194|Ne|||
+705|f|2426||||
+706|f|1481||||
+707|f|1117|No|||"No" interpretado como Ne (Nelore)
+708|m|1490||||
+709|m|1300|No|||"No" interpretado como Ne (Nelore)
+710|m|1374|Ne|||
+711|m|1006|Ne|||
+712|m|2725|Ne|||
+713|f|1496||||
+714|m|1308|Ne|||
+715|f|2|puro|||
+716|f|1163|puro|||
+717|m|93|puro; chave "}" com 718|||
+718|f|MELISSA|vaca identificada pelo nome "Melissa"; puro; chave "}" com 717|||vaca sem número — identificada como "Melissa" (PO)
+719|f|1058|Ne|||
+720|f|1138|Ne|||
+721|m|701||||
+722|f|690||||
+723|f|1121||||
+724|f|856|Ne|||
+725|m|1257|Ne|||
+726|m|1173|Ne|||
+727|m|1379|Ne|||
+728|m|1321||||
+729|m|609||||
+730|m|1337||||
+731|m|1045||||
+732|m|1476||||
+#EVENTOS
+vaca 1274|natimorto|natimorto|vaca 1274 natimorto
+vaca 161|natimorto|natimorto (Ne)|vaca 161 natimorto Ne
+brinco 4054 (Simental PO)|natimorto|natimorto — vaca Simental PO identificada pelo brinco 4054|Simental PO brinco 4054 natim[orto] (cortado na borda)
+vaca 1230|natimorto|natimorto|vaca 1230 natimorto (3º dígito pode ser 2 → 1220)
+#SHEET 2026_10b | Outubro 2026 (folha 2) | src=2026_10b.jpeg
+733|m|879||||
+734|f|760|Ne|||
+735|m|408|Ne|||
+736|f|1032|Ne|||
+737|m|367|No|||"No" interpretado como Ne (Nelore)
+738|m|709|Ne|||
+739|f|1060|Ne|||
+740|f|878||||
+741|m|1480||||
+742|m|1085|Ne|||
+743|m|1429||||
+744|m|1456||||
+745|m|345||||
+746|m|1317|||12.10|
+747|f|1561||||nº de vaca acima da faixa usual (provável 1501 ou 1561) — conferir
+748|f|130||||
+749|m|1346||||
+750|m|1143||||
+751|m|985||||
+752|m|687||||
+753|f|975|||?0.10|marcador cortado ("20.10" provável)
+754|m|934||||
+755|m|157|puro|||
+756|f|1161|puro|||
+757|f|1482|||22.10|
+758|m|225||||
+759|m|1427||||

@@ -1,0 +1,69 @@
+#SHEET 2025_01 | Janeiro 2025 | src=2025_01.jpeg
+# num|sexo|vaca|obs_raw|col_mes_raw|marcador_data|duvida
+01|m|124||✓||
+02|f|754||✓||
+03|f|822||✓||
+04|m|616||✓||
+05|m|707||✓||
+06|m|2676||✓||
+07|f|485||✓||
+08|m|691||✓||
+09|f|377||✓||
+10|f|589||✓||
+11|m|90||✓||
+12|m|446||✓||
+13|f|413||✓||1º dígito ambíguo: pode ser 913
+14|f|654||✓||
+15|m|998||✓||
+16|m|952||✓||
+17|m|42||✓||
+18|m|755||✓|8.1|marcador de data parcialmente cortado na foto (lido 8.1)
+19|f|908||✓||
+20|m|1118||✓||
+21|m|353||✓||
+22|f|891||✓||
+23|m|158||✓||
+24|f|932||✓||
+25|f|333||✓||
+26|m|1168||✓||
+27|f|1065||✓||
+28|f|849||✓||
+29|f|1115||✓||
+30|m|186||✓||
+31|f|1093||f ✓||
+32|f|640||✓|25.1|
+33|f|1030||✓||
+34|m|889||||
+35|f|927||✓||
+36|f|565||✓||
+37|f|1166||✓||
+38|f|113||✓||
+39|f|318||✓|27.1|
+40|m|440||✓||
+41|f|1104||✓||
+42|m|384||✓||
+43|m|648||✓||
+44|f|819||✓||
+45|m|780||✓||
+46|f|1219||✓||
+47|f|1082||✓||
+48|m|1016||✓|31.1|
+49|f|1182||✓||
+50|f|633||✓||
+51|f|275||✓||
+52|?|954||✓||sexo sobrescrito (f e m sobrepostos) — 2ª leitura: f por cima de m (f seria a correção final)
+53|f|752||?||marca "?" na coluna MES (sem ✓)
+54|m|678||?||marca "?" na coluna MES (sem ✓)
+55|f|1206||✓||
+56|f|1234||✓||
+57|f|111||✓||
+58|m|1088||✓||
+59|m|512||✓||
+60|m|688||✓||
+61|m|764||✓||escrito fora da grade, abaixo do 60
+62|f|269||✓||escrito fora da grade
+63|f|228||✓||escrito fora da grade
+#EVENTOS
+vaca 151 PO|predação|onça comeu o bezerro|151PO => onça comeu bez
+vaca 845|natimorto|nasceu morto|845 => nasceu morto
+vaca 411|aborto|aborto|411 => aborto

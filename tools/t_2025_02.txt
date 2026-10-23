@@ -1,0 +1,74 @@
+#SHEET 2025_02a | Fevereiro 2025 | src=2025_02a.jpeg
+#NOTA_FOLHA Cabeçalho (canto sup. direito, a lápis): "12 brincado / 53 sem { 47 m... 12 / 6 ...}" — contagem de bezerros brincados (12, destacados em vermelho) e sem brinco (53)
+#NOTA_FOLHA Atrás da folha aparece um papel amarelo com números de brinco 54xx e a anotação "Simental PO" — não fotografado por inteiro
+64|m|1092||✓||
+65|f|977||✓||
+66|m|278|brinco (destacado)|✓||
+67|m|767|brinco (destacado); "787" riscado "=767"|✓||vaca corrigida na folha: 787 riscado → 767
+68|m|256|brinco (destacado)|✓||
+69|m|689|brinco (destacado)|✓||
+70|m|1072|brinco (destacado)|✓||
+71|f|169||✓|10.2|
+72|m|716|brinco (destacado)|✓||
+73|m|254|brinco (destacado)|✓||
+74|m|214|brinco (destacado)|✓||último dígito sobrescrito: 214 ou 215
+75|f|609||✓|12.2|
+76|m|583||✓||
+77|f|805||✓||
+78|f|60?||✓||último dígito borrado/rasurado (60_) — 2ª leitura: 608
+79|f|999|brinco (destacado); nº da vaca circulado; anotação "est brinco ..." (ilegível)|✓||
+80|m|923||✓|14.2|
+81|f|?49||✓||1º dígito borrado/rasurado (_49) — conferir
+82|f|1297|No; brinco (destacado)|✓||"No" interpretado como Ne (Nelore)
+83|m|1184|Ne; brinco (destacado)|✓||
+84|m|456||✓||
+85|m|61||✓|16.2|
+86|m|1165||✓||
+87|f|555||✓||
+88|f|879||✓|?.2|marcador de data cortado na foto (provável 18.2 ou 19.2)
+89|f|948||✓||
+90|m|2470||✓||
+91|m|1201||✓||
+92|f|906||✓||
+93|f|823||✓||
+94|m|916||✓||
+95|m|149||✓||
+96|f|2663||✓||
+97|m|396||✓||
+98|m|257||✓||
+99|f|129||✓||
+100|m|1249|leite; nº original rasurado e 1249 escrito ao lado|✓|2?.2|marcador de data pouco legível (21.2 ou 24.2)
+101|f|1133||✓||
+102|f|638||✓||
+103|f|154||✓||
+104|m|317||✓||
+105|f|35||✓||
+106|m|2602||✓||
+107|f|314||✓||
+108|f|1228||✓||
+109|f|116|pura|✓||
+110|m|140|pura|✓||
+111|m|131||✓|24.2|
+112|m|606||✓||
+113|f|818||✓||sexo sobrescrito (f sobre m?) — conferir
+114|m|791||✓||
+115|m|459||✓||
+116|m|01||✓||
+117|f|797||✓|26.2|
+118|f|1102||✓||
+119|f|1046||✓||
+120|m|37|brinco (destacado)|✓||
+121|m|1170||✓||
+122|f|146||✓||
+123|m|1010||✓||
+#EVENTOS
+vaca 162 PO|morte de bezerro|morreu bezerro; "mão torto" (nº pode ser 1162 PO)|162 PO morreu bez / mão torto (palavra "natim..." cortada na borda da foto)
+vaca 2713|natimorto|natimorto|2713 natimorto
+vaca 2503|natimorto|natimorto|2503 natimorto (nº da vaca pouco nítido — conferir)
+vaca 141 PO|aborto|abortou|141 PO abortou
+#SHEET 2025_02b | Fevereiro 2025 (folha 2) | src=2025_02b.jpeg
+124|m|1277|Ne pint|✓||2º dígito sob corretivo: provável 1277 (pode ser 1377)
+125|f|2266||✓||2º dígito sobrescrito
+126|f|112|puro|✓||2º dígito sob corretivo: provável 112 (pode ser 172)
+127|f|108|puro|✓||
+128|m|GUACHO|guacho|✓||bezerro guacho (mãe desconhecida)
