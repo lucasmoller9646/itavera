@@ -1,0 +1,109 @@
+# Manejo e rastreabilidade · Fazenda Itaverá — versão 1.1
+
+App de celular (PWA, funciona sem sinal) para o registro de manejo e a rastreabilidade da Fazenda Itaverá.
+É uma **duplicata do "Registro de manejo" da Rural Bioenergía (v3.11)** adaptada para a Itaverá — outro grupo
+econômico: pasta do Drive, planilha, senhas, e-mail e base de animais próprios, sem nada em comum com a Ypoti.
+
+## O que tem nesta pasta
+
+| Arquivo | O que é |
+|---|---|
+| `index.html` | O app inteiro (um arquivo só, 1,6 MB): interface, bibliotecas (PDF, QR, Excel, mapa) e a **base de animais embutida**. |
+| `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png` | Para instalar na tela inicial e abrir sem sinal. |
+| `base_itavera.json` | A base de animais, lotes e **pastos (34, com hectares e polígonos do GeoPDF)** — a mesma que vai embutida. Suba na pasta do Drive para o app poder atualizá-la pelo servidor. |
+| `servidor_apps_script.gs` | O servidor (Google Apps Script): recebe os registros, guarda no Drive e na planilha, manda e-mail, guarda cópias de segurança. |
+| `IMPLANTACAO.md`, `.gitignore` | Passo a passo da implantação (Drive, Apps Script, GitHub Pages, celulares) e o que nunca vai para o repositório. |
+| `parts/` e `tools/build_app.py` | Fonte do app por partes (CSS extra, HTML, script em 7 partes) e o montador que gera o `index.html`. |
+| `tools/gen_base.py` | Gera `base_itavera.json` a partir do Excel integrado (`Base_Nascimentos_Itavera_v2_integrada.xlsx`) e dos pastos (`geo/out/pastos_itavera.geojson`). |
+| `tools/geo_extract.py`, `tools/geo_tabela.py` | Extraem os polígonos do GeoPDF `Mapa_Itavera_2.pdf` (QGIS, SIRGAS 2000 / UTM 21S), calculam as áreas e geram `Itavera_pastos_areas.xlsx` + o GeoJSON dos pastos. |
+
+## Instalação (uma vez)
+
+1. **Servidor.** Crie uma pasta no Google Drive da Itaverá. Em script.google.com crie um projeto, cole `servidor_apps_script.gs`,
+   ponha o id da pasta em `CONFIG.FOLDER_ID`. Em *Configurações do projeto › Propriedades do script* crie
+   `CLAVE_ITAVERA` (4 números: a senha que o app pede para publicar), `CLAVE_MAESTRA` (opcional) e `MAIL_DEFAULT`
+   (e-mail que recebe os registros). Execute `probarConfiguracion` uma vez (aceite as permissões). Implantar › Nova implantação ›
+   App da Web › *Executar como: eu · Acesso: qualquer pessoa*. Copie a URL `/exec`.
+   **As senhas nunca vão para o GitHub**: ficam nas Propriedades do script. (Os `0000` em CONFIG são só o padrão de fábrica.)
+2. **App.** Publique esta pasta num site estático (GitHub Pages, por exemplo). Abra no celular, *Adicionar à tela inicial*.
+   Em ⚙ Configuração › Servidor cole a URL `/exec` e toque em *Testar conexão* — ou grave a URL em `DEFAULT_ENDPOINT`
+   (parte `parts/app_a.js`) e monte de novo com `python3 tools/build_app.py` para que já venha configurada.
+3. **Base no Drive.** Suba `base_itavera.json` na pasta do Drive. Quando a base mudar (nova geração do Excel), gere de novo com
+   `tools/gen_base.py`, suba o arquivo, e nos celulares toque em *Configuração › Atualizar a base do servidor*.
+
+## Como o app funciona
+
+- **Início**: `＋ Novo registro`, `📑 Gerar relatório` e os módulos (Vacinação e auditoria · Decisão de descarte · Desmama · Consultar animal).
+- **Quem registra**: Alejandro, Lucas ou Yasmin. A fazenda é sempre Itaverá (não se pergunta).
+- **Novo registro → O que passou?**
+  - *Entrada pasto* e *Saída de animais*: iguais ao app original (caminhões, lacres, COTA por QR, arquivos de balança e bastão,
+    conciliação, inconformidades). Só mudaram os títulos: **Nome do lote** e **Nome do pasto**.
+  - *Mortandade*: primeiro pergunta **animal vivo ou natimorto**. Vivo → nº do animal; natimorto → nº da mãe. Depois causa,
+    fotos (animal e brinco) e GPS/mapa, como antes.
+  - *Nascimento*: data, nº da mãe, nº do filho, sexo (M/F), raça (Simental PO · Simental · Nelore). O app avisa se o nº do filho
+    já foi usado no ano e cria o bezerro na base (id `AAAA-NNNN`, como no Excel).
+  - *Enfermidade*: nº dos animais + tipo (Manco · Diarreia branca · Diarreia preta · Refugo · Outra). Fica antes de Medicamento.
+  - *Medicamento*: igual ao original (carga simples ou planilha), com busca de animal por nº.
+  - *Transferência de pasto*: nome do lote (puxa o pasto atual e as cabeças), pasto de origem, pasto de destino, cabeças e
+    **peso estimado** (para a lotação em UA/ha).
+  - *Transferência entre lotes*: nº dos animais (puxa o lote atual), lote de origem, lote de destino, peso estimado.
+  - *Protocolo reprodutivo*: **IATF** (vaca + touro, com botão **Replicar** que abre a linha seguinte com o mesmo touro) ou
+    **Diagnóstico de gestação** (vaca + prenhe/vazia).
+  - *Pesagem* (arquivo da balança) e *Perda de brinco*, mantidos do original.
+- **Busca de animal em todo o app**: ao digitar o nº, aparece a lista filtrada da base — vale **anca** (nº marcado), **brinco**
+  (SIAP/RFID, pode digitar só o final) ou nº de bezerro da folha. Ao escolher, mostra a **ficha**: o outro número, categoria, raça,
+  lote, mãe, partos, último peso, prenhez, enfermidades, decisões… Se o nº não existe, o animal entra como **novo**.
+  A mesma anca pode existir no rebanho comercial e no Simental PO, ou em vaca e bezerro: nesse caso a lista pede que se escolha.
+- **Vacinação e auditoria**: abre-se **um lote por vez** (o seletor mostra nome, pasto e cabeças esperadas). Caixa grande:
+  nº + Enter. Animal esperado no lote → entra identificado (✓). **Se o nº não é deste lote** (é de outro lote, consta como
+  morto/vendido, não existe na base ou há vários com o mesmo nº), o app avisa na hora e **anota o nº exatamente como foi lido**,
+  sem identificar ninguém — a decisão fica para o final. *Concluir lote* mostra quantos sobraram (anotados) e quais faltaram;
+  eles vão ao **purgatório**. Lá, cada **nº anotado** tem botões: *É o animal X* (os candidatos da base, com lote), *Animal novo
+  com este nº* e *Erro de leitura*; identificado, o animal passa a "lido em outro lote" e já fica resolvido para o lote onde foi
+  lido (desfazer possível). **Quem faltou** se resolve **tocando no cartão e depois no lote** (barra fixa embaixo) ou **arrastando**;
+  quem faltou num lote e foi lido/identificado em outro já vem resolvido ("mudou de lote"). *Aceitar sugestões*: anotado com um só
+  animal possível = é ele; sem ninguém na base = novo. *Finalizar* salva o registro (publicável como os demais) e atualiza o lote
+  de cada animal identificado; nº anotados sem identificar ficam no registro só como números lidos, sem mexer em nenhum animal.
+  A auditoria pode ser pausada e retomada.
+- **Decisão de descarte**: digite a vaca → ficha completa + **resumo para a decisão** (partos 2025-26, intervalo, filhos e seus
+  pesos, score corporal, gestação, notas de refugo/doença) + histórico → *Manter* / *Descartar* (com motivo).
+- **Desmama**: acrescente vacas (o app traz o bezerro ao pé) ou bezerros (traz a vaca), ou todas as vacas de um lote; carregue o
+  CSV/Excel da balança (os pesos casam pelo brinco) ou digite o peso; marque o **score corporal** (1 a 5) de cada vaca.
+- **Relatórios** (Excel, PDF ou os dois; compartilha pelo WhatsApp/e-mail ou salva): estoque por lote; estoque mês a mês por
+  categoria (nascimentos, compras, mortes, vendas); mortalidade por categoria e mês; nascimentos por vaca (uma linha por vaca);
+  vendas e saídas; pastagem e lotação (UA/ha hoje e média 12 meses — os hectares dos 34 pastos já vêm do mapa);
+  enfermidades e medicamentos; reprodução; auditorias e desmamas; base completa. *Atualizar do banco de dados* traz para o
+  telefone os registros publicados pelos outros celulares.
+- **Aparência**: modo escuro por padrão (Configuração › Aparência: escuro · claro · como o telefone).
+- **Local**: a Itaverá fica em Arroyito, Concepción, Paraguai — o app mantém a leitura de COTA/SENACSA por QR e avisa (sem
+  bloquear) se um ponto de GPS cai fora do Paraguai ou fora do perímetro da fazenda.
+- **Como no original**: tudo o que se escreve é salvo sozinho (rascunhos), *Sair* manda o rascunho ao banco com a senha,
+  *Salvar no banco de dados* pede a senha de 4 números (verificada no servidor), registros ficam na fila sem sinal e sobem sozinhos,
+  cópias de segurança na nuvem, *Recuperar da nuvem*, editar registro (nova versão), PDF + JSON por registro, exportar/importar.
+
+## A base de animais
+
+Gerada do Excel integrado (`tools/gen_base.py`): 3.587 animais — 1.008 vacas e 97 novilhas (anca + RFID), 1.633 bezerros
+2025-26 das folhas (nº da folha, mãe, sexo, raça; 255 com RFID ligado), machos/fêmeas de desmama e recria, touros.
+Os **lotes são sugeridos** a partir das planilhas recebidas (cada lista = um grupo); a composição real se confirma na primeira
+auditoria. Os **34 pastos** vêm do GeoPDF `Mapa_Itavera_2.pdf` (nome, hectares impressos no mapa, categoria da legenda e
+polígono): aparecem em Configuração › Lotes e pastos, no mapa da mortandade (contorno e nome de cada pasto; o app diz em
+que pasto cai o ponto) e no relatório de lotação. Qual lote está em qual pasto se informa na primeira transferência de pasto.
+Perímetro da fazenda: 4.766 ha; soma dos pastos: 2.980 ha; não existem no mapa os pastos 19 e 20.
+
+Estado do rebanho = base + registros do telefone em ordem de data (nascimentos criam bezerros, mortes marcam, transferências e
+auditorias mudam o lote, pesagens guardam pesos, diagnósticos e scores ficam na ficha). Apagar um registro desfaz o efeito.
+
+## Segurança
+
+- Senhas só no servidor (Propriedades do script). O app não guarda nem envia hashes.
+- O `index.html` leva a base de animais inteira (números de anca e brinco): não publique o site em lugar público se isso for problema —
+  um GitHub Pages de repositório privado atende.
+- `servidor_apps_script.gs` deste pacote vem com `FOLDER_ID` vazio e senhas `0000`: troque antes de implantar.
+
+## O que ficou de fora (para a próxima rodada)
+
+- Campos de venda na saída (comprador, preço/kg, preço/cabeça, câmbio) — o relatório de vendas já tem o lugar.
+- Lançamento de gastos (controle do gerente) — não há tela ainda.
+- Desenhar os polígonos dos pastos no PDF da lotação (os dados já estão na base).
+- Área de impressão do histórico de um animal em PDF.
