@@ -48,6 +48,7 @@ STATUS_OVR = {
  (2026,525):'Nº riscado (motivo não anotado)',
  (2026,653):'Nº riscado (motivo não anotado)',
  (2026,567):'Morreu (≈2 dias de vida)',
+ (2026,783):'Nº riscado (motivo não anotado)',
  (2025,545):'Morreu (em 04/11)',
 }
 VACA_OVR = {  # (ano,nº): (vaca_registrada, vaca_num or None, status_leitura)

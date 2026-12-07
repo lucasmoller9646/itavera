@@ -71,14 +71,76 @@ LISTAS_PARICAO = [  # arquivo, (ano, meses), coluna de mês exato?
     ('vaca mes 7.xlsx', 2026, [7]),
     ('vaca mes 8.xlsx', 2026, [8]),
     ('vaca mes 9.xlsx', 2026, [9]),
+    ('vaca mes 10 26.xls', 2026, [10]),   # controle de 07/12/2026
 ]
+ATUAL = os.path.join(os.path.dirname(ZIP), 'atual_2026-12-07')   # controle atual enviado por Lucas em 07/12/2026
+
+# listas do controle atual que dizem em que lote do capataz o animal está hoje (arquivo → lote da contagem)
+LOTE_ATUAL = {
+    'vaca mes 1 e 2 26.xlsx': 'Mês 1-2', 'mes 1 e 2 26.xls': 'Mês 1-2',
+    'vaca mes 3 e 4.xlsx': 'Mês 3-4', 'mes 3 e 4.xls': 'Mês 3-4',
+    'vaca mes 5  e 6.xlsx': 'Mês 5-6', 'mes 5 e 6.xlsx': 'Mês 5-6',
+    'vaca mes 7 e 8.xlsx': 'Mês 7-8', 'mes 7 e 8.xlsx': 'Mês 7-8',
+    'vaca mes 9.xlsx': 'Mês 9', 'mes 9.xlsx': 'Mês 9',
+    'vaca mes 10 26.xls': 'Mês 10',
+    'vaca prenhas.xlsx': 'Prenhadas', 'vaca prenha compra 39.xlsx': 'Prenhadas',
+    'vaca Simental 4 26.xlsx': 'PO',            # vacas PO e bezerros PO: 17A/17C pela regra do parto
+    'macho recria.xlsx': 'Machos', 'macho desmame 11 12 25.xlsx': 'Machos',   # correção de Lucas (07/12): 161 + 64 = 225 ≈ 224 da contagem
+}
+
+def controle_atual():
+    """RFID → (lote, arquivo, linha) pelas listas do controle atual. Na lista PO entram também os bezerros (blocos à direita)."""
+    out = {}
+    if not os.path.isdir(ATUAL): return out
+    for f, lote in LOTE_ATUAL.items():
+        p = os.path.join(ATUAL, f)
+        if not os.path.exists(p): continue
+        df = pd.read_excel(p, header=None, dtype=str).fillna('')
+        for i, r in enumerate(df.values.tolist()):
+            cols = (0, 3, 7) if f.startswith('vaca Simental') else (0,)
+            for c in cols:
+                if c < len(r):
+                    rf = norm_rfid(str(r[c]))
+                    if rf and rf not in out: out[rf] = (lote, f, i + 1)
+    return out
+
+def rfids_atual():
+    """Todos os RFIDs que aparecem em qualquer planilha do controle atual (com ou sem lote definido)."""
+    out = {}
+    if not os.path.isdir(ATUAL): return out
+    for f in sorted(os.listdir(ATUAL)):
+        df = pd.read_excel(os.path.join(ATUAL, f), header=None, dtype=str).fillna('')
+        for r in df.values.tolist():
+            for c in r:
+                rf = norm_rfid(str(c))
+                if rf: out.setdefault(rf, f)
+    return out
+
+def rfid_atual_78():
+    """nº → RFID na lista 'vaca mes 7 e 8' do controle atual: corrige o RFID das listas antigas 'vaca mes 7' e 'vaca mes 8'
+    (5 vacas — 17, 328, 811, 909, 1445 — vinham com o RFID de outra vaca; a lista nova bate com o cadastro mestre)."""
+    p = os.path.join(ATUAL, 'vaca mes 7 e 8.xlsx')
+    if not os.path.exists(p): return {}
+    df = pd.read_excel(p, header=None, dtype=str).fillna('')
+    return {norm_num(str(r[1]).strip()): norm_rfid(str(r[0])) for r in df.values.tolist() if norm_num(str(r[1]).strip()) is not None}
+
 def paricao():
     out = []
+    fix78 = rfid_atual_78()
+    CA = controle_atual()
+    mest = {}
+    for m in master():
+        if m['vaca'] is not None and m['rfid']: mest.setdefault(m['vaca'], set()).add(m['rfid'])
     for f, yr, ms in LISTAS_PARICAO:
         for ln, v in rows(f):
             v = v + [''] * 5
             d = dict(arquivo=f, linha=ln, rfid=norm_rfid(v[0]), rfid_raw=v[0], vaca_raw=v[1], vaca=norm_num(v[1]), ano=yr, meses=ms,
                      col3=v[2], col4=v[3])
+            if f in ('vaca mes 7.xlsx', 'vaca mes 8.xlsx') and fix78.get(d['vaca']) and fix78[d['vaca']] != d['rfid']:
+                d['rfid_lista_antiga'] = d['rfid']; d['rfid'] = fix78[d['vaca']]
+            elif CA and d['rfid'] and d['rfid'] not in CA and len(mest.get(d['vaca'], ())) == 1:
+                mr = next(iter(mest[d['vaca']]))
+                if mr in CA and mr != d['rfid']: d['rfid_lista_antiga'] = d['rfid']; d['rfid'] = mr
             if f.startswith('vaca mes 1 e 2'):
                 m = re.match(r'(\d+)\s+26', v[2]); d['mes_exato'] = int(m.group(1)) if m else None; d['obs'] = v[3]
             elif f.startswith('vaca mes 8'):
@@ -120,6 +182,26 @@ def po_femeas():
                             num_raw=v[9], sexo=(v[10] or 'm').upper()[:1]))
     return vacas, bez
 
+def po_atual():
+    """Lista 'vaca Simental 4 26' (controle de 07/12/2026), mesmo desenho da lista PO antiga com uma coluna de conferência no lugar do
+    peso: (A) vaca RFID · nº · conferência ('parindo', nº repetido) · (B) bezerra RFID · nº · sexo · obs · (C) bezerro RFID · nº · sexo."""
+    f = 'vaca Simental 4 26.xlsx'; p = os.path.join(ATUAL, f)
+    vacas, bez = [], []
+    if not os.path.exists(p): return vacas, bez
+    df = pd.read_excel(p, header=None, dtype=str).fillna('')
+    for i, v in enumerate(df.values.tolist()):
+        v = [str(x).strip() for x in v] + [''] * 12; ln = i + 1
+        if v[0] or v[1]:
+            conf = v[2]
+            obs = 'parindo (controle 07/12/2026)' if conf.lower() == 'parindo' else (f'conferência: "{conf}"' if conf and conf.split()[0].lstrip('0') != v[1].lstrip('0') else '')
+            vacas.append(dict(arquivo=f, linha=ln, rfid=norm_rfid(v[0]), rfid_raw=v[0], vaca_raw=v[1].split('/')[0], vaca=norm_num(v[1].split('/')[0]),
+                              peso=None, peso_raw='', obs=obs))
+        if v[3] or v[4]:
+            bez.append(dict(arquivo=f, linha=ln, bloco='bezerras PO', rfid=norm_rfid(v[3]), rfid_raw=v[3], num_raw=v[4], sexo=(v[5] or 'f').upper()[:1]))
+        if v[7] or v[8]:
+            bez.append(dict(arquivo=f, linha=ln, bloco='bezerros PO machos', rfid=norm_rfid(v[7]), rfid_raw=v[7], num_raw=v[8], sexo=(v[9] or 'm').upper()[:1]))
+    return vacas, bez
+
 def novilha_touro():
     out = []
     for ln, v in rows('novilha Nelore com touro.xlsx'):
@@ -134,6 +216,15 @@ def prenhas():
         v = v + [''] * 4
         out.append(dict(arquivo='vaca prenhas.xlsx', linha=ln, rfid=norm_rfid(v[0]), rfid_raw=v[0], vaca=norm_num(v[1]), vaca_raw=v[1],
                         info=v[2], obs=v[3]))
+    return out
+
+def compra39():
+    """Vacas prenhas compradas (lista 'vaca prenha compra 39', controle de 07/12/2026): RFID + nº novo (1531-1569)."""
+    out = []
+    for ln, v in rows('vaca prenha compra 39.xlsx'):
+        v = v + [''] * 3
+        if not v[0] and not v[1]: continue
+        out.append(dict(arquivo='vaca prenha compra 39.xlsx', linha=ln, rfid=norm_rfid(v[0]), rfid_raw=v[0], vaca=norm_num(v[1]), vaca_raw=v[1], obs=v[2]))
     return out
 
 def descarte():
@@ -175,13 +266,31 @@ def animais():
         obs = ' '.join(x for x in (v[3] if v[3].startswith(('leu', '29', '33')) or '?' in v[3] else '', v[4], '' if r else (v[0] or 'sem RFID')) if x)
         rec(f, ln, v, rfid=r, rfid_raw=v[0], num_bezerro=v[1], sexo=v[2].strip().upper()[:1], nasc_txt='5/6 26',
             raca_obs=v[3] if (v[3] and not v[3].startswith(('leu', '29', '33')) and '?' not in v[3]) else '', obs=obs, categoria='Bezerro(a) 2026')
+    f = 'mes 7 e 8.xlsx'   # controle de 07/12/2026: RFID · nº de nascimento · sexo · raça
+    for ln, v in rows(f):
+        v += [''] * 4
+        rec(f, ln, v, rfid=norm_rfid(v[0]), rfid_raw=v[0], num_bezerro=v[1], sexo=v[2].strip().upper()[:1], nasc_txt='7/8 26',
+            raca_obs=v[3], categoria='Bezerro(a) 2026')
+    f = 'mes 9.xlsx'
+    for ln, v in rows(f):
+        v += [''] * 4
+        sx = {'MACHO': 'M', 'HEMBRA': 'F', 'FEMEA': 'F'}.get(v[2].strip().upper(), v[2].strip().upper()[:1])
+        rc = {'SIMENTAL': 'Simental', 'NELORE': 'Ne'}.get(v[3].strip().upper(), v[3])
+        rec(f, ln, v, rfid=norm_rfid(v[0]), rfid_raw=v[0], num_bezerro=v[1], sexo=sx, nasc_txt='9 26', mes_bez=9, raca_obs=rc, categoria='Bezerro(a) 2026')
+    f = 'macho recria.xlsx'   # controle atual: os machos de 2025 (3/4 a 7/8) que formam o lote dos machos junto com os de nov-dez/25
+    p = os.path.join(ATUAL, f)
+    if os.path.exists(p):
+        for i, v in enumerate(pd.read_excel(p, header=None, dtype=str).fillna('').values.tolist()):
+            v = [str(x).strip() for x in v] + [''] * 7
+            if norm_rfid(v[0]): rec(f, i + 1, v, rfid=norm_rfid(v[0]), rfid_raw=v[0], sexo='M', nasc_txt=v[1] if bimestre(v[1])[1] else '',
+                                    categoria='Macho recria (lista "macho recria")')
     f = 'macho desmame.xlsx'
     for ln, v in rows(f):
         v += [''] * 6
         if v[1] in ('MACHO', 'guacho'):
             rec(f, ln, v, rfid=norm_rfid(v[0]), rfid_raw=v[0], sexo='M', obs=' '.join(x for x in v[1:] if x), categoria='Macho desmama'); continue
         rec(f, ln, v, rfid=norm_rfid(v[0]), rfid_raw=v[0], sexo='M', nasc_txt=v[1], raca_obs=v[2] if not v[2].endswith('?') else '',
-            obs=(v[2] if v[2].endswith('?') else '') + (' ' + v[5] if v[5] else ''), pesos=[('Peso 1', v[3]), ('Peso 2', v[4])], categoria='Macho desmama')
+            obs=((v[2] if v[2].endswith('?') else '') + ' ' + ' '.join(x for x in v[5:7] if x)).strip(), pesos=[('Peso 1', v[3]), ('Peso 2', v[4])], categoria='Macho desmama')
     for f, sx, cat in (('macho desmame 11 12 25.xlsx', 'M', 'Macho desmama'), ('novilha desmame 11 12.xlsx', 'F', 'Fêmea desmama')):
         for ln, v in rows(f):
             v += [''] * 5
@@ -230,6 +339,7 @@ def animais():
             obs=' '.join(x for x in ((v[3] if not dt else ''), v[6], (v[2] if norm_num(v[2]) is None else '')) if x),
             pesos=[(f'Peso {dt}' if dt else 'Peso', v[2])], categoria='Macho Simental PO')
     vacas, bez = po_femeas()
+    bez = bez + po_atual()[1]
     for b in bez:
         rec(b['arquivo'], b['linha'], [b['rfid_raw'], b['num_raw']], rfid=b['rfid'], rfid_raw=b['rfid_raw'], num_bezerro=b['num_raw'], sexo=b['sexo'],
             raca_obs='Simental PO', obs=('' if b['rfid'] else b['rfid_raw']), categoria=b['bloco'].capitalize())

@@ -75,6 +75,8 @@ LOTE_LISTA = {   # lotes SUGERIDOS: cada lista/planilha recebida = um grupo de a
     'mes 1 e 2 26.xls': 'Bezerros 2026 (jan-fev)',
     'mes 3 e 4.xls': 'Bezerros 2026 (mar-abr)',
     'mes 5 e 6.xlsx': 'Bezerros 2026 (mai-jun)',
+    'mes 7 e 8.xlsx': 'Bezerros 2026 (jul-ago)',
+    'mes 9.xlsx': 'Bezerros 2026 (set)',
 }
 
 out = []
@@ -92,7 +94,7 @@ for k, v in V.items():
              pesos=[['Peso (lista PO)', v['peso']]] if v['peso'] not in ('', None) else [],
              paricao=v['paricao'], conflito=v['num_conflito'],
              dup=len(por_chave.get(v['chave'], [])) > 1,
-             lote='Simental PO fêmeas' if v['rebanho'] == 'PO' else ('Vacas prenhas (lista out/26)' if v['prenhe'] else 'Vacas de cria'),
+             lote='Simental PO fêmeas' if v['rebanho'] == 'PO' else ('Vacas prenhas (lista dez/26)' if v['prenhe'] else 'Vacas de cria'),
              st='Vivo')
     out.append(clean(a)); ids.add(k)
 
@@ -116,11 +118,13 @@ for b in B:
             if a['categoria'] and not extra.get('lote'): extra['lote'] = LOTE_LISTA.get(a['arquivo'], '')
             if a['raca_obs'] and not b['raca_anot']: extra['raca_lista'] = a['raca_obs']
             if a['checks']: extra['checks'] = '; '.join(a['checks'])
+            if a['categoria'] == 'Touro Simental': extra['touro'] = ('lista de touros: ' + a['obs']).strip(': ')
         calf_rfid[rf] = b['id']
+    if extra.get('touro'): cat = 'Touro'          # macho PO nascido aqui que hoje está na lista de touros
     mae_ids = b.get('vaca_cad', [])
     a = dict(id=b['id'], anca=str(b['num']), ano=b['ano'], brinco=rf, cat=cat, reb=b['rebanho'], sexo=sexo, raca=b['raca'],
              nasc=b['anomes'], mae=b['vaca_reg'] or '', mae_chave=b['chave'], mae_id=mae_ids[0] if len(mae_ids) == 1 else '',
-             st=b['status'], obs=b['obs'], pesos=pesos, gemeo=b['gemeo'], guacho=b['guacho'], leite=b['leite'],
+             st=b['status'], obs=' · '.join(x for x in (b['obs'], extra.get('touro', '')) if x), pesos=pesos, gemeo=b['gemeo'], guacho=b['guacho'], leite=b['leite'],
              vaca_status=b['vaca_status'], lote=extra.get('lote', '') or ('Bezerros 2026 (ao pé)' if b['ano'] == 2026 else 'Desmama 2025'),
              checks=extra.get('checks', ''))
     out.append(clean(a)); ids.add(b['id'])
@@ -131,6 +135,7 @@ for key, ap in animais.items():
     a0 = ap[0]
     sexo = next((a['sexo'] for a in ap if a['sexo']), '')
     cat = cat_lista(a0['categoria'], sexo)
+    if any(a['categoria'].startswith('Macho recria') for a in ap): cat = 'Macho recria'   # recria (pesados na lista "lucas macho 1"), hoje no lote dos machos
     pesos = []
     for a in ap:
         for lab, val in a['pesos']:

@@ -17,6 +17,13 @@ Quem vai para cada lote (só o que a base permite dizer com segurança):
   desmama, novilhas, machos: ficam sem lote até a primeira auditoria (a base de 2025 tem animais que já saíram)."""
 import os, sys, json, glob, re
 from collections import Counter
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import sources as S
+    CONTROLE = S.controle_atual()          # RFID → (lote, arquivo, linha) — listas do controle de 07/12/2026
+    NO_CONTROLE = S.rfids_atual()          # RFID → 1ª planilha do controle atual em que aparece
+except Exception as e:
+    print('controle atual indisponível:', e); CONTROLE = {}; NO_CONTROLE = {}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.join(os.path.dirname(HERE), 'app_itavera')
@@ -54,7 +61,7 @@ def aplicar(base, verbose=True):
     def L(n): return ix[n] if n in ix else None
     TOURO = [(r'prenha', 'Prenhadas'), (r'puro', 'PO 17A'), (r'm[eê]s\s*1\D+2', 'Mês 1-2'), (r'm[eê]s\s*3\D+4', 'Mês 3-4'),
              (r'm[eê]s\s*(5\D+6|6\D+5)', 'Mês 5-6')]
-    cont = Counter(); ao_pe = []
+    cont = Counter(); ao_pe = []; fora = []
     for a in base['animais']:
         old = a.pop('l', None)
         if 'ls' not in a and old is not None: a['ls'] = old
@@ -64,8 +71,22 @@ def aplicar(base, verbose=True):
         p26 = [p for p in a.get('partos', []) if p[0] == 2026]
         nasc = str(a.get('nasc', ''))
         destino = None
-        if cat == 'Touro':
+        ca = CONTROLE.get(a.get('brinco') or '') if CONTROLE else None
+        a.pop('ctl', None)
+        if NO_CONTROLE.get(a.get('brinco') or ''): a['ctl'] = NO_CONTROLE[a['brinco']]   # planilha do controle atual onde aparece
+        bez = cat in ('Bezerro', 'Bezerra', 'Bezerro(a)')
+        if ca and cat != 'Touro':
+            destino = ca[0]
+            if destino == 'PO':
+                destino = 'PO 17A' if (cat != 'Vaca' or p26) else 'PO 17C'
+        elif CONTROLE and (cat in ('Vaca', 'Novilha') or (bez and a.get('brinco') and nasc[:7] <= '2026-09')) and not a.get('ctl') and a.get('st', 'Vivo') == 'Vivo':
+            destino = None                                   # não aparece em nenhuma planilha do controle atual → aguarda auditoria
+            fora.append(a)
+        elif CONTROLE and bez and nasc[:7] >= '2026-10' and not po:
+            destino = 'AO_PE'                                # nascidos depois das listas com brinco → lote da mãe
+        elif cat == 'Touro':
             obs = (a.get('obs') or '').lower(); destino = 'Touros'
+            if 'lista de touros:' in obs: obs = obs.split('lista de touros:')[1]   # vale a observação da lista de touros
             for rx, n in TOURO:
                 if re.search(rx, obs): destino = n; break
         elif po:
@@ -100,6 +121,7 @@ def aplicar(base, verbose=True):
         print('estoque', est['data'], '·', base['estoque']['cabecas'], 'cabeças em', len(lotes), 'lotes')
         for l in lotes: print('  %-16s pasto %-8s contagem %4d · identificados na base %4d' % (l['nome'], l['pasto'], l['cabecas'], cont[l['nome']]))
         print('  sem lote (aguardam auditoria):', cont['(sem lote)'])
+        if CONTROLE: print('  controle atual: %d RFIDs nas listas · vacas/novilhas da base fora das listas: %d' % (len(CONTROLE), len(fora)))
         if 'hist_lotacao' in base: print('histórico:', len(base['hist_lotacao']['meses']), 'meses ·', len(base['hist_lotacao']['transf']), 'transferências')
     return base
 

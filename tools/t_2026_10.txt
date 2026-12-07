@@ -65,6 +65,7 @@ vaca 1274|natimorto|natimorto|vaca 1274 natimorto
 vaca 161|natimorto|natimorto (Ne)|vaca 161 natimorto Ne
 brinco 4054 (Simental PO)|natimorto|natimorto — vaca Simental PO identificada pelo brinco 4054|Simental PO brinco 4054 natim[orto] (cortado na borda)
 vaca 1230|natimorto|natimorto|vaca 1230 natimorto (3º dígito pode ser 2 → 1220)
+vaca 667|aborto|aborto|vaca 667 aborto (foto da folha original, 07/12/2026; a lista do lote Mês 10 também anota "aborto")
 #SHEET 2026_10b | Outubro 2026 (folha 2) | src=2026_10b.jpeg
 733|m|879||||
 734|f|760|Ne|||
@@ -80,7 +81,7 @@ vaca 1230|natimorto|natimorto|vaca 1230 natimorto (3º dígito pode ser 2 → 12
 744|m|1456||||
 745|m|345||||
 746|m|1317|S||12.10|
-747|f|1501|S|||releitura na foto de 07/12/2026 (antes lido 1561)
+747|f|1501|S|||folha original diz 1561 (número que não existe); cópia passada a limpo e lista do lote Mês 10 trazem 1501
 748|f|130|S|||
 749|m|1346|S|||
 750|m|1143|S|||
@@ -92,21 +93,21 @@ vaca 1230|natimorto|natimorto|vaca 1230 natimorto (3º dígito pode ser 2 → 12
 756|f|1161|puro|||
 757|f|1482|S||22.10|
 758|m|225|S|||
-759|m|1457|S|||releitura na foto de 07/12/2026 (antes lido 1427)
+759|m|1457|S|||folha original diz 1427 (linha marcada em amarelo); cópia passada a limpo e lista do lote Mês 10 trazem 1457 (1427 já pariu o 636 em set/26)
 #SHEET 2026_10c | Outubro 2026 (folha 3) | src=fotos de 07/12/2026
-#NOTA_FOLHA Folha nova com coluna S/N preenchida (S = Simental F1, N = Nelore, P.O = Simental PO). 792 e 799 informados por Lucas em 07/12/2026; 793-798 não constam.
+#NOTA_FOLHA Folha nova com coluna S/N preenchida (S = Simental F1, N = Nelore, P.O = Simental PO). 792-799 escritos abaixo da grade na folha original (foto de 07/12/2026) (796 e 797 sem anotação de raça → Simental F1 por padrão).
 760|m|1473|S|10||
 761|f|344|S|10||
 762|f|109|Ne|10||
 763|m|1469|S|10||
 764|m|164|Ne|10||
-765|f|121|Ne|10||
+765|f|121|Ne|10|24.10|
 766|f|1094|Ne|10||
-767|m|195|S|10||
+767|m|195|S; morreu|10||folha original: "767 morreu" (marcado em amarelo)
 768|m|1477|S|10||
 769|m|646|S|10||
 770|f|336|Ne|10||
-771|m|04|S|10||
+771|m|04|S|10|27.10|
 772|m|1209|Ne|10||
 773|f|1020|Ne|10||
 774|f|1452|S|10||
@@ -117,8 +118,8 @@ vaca 1230|natimorto|natimorto|vaca 1230 natimorto (3º dígito pode ser 2 → 12
 779|f|1101|Ne|10||
 780|m|13|Ne|10||
 781|f|921|Ne|10||
-782|f|230|Ne|10||
-783|f|1310|Ne|10||
+782|f|230|Ne|10|28.10|
+783|f|1310|Ne|10||nº 783 riscado na folha original
 784|f|772|Ne|10||
 785|f|551|Ne|10||
 786|f|201|Ne|10||
@@ -127,5 +128,11 @@ vaca 1230|natimorto|natimorto|vaca 1230 natimorto (3º dígito pode ser 2 → 12
 789|f|375|S|10||
 790|f|1049|Ne|10||
 791|m|618|S|10||
-792|m|614|S|10||informado por Lucas em 07/12/2026 (fora das fotos)
-799|f|324|Ne|10||informado por Lucas em 07/12/2026 (fora das fotos)
+792|m|614|S|10|30.10|
+793|m|776|Ne|10||
+794|f|1118|Ne|10||
+795|m|1237|Ne|10||"No" interpretado como Ne (Nelore)
+796|f|707||10||
+797|f|1484||10||
+798|m|366|Ne|10||sexo: "f" riscado, corrigido para "m"
+799|f|324|Ne|10||

@@ -16,7 +16,7 @@ def run():
         b['chave'] = '' if b['vaca_num'] is None else (f"PO-{b['vaca_num']}" if b['rebanho'] == 'PO' else str(b['vaca_num']))
         b['anomes'] = f"{b['ano']}-{b['mes_ref']:02d}"
     bid = {b['id']: b for b in B}
-    M = S.master(); AL = S.alltec(); POV, _ = S.po_femeas(); NT = S.novilha_touro(); PR = S.prenhas(); DE = S.descarte(); PA = S.paricao()
+    M = S.master(); AL = S.alltec(); POV, _ = S.po_femeas(); NT = S.novilha_touro(); PR = S.prenhas(); DE = S.descarte(); PA = S.paricao(); CP = S.compra39()
     AN = S.animais()
 
     # ================= VACAS =================
@@ -57,6 +57,10 @@ def run():
         v['peso'] = p['peso'] if p['peso'] is not None else ''
         if p['peso_raw']: v['obs'].append(f"lista PO: {p['peso_raw']}")
         if p['obs']: v['obs'].append(f"lista PO: {p['obs']}")
+    for p in S.po_atual()[0]:
+        v = get(p['rfid'], 'PO', p['vaca'], 'po26', p['linha'])
+        v['rebanho'] = 'PO'; v['nums'][p['vaca_raw']] += 1; v['fontes'].append(f"Vacas Simental (controle 07/12/2026) l.{p['linha']}")
+        if p['obs']: v['obs'].append(f"lista PO dez/26: {p['obs']}")
     for n in NT:
         v = get(n['rfid'], 'Comercial', n['vaca'], 'novtouro', n['linha'])
         v['nums'][n['vaca_raw']] += 1; v['fontes'].append(f"Novilha Nelore com touro l.{n['linha']}"); v['novilha_touro'] = 'Sim'
@@ -68,6 +72,11 @@ def run():
         v['prenhe'] = p['info'] or 'Sim'
         if p['info'] == 'novilha': v['categoria'] = 'Novilha'
         if p['obs']: v['obs'].append(f"prenhas: {p['obs']}")
+    for c in CP:
+        v = get(c['rfid'], 'Comercial', c['vaca'], 'compra39', c['linha'])
+        v['nums'][c['vaca_raw']] += 1; v['fontes'].append(f"Vaca prenha compra 39 l.{c['linha']}")
+        v['origem'] = v['origem'] or 'Compra (lote de 39 vacas prenhas, controle de 07/12/2026)'; v['prenhe'] = v['prenhe'] or 'Sim (compra)'
+        if c['obs']: v['obs'].append(f"compra 39: {c['obs']}")
     for d in DE:
         v = get(d['rfid'], 'Comercial', d['vaca'], 'descarte', d['linha'])
         v['nums'][d['vaca_raw']] += 1; v['fontes'].append(f"Vaca descarte l.{d['linha']}"); v['descarte'] = d['motivo'] or 'Sim'
@@ -88,6 +97,23 @@ def run():
         v['num'] = normal.most_common(1)[0][0] if normal else None
         v['num_conflito'] = sorted(normal) if len(normal) > 1 else []
         v['chave'] = '' if v['num'] is None else (f"PO-{v['num']}" if v['rebanho'] == 'PO' else str(v['num']))
+    # brinco reposto: o controle atual (07/12/2026) traz para a vaca um RFID que não está em nenhum cadastro, e o nº dela bate com
+    # uma única vaca do cadastro mestre/brincagem → é a mesma vaca com brinco novo (fica o id antigo; o brinco passa a ser o novo)
+    CA = S.controle_atual()
+    def so_atual(v): return v['rfid'] in CA and not any(f.startswith(('Cadastro', 'Brincagem', 'Fêmeas Simental PO')) for f in v['fontes'])
+    pc = defaultdict(list)
+    for k, v in vacas.items():
+        if v['chave']: pc[v['chave']].append(k)
+    for ch, ks in pc.items():
+        if len(ks) != 2: continue
+        novos = [k for k in ks if so_atual(vacas[k])]; cad = [k for k in ks if vacas[k]['rfid'] not in CA]
+        if len(novos) == 1 and len(cad) == 1 and novos[0] != cad[0] and vacas[cad[0]]['rfid'] not in CA:
+            n, c = vacas[novos[0]], vacas[cad[0]]
+            c['brinco_ant'] = c['rfid']; c['rfid'] = n['rfid']
+            c['obs'].append(f"brinco reposto: o controle de 07/12/2026 traz o RFID {n['rfid']} (antes {c['brinco_ant']})")
+            c['fontes'] += n['fontes']; c['paricao'] += n['paricao']; c['obs'] += n['obs']; c['prenhe'] = c['prenhe'] or n['prenhe']
+            for kk, cc in n['nums'].items(): c['nums'][kk] += cc
+            del vacas[novos[0]]
     # mesmo nº em mais de um RFID (dentro do mesmo rebanho)
     por_chave = defaultdict(list)
     for k, v in vacas.items():
@@ -108,7 +134,7 @@ def run():
     for p in PA:
         for mo in p['meses']:
             lists[(p['ano'], mo)].add(p['vaca']); covered.add((p['ano'], mo))
-    prenhas_nums = {p['vaca'] for p in PR}
+    prenhas_nums = {p['vaca'] for p in PR} | {c['vaca'] for c in CP}
     mby = defaultdict(list)
     for m in M:
         if m['vaca'] is not None: mby[m['vaca']].append(m)
@@ -136,9 +162,11 @@ def run():
             near = any(n in lists[(b['ano'], b['mes_ref'] + d)] for d in (-1, 1))
             ev.append(f'lista de parição {b["mes_ref"]}/{b["ano"]}: ' + ('consta ✔' if inl else ('consta no período vizinho' if near else 'não consta ✘')))
             ok = (ok is not False and (inl or near)) if ok is not None else (inl or near)
-        elif b['ano'] == 2026 and b['mes_ref'] == 10:
+        elif b['ano'] == 2026 and b['mes_ref'] >= 10:
             inp = n in prenhas_nums
-            ev.append('lista de prenhas: ' + ('consta ✔' if inp else 'não consta'))
+            in10 = n in lists.get((2026, 10), set())
+            ev.append('lista de prenhas: ' + ('consta ✔' if inp else ('não consta; está na lista do lote Mês 10' if in10 else 'não consta')))
+            inp = inp or in10
             ok = inp if ok is None else ok
         if n not in existe and b['ano'] == 2026:
             ev.append('vaca não encontrada em nenhum cadastro')
@@ -152,7 +180,7 @@ def run():
         raw = a['num_bezerro']
         if not raw or a['arquivo'] in ('touro simental.xlsx', 'SIMENTAL MACHO SEPARADO.xlsx'): return [], ''
         cands = nums_of(raw)
-        if a['arquivo'] in ('mes 3 e 4.xls', 'mes 5 e 6.xlsx'):
+        if a['arquivo'] in ('mes 3 e 4.xls', 'mes 5 e 6.xlsx', 'mes 7 e 8.xlsx', 'mes 9.xlsx'):
             years = [2026]
         else:
             years = [2025, 2026]
@@ -172,6 +200,8 @@ def run():
         opts.sort(reverse=True)
         best = [o for o in opts if o[0] == opts[0][0]]
         if len(best) == 1 and best[0][0] >= 2: return [best[0][1]], ''
+        if len(best) == 1 and best[0][0] < 0:   # nº existe, mas raça/sexo não batem (ex.: macho PO de 2025 × bezerro Nelore de 2026)
+            return [], 'nº de bezerro não bate com o nascimento ' + best[0][1] + ' (raça/sexo diferentes)'
         return [o[1] for o in best], 'ligação ambígua: ' + ', '.join(o[1] for o in best)
     for a in AN:
         a['link'], a['link_obs'] = link_calf(a)
@@ -182,7 +212,8 @@ def run():
             if a['sexo'] and b['sexo_n'] != a['sexo']: a['checks'].append(f'sexo diverge (lista {a["sexo"]} × folha {b["sexo_n"]})')
             if a.get('mes_bez') and a['mes_bez'] != b['mes_ref']: a['checks'].append(f'mês diverge (lista {a["mes_bez"]} × folha {b["mes_ref"]})')
             if a['raca_obs'].lower().startswith(('ne', 'nel')) and b['raca'] != 'Nelore PO': a['checks'].append(f'raça: lista "{a["raca_obs"]}" × folha {b["raca"]}')
-            if b['raca'] == 'Nelore PO' and a['arquivo'] in ('mes 3 e 4.xls', 'mes 5 e 6.xlsx') and not a['raca_obs']:
+            if a['raca_obs'].lower().startswith('sim') and b['raca'] == 'Nelore PO': a['checks'].append(f'raça: lista "{a["raca_obs"]}" × folha Nelore')
+            if b['raca'] == 'Nelore PO' and a['arquivo'] in ('mes 3 e 4.xls', 'mes 5 e 6.xlsx', 'mes 7 e 8.xlsx') and not a['raca_obs']:
                 a['checks'].append('folha anota Nelore; lista sem anotação de raça')
     # agrupa por RFID
     animais = defaultdict(list)
@@ -209,8 +240,8 @@ def run():
         if p['peso'] is not None:
             pes.append(dict(rfid=p['rfid'], arquivo=p['arquivo'], linha=p['linha'], pesagem='Peso (lista fêmeas PO)', peso=p['peso'], obs=p['obs'], categoria=f'Vaca PO {p["vaca_raw"]}', nasc=''))
 
-    return dict(B=B, E=E, N=N, bid=bid, M=M, AL=AL, POV=POV, NT=NT, PR=PR, DE=DE, PA=PA, AN=AN, vacas=vacas, por_chave=por_chave,
-                animais=animais, rfid_by_birth=rfid_by_birth, pes=pes, lists=lists, covered=covered, mby=mby)
+    return dict(B=B, E=E, N=N, bid=bid, M=M, AL=AL, POV=POV, NT=NT, PR=PR, DE=DE, PA=PA, CP=CP, AN=AN, vacas=vacas, por_chave=por_chave,
+                animais=animais, rfid_by_birth=rfid_by_birth, CA=CA, pes=pes, lists=lists, covered=covered, mby=mby)
 
 if __name__ == '__main__':
     R = run()
