@@ -205,10 +205,12 @@ def compact(a):
 comp = [compact(a) for a in out]
 
 base = dict(versao='base-itavera/1', gerado_em=datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), estancia='Itaverá',
-            fonte='Base_Nascimentos_Itavera_v2_integrada.xlsx (folhas de nascimento 2025-26 + 24 planilhas)',
+            fonte='Base_Nascimentos_Itavera_v2_integrada.xlsx (folhas de nascimento jan/2025 a dez/2026, fotos até 07/12/2026 + 24 planilhas)',
             racas={'NE': 'Nelore', 'F1': 'Simental (F1)', 'PO': 'Simental PO', 'LE': 'Leiteira'},
             animais=comp, lotes=lotes, pastos=pastos, perimetro=perimetro,
             pastos_fonte='Mapa_Itavera_2.pdf (GeoPDF QGIS 2026, SIRGAS 2000 / UTM 21S) — hectares impressos no mapa')
+import aplicar_estoque   # lotes reais do capataz + histórico do WhatsApp (app_itavera/dados/), quando existirem
+base = aplicar_estoque.aplicar(base)
 js = json.dumps(base, ensure_ascii=False, separators=(',', ':'))
 open(os.path.join(OUT_DIR, 'base_itavera.json'), 'w', encoding='utf-8').write(js)
 open(os.path.join(OUT_DIR, 'parts', 'base.js'), 'w', encoding='utf-8').write('window.BASE_ITAVERA=' + js + ';\n')

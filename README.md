@@ -1,8 +1,38 @@
-# Manejo e rastreabilidade · Estancia Itavera — versão 1.2
+# Manejo e rastreabilidade · Estancia Itavera — versão 1.5
 
 App de celular (PWA, funciona sem sinal) para o registro de manejo e a rastreabilidade da Fazenda Itaverá.
 É uma **duplicata do "Registro de manejo" da Rural Bioenergía (v3.11)** adaptada para a Itaverá — outro grupo
 econômico: pasta do Drive, planilha, senhas, e-mail e base de animais próprios, sem nada em comum com a Ypoti.
+
+## Novidades da versão 1.5
+
+**Base de nascimentos atualizada em 07/12/2026** — folhas de outubro (746-791), novembro (800-875) e dezembro (876-896) transcritas das fotos (tools/t_2026_10.txt, t_2026_11.txt, t_2026_12.txt). A coluna S/N das folhas novas entra como raça anotada (S = Simental F1, N = Nelore, P.O = Simental PO). Releituras: 747 = vaca 1501 e 759 = vaca 1457. O 871 tem a mãe anotada pelo brinco 4406 (vaca 672). Os nº 792 e 799 foram informados por Lucas; 793-798 não existem nas folhas. Bezerros nascidos depois da contagem de 23/10 em mês sem lote próprio ficam no lote da mãe, e a vaca continua em Prenhadas até o capataz informar o lote novo.
+
+- **Cada pessoa entra com o seu código.** O app abre pedindo o código pessoal de 6 números; depois de entrar uma vez, não pede mais (funciona sem sinal). Sem código dá para preencher registros, que ficam como rascunho no telefone, mas não para salvar no banco, gerar relatórios nem abrir os módulos. A senha da fazenda (4 números) deixou de existir.
+- **Usuários e acessos na planilha (back-office).** Aba `usuarios` da planilha do banco: `usuario · nome · codigo · modulos · rol · estado`. O servidor cria a aba sozinho com Lucas e Yasmin (todos os módulos) e Alejandro (mortandade, enfermidade e medicação, transferência de pasto e transferência entre lotes), com códigos aleatórios. Para acrescentar alguém, é só uma linha nova; para cortar o acesso, `estado = inativo`; trocar o código desconecta os telefones da pessoa. A aba `modulos` lista os códigos (`todos`, `mortalidad`, `medicamento`, `transf_pasto`, `transf_lote`, `nacimiento`, `entrada`, `salida`, `reprodutivo`, `pesaje_simple`, `perdida_boton`, `auditoria`, `descarte`, `desmama`, `brincagem`, `guia`, `animal`, `relatorios`, `config`). O app confere os módulos ao abrir com sinal, e o servidor recusa registros de módulos não liberados.
+- **Quem registra** vem do usuário que entrou (não há mais lista fixa de nomes).
+- **Transferência de pasto e entre lotes sem origem obrigatória.** Se o lote já tem pasto registrado, ele é usado como origem.
+- **Pasto pelo mapa.** Todo campo de pasto tem o botão 🗺 Mapa: abre o mapa dos pastos (aproximar com dois dedos ou ＋/－), toca-se no pasto e "Usar este pasto". Escrever o nome continua funcionando, com sugestões.
+- **Nascimento: nº sugerido.** O app propõe o próximo número da sequência do ano (o maior nº de bezerro do ano + 1, juntando a base, os registros do telefone e, com sinal, o que já está no banco).
+- **Relatório "Lista de nascimentos"**: entre as datas escolhidas, a mesma folha do campo — NÚMERO · MES · SEXO · VACA · S/N — em grade, duas colunas por página, em ordem de número; no fim, o resumo por mês e por raça. O Excel traz as mesmas colunas primeiro e depois brincos, lote e situação.
+- Segurança: todas as rotas do servidor que leem ou gravam dados exigem sessão (só `ping`, `base_info` e `login` são livres).
+
+## Novidades da versão 1.4
+
+- **Enfermidade e medicação num registro só.** O botão "Enfermidade e medicação" pergunta primeiro o que se registra: *Enfermidade* (com a pergunta "o animal foi medicado?": sim → protocolo e doses; não → só os animais doentes) ou *Medicação de rotina* (sem enfermidade: vermífugo, vitamina…, com motivo opcional). Os registros antigos de "Enfermidade" continuam abrindo e entrando nos relatórios.
+- **Decisão de descarte em lote.** Escolhem-se as vacas uma por uma (ficha e histórico de cada), a decisão vai para a lista da rodada e no fim salva-se tudo junto, num registro só. Se há vacas para descartar, o app pergunta se passam para o lote "Descarte" (ou o lote cujo nome tenha "descarte"). A rodada fica guardada no telefone e na nuvem até ser salva.
+- **Relatório "Nascimentos do mês (folha)"** com a estrutura da folha do campo: NÚMERO · MÊS · SEXO · VACA · RAÇA (S = Simental F1, N = Nelore, PO), mês a mês, e depois brinco da vaca e situação. O PDF de cada registro de nascimento começa com essa mesma linha.
+- **Correção:** nas linhas de animal (IATF, diagnóstico, enfermidade, transferência entre lotes, medicação) e na lista da brincagem, o botão ✕ ocupava a largura da linha no iPhone e cobria os campos.
+- **Servidor (`.gs`) mudou nesta versão:** cole o código novo e publique uma *Nova versão* da implantação (a URL não muda).
+
+## Novidades da versão 1.3
+
+- **Lotes reais do capataz.** Os 14 lotes da contagem de 23/10/2026 (Prenhadas, Mês 1-2 … Mês 10, PO 17A, PO 17C, Touros, Desmama fêmeas, Machos, Fêmeas, Guachera) substituem os lotes sugeridos, cada um com pasto e **contagem por categoria**. A lotação de hoje usa a contagem; os animais da base entram nos lotes onde dá para saber com segurança (vaca pelo mês do parto de 2026, bezerro pelo mês de nascimento, PO, touros pela observação da lista). Desmama, novilhas e machos ficam sem lote até a primeira auditoria.
+- **Histórico de lotação desde fev/2024**, reconstruído das trocas de pasto do WhatsApp (337 escritas + 98 inferidas). No Guia da Fazenda, a média de 12 meses e o gráfico de cada pasto já vêm preenchidos; o histórico de movimentos mostra a origem (WhatsApp, inferida, saiu sem aviso).
+- **Pastos arrendados para lavoura (21A, 22 e 26)** aparecem no mapa em marrom e ficam fora da área e da lotação (área de pastoreio: 2.655 ha, 31 pastos).
+- **Pesos.** Sem pesagem: vaca 410 kg, macho desmamado 315 kg (fêmea desmamada 285, novilha 330, touro 700). Recria com pesagem datada é projetada até hoje com GMD de 700 g/d no verão (dez–fev; 600 em mar e nov; 300 em abr e out) e 100 g/d no inverno (mai–set), ≈ 365 g/d no ano. Nos lotes com contagem, se há animais identificados pesados de uma categoria, vale a média deles.
+- **Apelidos de pasto do campo:** 18A/18B/18C → Pasto 18, "27 reserva" → 27, "2" → 2A, "24" → 24A, "25" → 25A.
+- **Para regenerar:** `python3 tools/aplicar_estoque.py` aplica `dados/estoque_capataz_*.json` e `dados/historico_whatsapp.json` à base; depois `python3 tools/build_app.py`. A reconstrução do WhatsApp fica em `tools/whatsapp/` (rodar fora do repositório: a conversa não vai para o GitHub).
 
 ## Novidades da versão 1.2
 

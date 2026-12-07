@@ -1,7 +1,7 @@
 // Service worker: o app abre sem conexão e se atualiza sozinho.
 // - index.html, version.json e config.json: rede primeiro (com sinal sempre chega a versão nova do GitHub); sem sinal, a cópia guardada.
 // - ícones, manifest: cópia guardada primeiro, renovada em segundo plano.
-const CACHE = 'manejo-itavera-v4';
+const CACHE = 'manejo-itavera-v6';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).catch(() => c.addAll(['./', './index.html']))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

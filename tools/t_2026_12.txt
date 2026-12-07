@@ -1,0 +1,23 @@
+#SHEET 2026_12 | Dezembro 2026 (folha 1, até 07/12) | src=fotos de 07/12/2026
+#NOTA_FOLHA Folha em andamento: última linha preenchida é a 896.
+876|f|49|Ne|12||
+877|m|125|Ne|12||
+878|f|377|Ne|12||
+879|m|839|Ne|12||
+880|f|446|Ne|12||
+881|f|869|Ne|12||
+882|m|1222|S|12||
+883|f|1567|Ne|12||
+884|f|998|Ne|12||último algarismo sobrescrito; cadastro confirma 998 (pariu em dez/25; 993 já pariu em set/26)
+885|m|854|Ne|12||
+886|m|691|Ne|12||
+887|m|850|S|12||
+888|m|318|Ne|12||
+889|f|76|S|12||nº 889 sobrescrito
+890|f|1013|S|12||
+891|f|822|Ne|12||
+892|f|2675|Ne|12||
+893|m|790|S|12||
+894|m|1487|S|12||
+895|f|665|S|12||
+896|m|139|Ne|12||

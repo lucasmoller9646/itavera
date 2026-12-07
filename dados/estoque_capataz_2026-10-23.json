@@ -1,0 +1,22 @@
+{
+ "data": "2026-10-23",
+ "fonte": "Contagem do capataz (folha manuscrita de 23/10/2026)",
+ "lotes": [
+  {"nome": "Prenhadas", "pasto": "2B", "contagem": {"vaca": 310, "touro": 5}},
+  {"nome": "Mês 10", "pasto": "6", "contagem": {"vaca": 89, "bezerro": 86}, "bez_nasc": ["2026-10-01", "2026-10-23"], "parto_meses": [10]},
+  {"nome": "Mês 9", "pasto": "8", "contagem": {"vaca": 65, "bezerro": 63}, "bez_nasc": ["2026-09-01", "2026-09-30"], "parto_meses": [9]},
+  {"nome": "Mês 7-8", "pasto": "11", "contagem": {"vaca": 232, "bezerro": 220}, "bez_nasc": ["2026-07-01", "2026-08-31"], "parto_meses": [7, 8]},
+  {"nome": "Mês 5-6", "pasto": "27", "contagem": {"vaca": 144, "touro": 9, "bezerro": 136}, "bez_nasc": ["2026-05-01", "2026-06-30"], "parto_meses": [5, 6]},
+  {"nome": "Mês 3-4", "pasto": "13", "contagem": {"vaca": 89, "touro": 7, "bezerro": 89}, "bez_nasc": ["2026-03-01", "2026-04-30"], "parto_meses": [3, 4]},
+  {"nome": "Mês 1-2", "pasto": "30", "contagem": {"vaca": 117, "touro": 6, "bezerro": 113}, "bez_nasc": ["2026-01-01", "2026-02-28"], "parto_meses": [1, 2]},
+  {"nome": "PO 17A", "pasto": "17A", "contagem": {"vaca_po": 43, "touro": 1, "bezerro": 32}, "bez_nasc": ["2026-01-01", "2026-10-23"]},
+  {"nome": "PO 17C", "pasto": "17C", "contagem": {"vaca": 4, "vaca_po": 16}},
+  {"nome": "Touros", "pasto": "17B", "contagem": {"touro": 23}},
+  {"nome": "Desmama fêmeas", "pasto": "19-20", "contagem": {"femea_desmama": 124}},
+  {"nome": "Machos", "pasto": "24A", "contagem": {"macho_desmama": 224}},
+  {"nome": "Fêmeas", "pasto": "25A", "contagem": {"novilha": 198}},
+  {"nome": "Guachera", "pasto": "Guachera", "contagem": {"vaca_po": 1}}
+ ],
+ "notas": ["Pastos '24' e '25' da folha = 24A e 25A do mapa (onde o WhatsApp deixa os lotes).",
+           "17C, 19 e 20 não existem no GeoPDF: esses lotes aparecem como 'fora do mapa'."]
+}

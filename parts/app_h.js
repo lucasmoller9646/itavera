@@ -29,10 +29,10 @@ async function checarConfigRemota(){ if(!navigator.onLine || !location.protocol.
     if(j.mail && j.mail!==cfg.mail_remoto){ cfg.mail_remoto=j.mail; mudou=true; if(!cfg.mail_custom) cfg.mail=j.mail; }
     if(mudou){ saveCfg(); console.log('config remota aplicada'); }
   }catch(e){} }
-async function baixarBaseServidor(silencioso){ const res=await fetch(cfg.endpoint,{method:'POST',body:JSON.stringify({tipo:'base'}),redirect:'follow'}); const t=await res.text(); let j={}; try{j=JSON.parse(t);}catch(e){} if(!res.ok||j.ok===false||!j.base) throw new Error(j.error||('HTTP '+res.status));
+async function baixarBaseServidor(silencioso){ const res=await fetch(cfg.endpoint,{method:'POST', body:api({tipo:'base'}),redirect:'follow'}); const t=await res.text(); let j={}; try{j=JSON.parse(t);}catch(e){} if(!res.ok||j.ok===false||!j.base) throw new Error(j.error||('HTTP '+res.status));
   const b=j.base; b.servidor=true; b.servidor_atualizado=j.atualizado||''; await basePut('base', b); try{ localStorage.setItem('itavera.base_srv_t', j.atualizado||''); }catch(e){} await cargarBase(); await recomputarEstado(); if(!silencioso) toast('Base atualizada: '+BASE.animais.length+' animais.'); return b; }
-async function checarBaseServidor(){ if(!navigator.onLine || !cfg.endpoint) return;
-  try{ const res=await fetch(cfg.endpoint,{method:'POST',body:JSON.stringify({tipo:'base_info'}),redirect:'follow'}); const j=JSON.parse(await res.text()); if(!j.ok || !j.atualizado) return;
+async function checarBaseServidor(){ if(!SESSAO || !navigator.onLine || !cfg.endpoint) return;
+  try{ const res=await fetch(cfg.endpoint,{method:'POST', body:api({tipo:'base_info'}),redirect:'follow'}); const j=JSON.parse(await res.text()); if(!j.ok || !j.atualizado) return;
     const atual=localStorage.getItem('itavera.base_srv_t')||''; if(j.atualizado<=atual) return;
     if(!atual && String(j.atualizado).slice(0,16) <= String((window.BASE_ITAVERA||{}).gerado_em||'').replace(' ','T')){ localStorage.setItem('itavera.base_srv_t', j.atualizado); return; } // a do Drive é a mesma embutida no app
     await baixarBaseServidor(true); toast('Base de animais atualizada do servidor.'); if($('scr-home').classList.contains('active')) renderHome();
@@ -42,18 +42,19 @@ async function checarBaseServidor(){ if(!navigator.onLine || !cfg.endpoint) retu
 const SESSOES = { // módulo → como ler e restaurar a sessão em andamento
   auditoria:{ ler:()=>localStorage.getItem('itavera.auditoria'), restaurar:v=>{ if(localStorage.getItem('itavera.auditoria')) return false; localStorage.setItem('itavera.auditoria', v); audCargar(); return true; } },
   desmama:{ ler:()=>localStorage.getItem('itavera.desmama'), restaurar:v=>{ if(localStorage.getItem('itavera.desmama')) return false; localStorage.setItem('itavera.desmama', v); wCarregar(); return true; } },
+  descarte:{ ler:()=>localStorage.getItem('itavera.descarte'), restaurar:v=>{ if(localStorage.getItem('itavera.descarte')) return false; localStorage.setItem('itavera.descarte', v); dsCarregar(); return true; } },
   brincagem:{ ler:()=>localStorage.getItem('itavera.brincagem'), restaurar:v=>{ if(localStorage.getItem('itavera.brincagem')) return false; localStorage.setItem('itavera.brincagem', v); brcCarregar(); return true; } },
 };
 function sessoesGuardar(){ try{ if(typeof wGuardar==='function') wGuardar(); }catch(e){} try{ if(typeof brcGuardar==='function') brcGuardar(); }catch(e){} }
 const sessaoSubida = {}; // último conteúdo enviado por módulo
 let subindoSessoes=false;
-async function subirSessoes(){ if(subindoSessoes || !cfg.endpoint || !navigator.onLine) return; subindoSessoes=true;
+async function subirSessoes(){ if(!SESSAO || subindoSessoes || !cfg.endpoint || !navigator.onLine) return; subindoSessoes=true;
   try{ sessoesGuardar(); let ultimas={}; try{ ultimas=JSON.parse(localStorage.getItem('itavera.sessoes_nube')||'{}'); }catch(e){}
     for(const mod of Object.keys(SESSOES)){ const v=SESSOES[mod].ler(); const id='sessao-'+mod+'-'+dispositivoId().slice(0,36);
       if(!v){ if(ultimas[mod]){ borrarNube(id); delete ultimas[mod]; } continue; }
       if(ultimas[mod]===v.length+':'+hashTxt(v)) continue;
       const body={tipo:'respaldo', id, estancia:ESTANCIA, tipo_evento:'sessao_'+mod, estado_local:'sessao', edicion:true, version:0, respondente:cfg.respondente||'', actualizado_en:new Date().toISOString(), dispositivo:dispositivoId(), app_version:APP_VERSION, wrapper:{sessao:mod, conteudo:v, salvo_em:new Date().toISOString(), dispositivo:dispositivoId()}};
-      try{ const res=await fetch(cfg.endpoint,{method:'POST', body:JSON.stringify(body), redirect:'follow'}); const j=JSON.parse(await res.text()); if(j.ok!==false){ ultimas[mod]=v.length+':'+hashTxt(v); } }catch(e){ console.warn('sessão na nuvem', mod, e); } }
+      try{ const res=await fetch(cfg.endpoint,{method:'POST', body:api(body), redirect:'follow'}); const j=JSON.parse(await res.text()); if(j.ok!==false){ ultimas[mod]=v.length+':'+hashTxt(v); } }catch(e){ console.warn('sessão na nuvem', mod, e); } }
     localStorage.setItem('itavera.sessoes_nube', JSON.stringify(ultimas));
   }catch(e){} finally{ subindoSessoes=false; } }
 function hashTxt(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0).toString(36); }

@@ -9,11 +9,18 @@
      transferência entre lotes, protocolo reprodutivo (IATF / diagnóstico), pesagem, perda de brinco
    - módulos: vacinação e auditoria (purgatório), decisão de descarte, desmama, relatórios
    ===================================================================================== */
-const APP_VERSION = 'Itaverá 1.2.0';
+const APP_VERSION = 'Itaverá 1.5.0';
 const ESQUEMA = 'manejo-itavera/1.0';
 const ESTANCIA = 'Itaverá';
-const RESPONDENTES = ['Alejandro','Lucas','Yasmin'];
-const TIPO_LABEL = {entrada:'Entrada pasto', salida:'Saída de animais', mortalidad:'Mortandade', nacimiento:'Nascimento', enfermidade:'Enfermidade', medicamento:'Medicamento', transf_pasto:'Transferência de pasto', transf_lote:'Transferência entre lotes', reprodutivo:'Protocolo reprodutivo', pesaje_simple:'Pesagem', perdida_boton:'Perda de brinco', auditoria:'Vacinação e auditoria', desmama:'Desmama', descarte:'Decisão de descarte', brincagem:'Brincagem SIAP'};
+/* v1.5: usuários vêm da aba "usuarios" da planilha (back-office). Cada pessoa entra uma vez com o seu código pessoal;
+   a sessão fica guardada no telefone (funciona sem sinal). Sem sessão: dá para preencher rascunhos, mas não salvar nem ver dados. */
+const SESSAO_KEY='itavera.sessao';
+function lerSessao(){ try{ const s=JSON.parse(localStorage.getItem(SESSAO_KEY)||'null'); return s&&s.token&&s.nome?s:null; }catch(e){ return null; } }
+let SESSAO=lerSessao();
+let RESPONDENTES = SESSAO?[SESSAO.nome]:['Sem login'];
+function pode(mod){ if(!SESSAO) return false; const m=SESSAO.modulos||[]; return m.includes('todos')||m.includes(mod==='enfermidade'?'medicamento':mod); }
+function api(o){ return JSON.stringify(Object.assign({}, o, SESSAO?{token:SESSAO.token, dispositivo:(typeof dispositivoId==='function'?dispositivoId():'')}:{})); }
+const TIPO_LABEL = {entrada:'Entrada pasto', salida:'Saída de animais', mortalidad:'Mortandade', nacimiento:'Nascimento', enfermidade:'Enfermidade', medicamento:'Enfermidade e medicação', transf_pasto:'Transferência de pasto', transf_lote:'Transferência entre lotes', reprodutivo:'Protocolo reprodutivo', pesaje_simple:'Pesagem', perdida_boton:'Perda de brinco', auditoria:'Vacinação e auditoria', desmama:'Desmama', descarte:'Decisão de descarte', brincagem:'Brincagem SIAP'};
 const TIPOS_FORM = ['entrada','salida','mortalidad','nacimiento','enfermidade','medicamento','transf_pasto','transf_lote','reprodutivo','pesaje_simple','perdida_boton'];
 const CAUSAS_MUERTE = ['Abigeato','Acidente','Afogamento','Anemia','Atolado','Cobra','Carbúnculo','Debilitado','Desconhecida','Doença','Enroscado no arame','Fraqueza','Fratura','Hipotermia','Intoxicação','Onça','Lesão','Machucado','Morte súbita','Pneumonia','Parto / distocia','Raio','Tristeza parasitária','Outra'];
 const CAUSAS_NATIMORTO = ['Aborto','Nasceu morto','Morreu no parto','Distocia (parto difícil)','Prematuro','Desconhecida','Outra'];
@@ -94,7 +101,7 @@ const SEGS_RESP=['seg-respondente','seg-aud-resp','seg-d-resp','seg-w-resp','seg
 function respNota(seg){ const lab=seg.closest('label.f')||seg.parentElement; if(!lab) return; let nota=lab.nextElementSibling; if(!nota||!nota.classList.contains('resp-fixo')){ nota=document.createElement('div'); nota.className='resp-fixo hidden'; lab.after(nota); }
   const fixo=RESPONDENTES.includes(cfg.respondente) && !lab.dataset.aberto && !!seg.dataset.value;
   lab.classList.toggle('hidden', fixo); nota.classList.toggle('hidden', !fixo);
-  if(fixo){ nota.innerHTML='Registra: <b></b> <button type="button" class="link">trocar</button>'; nota.querySelector('b').textContent=seg.dataset.value; nota.querySelector('button').onclick=()=>{ lab.dataset.aberto='1'; respNota(seg); }; } }
+  if(fixo){ nota.innerHTML='Registra: <b></b>'+(SESSAO?'':' <span class="hint">(sem login)</span>'); nota.querySelector('b').textContent=seg.dataset.value; } }
 function respFixar(reabrir){ SEGS_RESP.forEach(id=>{ const seg=$(id); if(!seg) return; const lab=seg.closest('label.f')||seg.parentElement; if(reabrir && lab) delete lab.dataset.aberto; if(!seg.dataset.value && RESPONDENTES.includes(cfg.respondente)) setSeg(seg, cfg.respondente); else respNota(seg); }); }
 function segVal(id){ return $(id).dataset.value||''; }
 function updateNet(){ const p=$('netpill'); const on=navigator.onLine; p.textContent = on?'Com sinal':'Sem sinal'; p.classList.toggle('online',on); p.classList.toggle('offline',!on); }
@@ -136,7 +143,21 @@ function lotesTodos(){ // lotes da base + lotes derivados dos registros (transfe
 }
 function pastosTodos(){ const m=new Map(); (BASE.pastos||[]).forEach(p=>m.set(p.nome,Object.assign({},p))); (BASE_LOCAL.pastos||[]).forEach(p=>{ if(p.apagado){ m.delete(p.nome); return; } m.set(p.nome,Object.assign(m.get(p.nome)||{},p)); }); lotesTodos().forEach(l=>{ if(l.pasto && !m.has(l.pasto)) m.set(l.pasto,{nome:l.pasto}); }); return [...m.values()]; }
 function pastoDoLote(nome){ const l=loteDe(nome); return l?(l.pasto||''):''; }
+function descItens(d){ d=d||{}; return d.itens&&d.itens.length ? d.itens : (d.animal ? [{animal:d.animal, decisao:d.decisao, motivo:d.motivo||null, obs:d.obs||null, resumo:d.resumo||null}] : []); }   // descarte: v1.4 várias vacas por registro
 function cabecasLote(nome){ let n=0; BASE.animais.forEach(a=>{ if(loteNome(a)===nome && !animalFora(a)) n++; }); return n; }
+/* lotes com CONTAGEM (estoque do capataz): a lotação usa a contagem por categoria; os animais identificados servem à auditoria */
+const PESO_CONT={vaca:410, vaca_po:410, touro:700, novilha:330, femea_desmama:285, macho_desmama:315, macho_recria:340, bezerro:120};   // padrão sem pesagem (vaca 410 e macho desmamado 315: informados pela fazenda)
+const CHAVE_CONT={Vaca:'vaca', Touro:'touro', Novilha:'novilha', 'Fêmea desmama':'femea_desmama', 'Macho desmama':'macho_desmama', 'Macho recria':'macho_recria'};
+const NOME_CONT={vaca:'vacas', vaca_po:'vacas PO', touro:'touros', bezerro:'bezerros', novilha:'novilhas', femea_desmama:'fêmeas desmama', macho_desmama:'machos desmama', macho_recria:'machos recria'};
+function contagemLote(l){ return l&&l.contagem&&Object.keys(l.contagem).length?l.contagem:null; }
+function cabContagem(l){ const c=contagemLote(l); return c?Object.values(c).reduce((s,n)=>s+(+n||0),0):0; }
+function pesoBezerro(l,data){ const nb=l&&l.bez_nasc; if(!nb) return PESO_CONT.bezerro; const a=new Date(nb[0]+'T12:00'), b=new Date(nb[1]+'T12:00'), d=new Date((data||todayISO())+'T12:00'); const fim=d<b?d:b; const meio=new Date((a.getTime()+Math.max(a.getTime(),fim.getTime()))/2); return Math.min(260, 35+0.74*Math.max(0,(d-meio)/864e5)); }
+// peso médio por categoria dos animais identificados no lote que têm pesagem (recria projetada pelo GMD); sem pesagem → padrão
+function pesosIdentificados(nome, data){ const m={}; BASE.animais.forEach(a=>{ if(loteNome(a)!==nome || animalFora(a) || !ultimoPeso(a)) return; let k=CHAVE_CONT[a.cat]; if(!k) return; if(k==='vaca' && (a.raca==='PO'||a.po)) k='vaca_po'; (m[k]=m[k]||[]).push(pesoEstimado(a,data)); }); return m; }
+function uaContagem(l,data){ const c=contagemLote(l); if(!c) return null; const pi=pesosIdentificados(l.nome,data); let kg=0,cab=0; Object.keys(c).forEach(k=>{ const n=+c[k]||0; cab+=n; const p=pi[k]&&pi[k].length?pi[k].reduce((s,x)=>s+x,0)/pi[k].length:null; kg+=n*(k==='bezerro'?pesoBezerro(l,data):(p||PESO_CONT[k]||300)); }); return {ua:kg/UA_KG, cab, kg}; }
+function cabLoteTotal(nome){ const l=loteDe(nome); return cabContagem(l)||cabecasLote(nome); }
+function contagemTxt(l){ const c=contagemLote(l); return c?Object.keys(c).filter(k=>+c[k]).map(k=>c[k]+' '+(NOME_CONT[k]||k)).join(' · '):''; }
+function loteSub(l){ const ni=cabecasLote(l.nome); return (l.pasto?'pasto '+l.pasto+' · ':'')+(contagemLote(l)?cabContagem(l)+' cab. (contagem '+fmtDate(l.data_contagem)+') · '+ni+' identificados':ni+' cab.')+(l.sugerido?' · sugerido':''); }
 function animalFora(a){ const loc=BASE_LOCAL.animais[animalId(a)]||{}; const st=loc.st||a.st||''; return /^Morreu|^Saiu|^Vendid|^Descartad/i.test(st); }
 function estadoAnimal(a){ const loc=BASE_LOCAL.animais[animalId(a)]||{}; return loc.st||a.st||'Vivo'; }
 function indexar(){
@@ -242,7 +263,7 @@ function listaAyuda(inp, box, fuente, opc){ // fuente: () => [{nome, sub}]
   inp.addEventListener('keydown', e=>{ if(e.key==='Escape') box.classList.add('hidden'); });
   return {render};
 }
-const fuenteLotes = () => lotesTodos().map(l=>({nome:l.nome, sub:(l.pasto?'pasto '+l.pasto+' · ':'')+cabecasLote(l.nome)+' cab.'+(l.sugerido?' · sugerido':''), lote:l})).sort((a,b)=>a.nome.localeCompare(b.nome));
+const fuenteLotes = () => lotesTodos().map(l=>({nome:l.nome, sub:loteSub(l), lote:l})).sort((a,b)=>a.nome.localeCompare(b.nome));
 const fuentePastos = () => pastosTodos().map(p=>({nome:p.nome, sub:(p.ha?p.ha+' ha · ':'')+lotesTodos().filter(l=>l.pasto===p.nome).map(l=>l.nome).join(', '), pasto:p})).sort((a,b)=>a.nome.localeCompare(b.nome));
 function loteAyuda(inp, box, opc){ return listaAyuda(inp, box, fuenteLotes, opc); }
 function pastoAyuda(inp, box, opc){ return listaAyuda(inp, box, fuentePastos, opc); }

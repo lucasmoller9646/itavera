@@ -79,17 +79,53 @@ vaca 1230|natimorto|natimorto|vaca 1230 natimorto (3º dígito pode ser 2 → 12
 743|m|1429||||
 744|m|1456||||
 745|m|345||||
-746|m|1317|||12.10|
-747|f|1561||||nº de vaca acima da faixa usual (provável 1501 ou 1561) — conferir
-748|f|130||||
-749|m|1346||||
-750|m|1143||||
-751|m|985||||
-752|m|687||||
-753|f|975|||?0.10|marcador cortado ("20.10" provável)
-754|m|934||||
+746|m|1317|S||12.10|
+747|f|1501|S|||releitura na foto de 07/12/2026 (antes lido 1561)
+748|f|130|S|||
+749|m|1346|S|||
+750|m|1143|S|||
+751|m|985|S|||
+752|m|687|S|||
+753|f|975|S||?0.10|marcador cortado ("20.10" provável)
+754|m|934|Ne|||
 755|m|157|puro|||
 756|f|1161|puro|||
-757|f|1482|||22.10|
-758|m|225||||
-759|m|1427||||
+757|f|1482|S||22.10|
+758|m|225|S|||
+759|m|1457|S|||releitura na foto de 07/12/2026 (antes lido 1427)
+#SHEET 2026_10c | Outubro 2026 (folha 3) | src=fotos de 07/12/2026
+#NOTA_FOLHA Folha nova com coluna S/N preenchida (S = Simental F1, N = Nelore, P.O = Simental PO). 792 e 799 informados por Lucas em 07/12/2026; 793-798 não constam.
+760|m|1473|S|10||
+761|f|344|S|10||
+762|f|109|Ne|10||
+763|m|1469|S|10||
+764|m|164|Ne|10||
+765|f|121|Ne|10||
+766|f|1094|Ne|10||
+767|m|195|S|10||
+768|m|1477|S|10||
+769|m|646|S|10||
+770|f|336|Ne|10||
+771|m|04|S|10||
+772|m|1209|Ne|10||
+773|f|1020|Ne|10||
+774|f|1452|S|10||
+775|m|773|Ne|10||
+776|m|1439|S|10||
+777|m|128|Ne|10||
+778|m|1448|S|10||
+779|f|1101|Ne|10||
+780|m|13|Ne|10||
+781|f|921|Ne|10||
+782|f|230|Ne|10||
+783|f|1310|Ne|10||
+784|f|772|Ne|10||
+785|f|551|Ne|10||
+786|f|201|Ne|10||
+787|f|570|S|10||
+788|m|1505|S|10||
+789|f|375|S|10||
+790|f|1049|Ne|10||
+791|m|618|S|10||
+792|m|614|S|10||informado por Lucas em 07/12/2026 (fora das fotos)
+799|f|324|Ne|10||informado por Lucas em 07/12/2026 (fora das fotos)

@@ -1,5 +1,7 @@
-# Implantação do app Itavera (v1.2) — GitHub Pages + Google Apps Script
+# Implantação do app Itavera (v1.5) — GitHub Pages + Google Apps Script
 
+> **v1.5 (usuários):** 1) cole o `.gs` novo no Apps Script, salve e rode **criarUsuarios** uma vez (cria as abas `usuarios` e `modulos` na planilha e mostra no registro de execução os códigos de Lucas, Yasmin e Alejandro); 2) **Implantar › Gerenciar implantações › lápis › Nova versão** (a URL não muda); 3) push desta pasta no GitHub; 4) se ainda não subiu, substitua `base_itavera.json` na pasta do Drive. Os códigos e os módulos de cada pessoa se mudam direto na aba `usuarios`. As Propriedades `CLAVE_ITAVERA` e `CLAVE_MAESTRA` não são mais usadas e podem ser apagadas; `FIRMA_SECRETO` é criada sozinha (não apague: invalidaria todas as sessões).
+>
 > Na v1.2 a pasta do Drive (`15RXuV2L6YFfN01rDFs8Ecr6fEWKYtoKH`) já está no servidor e a URL `/exec` já está no app e no `config.json`. Falta: colar o `.gs` novo, criar as Propriedades do script, publicar uma nova versão da implantação e subir esta pasta no GitHub.
 
 Três lugares, nesta ordem: **pasta no Google Drive** → **servidor no Apps Script** (precisa do id da pasta) → **app no GitHub Pages** (precisa da URL do servidor). Tudo na conta Google da Itaverá, separada da Rural Bioenergía. Primeira vez: perto de uma hora; atualizações depois: minutos.
@@ -9,7 +11,7 @@ Três lugares, nesta ordem: **pasta no Google Drive** → **servidor no Apps Scr
 | App (`index.html`, `sw.js`, `manifest.webmanifest`, ícones) | GitHub Pages | A página que os celulares instalam; leva a base de animais embutida |
 | Servidor (`servidor_apps_script.gs`) | Google Apps Script, publicado como App da Web | Recebe os registros, grava no Drive e na planilha, manda e-mail, guarda cópias, confere a senha |
 | Pasta da Itaverá | Google Drive | JSON/PDF de cada registro, a planilha e `base_itavera.json` |
-| Senhas e e-mail (`CLAVE_ITAVERA`, `CLAVE_MAESTRA`, `MAIL_DEFAULT`) | Propriedades do script | Nunca vão para o GitHub nem para o celular |
+| Usuários e códigos pessoais | Aba `usuarios` da planilha | Nunca vão para o GitHub nem ficam no código; e-mail em `MAIL_DEFAULT` (Propriedades do script) nem para o celular |
 
 Antes de começar: conta Google da Itaverá, conta GitHub, este pacote descompactado, Git (ou GitHub Desktop), Python 3 (para remontar o `index.html`), a senha de 4 números escolhida e o e-mail que receberá os registros.
 
@@ -28,8 +30,7 @@ Antes de começar: conta Google da Itaverá, conta GitHub, este pacote descompac
 
 | Propriedade | Valor | Serve para |
 |---|---|---|
-| `CLAVE_ITAVERA` | 4 números | Senha que o app pede ao publicar (verificada no servidor) |
-| `CLAVE_MAESTRA` | 4 números, diferentes | Administração (apagar cópias, recuperar da nuvem); opcional |
+| `usuarios` (aba da planilha) | uma linha por pessoa | Código pessoal de 6 números, módulos liberados e estado (v1.5; criada por `criarUsuarios`) |
 | `MAIL_DEFAULT` | e-mail | Recebe cada registro com PDF e JSON |
 
 Os `0000` que ficaram em `CONFIG` são só o padrão de fábrica; com as propriedades criadas eles nunca são usados.
@@ -83,6 +84,7 @@ Pages em repositório **privado** exige GitHub Pro ou Team (conta gratuita só p
 | O que mudou | Passos | Chega ao celular |
 |---|---|---|
 | O app | Editar `parts/*` → `python3 tools/build_app.py` → `node --check parts/_app_all.js` (opcional) → `git add . && git commit && git push` | Sozinho: em até 15 min (ou na próxima abertura), ao voltar à tela inicial |
+| Lotes / contagem do capataz | Novo `dados/estoque_capataz_AAAA-MM-DD.json` → `python3 tools/aplicar_estoque.py` → `python3 tools/build_app.py` → push; subir também `base_itavera.json` para a pasta do Drive | Sozinho, como o app |
 | A base de animais | `python3 tools/gen_base.py` (gera `base_itavera.json` e `parts/base.js`) → substituir `base_itavera.json` na pasta do Drive (e, se quiser, remontar e publicar o app) | Sozinho: o app pergunta a data da base ao servidor e baixa a nova (a cada abertura e a cada hora) |
 | O servidor (`.gs`) | Colar o código novo no editor › salvar › **Implantar › Gerenciar implantações › lápis › Versão: Nova versão › Implantar** | Imediato; a URL `/exec` não muda |
 

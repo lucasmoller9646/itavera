@@ -34,7 +34,7 @@ const PROTOCOLOS = [
   ]},
 ];
 const PROTO_POR_ID = {}; PROTOCOLOS.forEach(g=>g.itens.forEach(it=>{ PROTO_POR_ID[it.id]=Object.assign({grupo:g.grupo}, it); }));
-let medEnf='', medEnfOutra='', medPeso='', medProto=null; // medProto: índices marcados (null = os padrões)
+let medEnf='', medEnfOutra='', medPeso='', medProto=null, medMotivo='', medComMed='', medRotina='';   // motivo: enfermidade | rotina · comMed: sim | nao // medProto: índices marcados (null = os padrões)
 function medDose(m, peso){ if(m.semDose) return {dosis:'', unidad:'', txt:'dose a critério'};
   if(m.fixo!=null) return {dosis:m.fixo, unidad:m.un||'ml', txt:String(m.fixo).replace('.',',')+' '+(m.unTxt||m.un||'ml')+(m.unTxt&&m.un!=='un.'?'':'')};
   const regra=m.ml+' ml/'+m.kg+' kg'; const p=Number(String(peso||'').replace(',','.'));
@@ -61,4 +61,14 @@ function renderMedProto(){ const box=$('med-proto'); const pr=medProtoAtual(); $
   $('med-peso').addEventListener('input',()=>{ medPeso=$('med-peso').value; dirty=true; medSincronizarItens(); renderMedProto(); renderMedSimple(); });
 })();
 function medEnfTxt(){ return medEnf==='outra' ? (medEnfOutra.trim()||'Outra') : (PROTO_POR_ID[medEnf]||{}).nome||''; }
-function medPintarCampos(){ $('med-enf').value=medEnf||''; $('med-enf-outra').value=medEnfOutra||''; $('med-peso').value=medPeso||''; renderMedProto(); }
+function medSemMed(){ return medMotivo==='enfermidade' && medComMed==='nao'; }
+function medVisibilidade(){ const sh=(id,v)=>{ const e=$(id); if(e) e.style.display=v?'':'none'; }; const enf=medMotivo==='enfermidade', rot=medMotivo==='rotina', sem=medSemMed();
+  sh('wrap-med-enf', enf); sh('wrap-med-commed', enf); sh('wrap-med-rotina', rot); sh('wrap-med-peso', (enf&&!sem)||rot); sh('wrap-medic-modo', !!medMotivo && !sem); sh('med-meds-wrap', !sem);
+  $('med-proto').style.display=(enf&&!sem)?'':'none';
+  if(sem && segVal('seg-medic-modo')!=='simple') setSeg($('seg-medic-modo'),'simple');
+  const mm=segVal('seg-medic-modo'); const st=(id,v)=>{ $(id).style.display=v?'flex':'none'; }; if(typeof tipo!=='undefined' && tipo==='medicamento'){ st('medic-simple', !!medMotivo && mm==='simple'); st('medic-masiva', !!medMotivo && !sem && mm==='masiva'); }
+  $('med-tit-animais').textContent = sem ? 'Animais doentes (nº de anca ou brinco)' : rot ? 'Animais medicados (nº de anca ou brinco)' : 'Animais (nº de anca ou brinco)'; }
+function medPintarCampos(){ $('med-enf').value=medEnf||''; $('med-enf-outra').value=medEnfOutra||''; $('med-peso').value=medPeso||''; $('med-rotina').value=medRotina||''; setSeg($('seg-med-motivo'),medMotivo||''); setSeg($('seg-med-commed'),medComMed||''); renderMedProto(); medVisibilidade(); }
+$('seg-med-motivo').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ medMotivo=b.dataset.v; setSeg($('seg-med-motivo'),medMotivo); dirty=true; if(medMotivo==='rotina'){ medEnf=''; medEnfOutra=''; medProto=null; medComMed='sim'; medSincronizarItens(); $('med-enf').value=''; renderMedProto(); renderMedSimple(); } medVisibilidade(); }));
+$('seg-med-commed').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ medComMed=b.dataset.v; setSeg($('seg-med-commed'),medComMed); dirty=true; medVisibilidade(); }));
+$('med-rotina').addEventListener('input',()=>{ medRotina=$('med-rotina').value; dirty=true; });

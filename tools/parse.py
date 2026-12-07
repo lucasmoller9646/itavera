@@ -20,8 +20,11 @@ PHOTO = {
  '2026_07a':'WhatsApp Image 2026-10-22 at 22.07.25.jpeg','2026_07b':'WhatsApp Image 2026-10-22 at 22.07.19.jpeg',
  '2026_08a':'WhatsApp Image 2026-10-22 at 22.07.49.jpeg','2026_08b':'WhatsApp Image 2026-10-22 at 22.07.37.jpeg',
  '2026_09':'WhatsApp Image 2026-10-22 at 22.08.06.jpeg','2026_10a':'WhatsApp Image 2026-10-22 at 22.08.16.jpeg',
- '2026_10b':'WhatsApp Image 2026-10-22 at 22.08.20.jpeg','vacas_rfid':'foto anexada (f4cf9c3b-image.jpg)',
+ '2026_10b':'WhatsApp Image 2026-10-22 at 22.08.20.jpeg (746-759 relidas nas fotos de 07/12/2026)',
+ '2026_10c':'fotos enviadas por Lucas em 07/12/2026','2026_11a':'fotos enviadas por Lucas em 07/12/2026',
+ '2026_11b':'fotos enviadas por Lucas em 07/12/2026','2026_12':'fotos enviadas por Lucas em 07/12/2026','vacas_rfid':'foto anexada (f4cf9c3b-image.jpg)',
 }
+ULTIMA_FOTO = datetime.date(2026, 12, 7)   # data das fotos mais recentes das folhas (nenhum nascimento depois disso)
 MESES = ['','Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro']
 
 # ---- overrides (decisões explícitas de interpretação) ----
@@ -56,9 +59,10 @@ VACA_OVR = {  # (ano,nº): (vaca_registrada, vaca_num or None, status_leitura)
  (2026,599):('1278',1278,'OK'),
  (2025,279):('321 / 775',None,'INCERTA'),
  (2026,718):('Melissa',None,'NOME'),
+ (2026,871):('672 (brinco 4406)',672,'OK (pelo brinco 4406 = RFID 982 000473664406)'),
 }
 BRINCO_VACA = {(2026,193):'4781',(2026,444):'4383',(2026,472):'5451',(2026,599):'4608',(2025,714):'4532',
-               (2025,704):'5456',(2025,869):'5461',(2026,152):'5355',(2026,160):'4788 (?)'}
+               (2025,704):'5456',(2025,869):'5461',(2026,152):'5355',(2026,871):'4406',(2026,160):'4788 (?)'}
 GEMEOS = {(2026,43):'Gêmeo de 2026-0044',(2026,44):'Gêmeo de 2026-0043',(2026,563):'Gêmeo de 2026-0564',(2026,564):'Gêmeo de 2026-0563'}
 
 CORR = {}
@@ -159,7 +163,8 @@ def enrich(births):
         else:
             r, seg = race_from_obs(b['obs'])
             if r == 'S':
-                b['raca'], b['raca_conf'], b['raca_anot'] = 'Simental (F1)', 'interpretada ("S" = Simental)', seg
+                conf = 'anotada (coluna S/N da folha)' if (b['ano'], b['num']) >= (2026, 746) else 'interpretada ("S" = Simental)'
+                b['raca'], b['raca_conf'], b['raca_anot'] = 'Simental (F1)', conf, seg
             elif r:
                 b['raca'], b['raca_anot'] = r, seg
                 b['raca_conf'] = 'anotada'
@@ -195,7 +200,7 @@ def enrich(births):
     for b in births: bymonth[(b['ano'], b['mes_ref'])].append(b)
     for (yr, mo), rows in bymonth.items():
         rows.sort(key=lambda b: (b['folha'], b['ordem']))
-        first = datetime.date(yr, mo, 1); last = datetime.date(yr, mo, calendar.monthrange(yr, mo)[1])
+        first = datetime.date(yr, mo, 1); last = min(datetime.date(yr, mo, calendar.monthrange(yr, mo)[1]), ULTIMA_FOTO)
         prev = None
         for b in rows:
             d = parse_marker(b['marker'], yr)
