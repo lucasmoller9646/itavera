@@ -1,5 +1,7 @@
-# Implantação do app Itavera (v1.5) — GitHub Pages + Google Apps Script
+# Implantação do app Itavera (v1.6) — GitHub Pages + Google Apps Script
 
+> **v1.6 (sincronização entre telefones) — o servidor mudou:** 1) cole o `.gs` novo no Apps Script e salve; 2) **Implantar › Gerenciar implantações › lápis › Nova versão** (a URL não muda); 3) suba esta pasta no GitHub. Ordem importa: com o app novo e o servidor velho, o início mostra «⚠ Não foi possível sincronizar (o servidor ainda é a versão anterior)», mas salvar no banco continua funcionando. A planilha ganha sozinha a coluna `usuario` nas abas `registros` e `respaldos` (os registros antigos, sem ela, são reconhecidos pelo nome de quem registrou).
+>
 > **v1.5 (usuários):** 1) cole o `.gs` novo no Apps Script, salve e rode **criarUsuarios** uma vez (cria as abas `usuarios` e `modulos` na planilha e mostra no registro de execução os códigos de Lucas, Yasmin e Alejandro); 2) **Implantar › Gerenciar implantações › lápis › Nova versão** (a URL não muda); 3) push desta pasta no GitHub; 4) se ainda não subiu, substitua `base_itavera.json` na pasta do Drive. Os códigos e os módulos de cada pessoa se mudam direto na aba `usuarios`. As Propriedades `CLAVE_ITAVERA` e `CLAVE_MAESTRA` não são mais usadas e podem ser apagadas; `FIRMA_SECRETO` é criada sozinha (não apague: invalidaria todas as sessões).
 >
 > Na v1.2 a pasta do Drive (`15RXuV2L6YFfN01rDFs8Ecr6fEWKYtoKH`) já está no servidor e a URL `/exec` já está no app e no `config.json`. Falta: colar o `.gs` novo, criar as Propriedades do script, publicar uma nova versão da implantação e subir esta pasta no GitHub.

@@ -1,8 +1,19 @@
-# Manejo e rastreabilidade · Estancia Itavera — versão 1.5
+# Manejo e rastreabilidade · Estancia Itavera — versão 1.6
 
 App de celular (PWA, funciona sem sinal) para o registro de manejo e a rastreabilidade da Fazenda Itaverá.
 É uma **duplicata do "Registro de manejo" da Rural Bioenergía (v3.11)** adaptada para a Itaverá — outro grupo
 econômico: pasta do Drive, planilha, senhas, e-mail e base de animais próprios, sem nada em comum com a Ypoti.
+
+## Novidades da versão 1.6 (app e servidor)
+
+Traz para a Itaverá a sincronização que o Registro de manejo da Ypoti já tem (4.16):
+
+- **Todos veem os registros de todos.** O início tem a lista «Registros» (o que está neste telefone) e, embaixo, **«Na nuvem · da equipe (toque para trazer)»**: os registros salvos no banco e os rascunhos de todas as pessoas dos últimos 90 dias, com tipo, data, quem registrou e o estado (No banco · Rascunho · Edição em curso · Sem salvar no banco). Ao tocar, o app traz da nuvem e abre (o registro para ver, gerar o PDF ou editar; o rascunho para continuar). Vale para todos os usuários, inclusive quem tem poucos módulos: ver não depende do módulo; salvar uma edição continua dependendo.
+- **Rascunhos na nuvem, também entre telefones.** O que se escreve continua salvo no telefone a cada 2 s e com cópia na nuvem a cada 20 s. Agora, além disso, **a cada minuto** com o app aberto (e ao voltar ao app, ao recuperar o sinal ou ao tocar **⟳ Atualizar**) o telefone sincroniza: sobe o que falta e **baixa sozinho os registros e rascunhos da própria pessoa** que não estão nele (começou no telefone velho e continua no novo; reinstalou o app e entrou com o código) e as **versões mais novas** dos registros que já tem (alguém editou em outro telefone). Ao lado do título aparece «✓ Sincronizado com a nuvem às 14:32» (ou o motivo, se não deu).
+- **Nada se pisa:** o formulário aberto e o que ainda não subiu deste telefone nunca são substituídos pelo que vem da nuvem. Registro que ficou «na fila» mas o banco já tem passa a «No banco» sozinho. Apagar um registro do telefone não o traz de volta na próxima sincronização (ele continua na nuvem, na lista da equipe).
+- **Versões novas do app em até 2 minutos** com o app aberto (antes, 15). Como antes, no meio de um registro aparece a barra «Atualizar agora» e a troca acontece ao voltar ao início.
+- **Cache só do próprio app:** ao se atualizar, o app apaga só as suas cópias guardadas (os outros apps no mesmo endereço do GitHub, como Registro de manejo e Orden de compra, não perdem a cópia sem sinal).
+- **Servidor 1.6:** rota `sync_lista` (só a lista, sem conteúdo, dos registros dos últimos 120 dias e das cópias de rascunhos; as sessões dos módulos ficam fora); `recuperar_items` liberado para quem tem sessão (antes só relatórios/recuperar); coluna `usuario` nas abas `registros` e `respaldos`; apagar uma cópia vale para quem a fez (por usuário) ou administrador; espera do candado de 30 para 90 s (vários telefones sincronizando juntos).
 
 ## Novidades da versão 1.5
 

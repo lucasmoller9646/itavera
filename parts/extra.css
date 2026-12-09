@@ -237,3 +237,10 @@ body.login-on{overflow:hidden}
 #pm-svg text{fill:var(--ink,#eee);font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px}
 .pm-zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
 .pm-zoom .iconbtn{width:42px;height:42px;font-size:20px;background:var(--surface);border:1px solid var(--line)}
+/* v1.6 · sincronização entre telefones */
+.sync-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px 0 2px}
+.sync-row .btn.small{flex:0 0 auto;width:auto;min-height:38px;padding:0 12px}
+.sync-estado{font-size:13px;color:var(--ink-3);line-height:1.3}
+.sync-estado.ok{color:var(--ok)} .sync-estado.bad{color:var(--bad)}
+.item.nube-solo{opacity:.92;border-style:dashed}
+.badge.nube{background:transparent;border:1px solid var(--brand);color:var(--brand)}

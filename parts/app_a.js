@@ -9,7 +9,7 @@
      transferência entre lotes, protocolo reprodutivo (IATF / diagnóstico), pesagem, perda de brinco
    - módulos: vacinação e auditoria (purgatório), decisão de descarte, desmama, relatórios
    ===================================================================================== */
-const APP_VERSION = 'Itaverá 1.5.0';
+const APP_VERSION = 'Itaverá 1.6.0';
 const ESQUEMA = 'manejo-itavera/1.0';
 const ESTANCIA = 'Itaverá';
 /* v1.5: usuários vêm da aba "usuarios" da planilha (back-office). Cada pessoa entra uma vez com o seu código pessoal;

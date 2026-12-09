@@ -240,7 +240,7 @@ async function openDone(w){
 $('btn-publish-db').addEventListener('click',()=>publicarBD(doneW,doneFiles));
 $('btn-share-both').addEventListener('click',()=>compartir(doneW,doneFiles));
 $('btn-edit-rec').addEventListener('click',()=>openEdit(doneW));
-$('btn-delete-rec').addEventListener('click',async()=>{ if(doneW.estado!=='enviado' && !$('btn-delete-rec').classList.contains('danger')){ toast('Este registro ainda não foi salvo no banco de dados. Toque de novo para apagar mesmo assim.'); $('btn-delete-rec').textContent='Apagar mesmo assim'; $('btn-delete-rec').classList.add('danger'); return; } await dbDel(doneW.id); borrarNube(doneW.id); $('btn-delete-rec').textContent='Apagar'; $('btn-delete-rec').classList.remove('danger'); toast('Registro apagado'); await recomputarEstado(); renderHome(); show('scr-home'); });
+$('btn-delete-rec').addEventListener('click',async()=>{ if(doneW.estado!=='enviado' && !$('btn-delete-rec').classList.contains('danger')){ toast('Este registro ainda não foi salvo no banco de dados. Toque de novo para apagar mesmo assim.'); $('btn-delete-rec').textContent='Apagar mesmo assim'; $('btn-delete-rec').classList.add('danger'); return; } await dbDel(doneW.id); borrarNube(doneW.id); if(typeof marcarNoBajar==='function') marcarNoBajar(doneW.id); $('btn-delete-rec').textContent='Apagar'; $('btn-delete-rec').classList.remove('danger'); toast('Registro apagado'); await recomputarEstado(); renderHome(); show('scr-home'); });
 
 /* ---------- início ---------- */
 function detalleCorto(r){ const d=r.datos||{};
@@ -249,18 +249,21 @@ async function renderHome(){
   let all=[]; try{ all=await dbAll(); }catch(e){}
   all.sort((a,b)=>(b.actualizado_en||b.creado_en).localeCompare(a.actualizado_en||a.creado_en));
   const list=$('home-list'); list.innerHTML='';
-  $('home-empty').style.display = all.length?'none':'block'; $('home-tools').style.display = 'flex'; $('home-hint').style.display = all.length?'':'none';
+  const localIds=new Set(all.map(w=>w.id)); const naNuvem=(typeof nubeSolo!=='undefined'&&SESSAO)?nubeSolo.filter(x=>!localIds.has(x.id)).length:0;
+  $('home-empty').style.display = (all.length||naNuvem)?'none':'block'; $('home-tools').style.display = 'flex'; $('home-hint').style.display = all.length?'':'none';
   const regs=all; const cola=regs.filter(w=>w.publicar && w.estado!=='enviado' && w.estado!=='borrador').length, sin=regs.filter(w=>!w.publicar && w.estado!=='enviado' && w.estado!=='borrador').length, bor=regs.filter(w=>w.estado==='borrador').length; const pm=$('pend-msg'); const partes=[];
   if(bor) partes.push(bor+(bor===1?' rascunho':' rascunhos'));
   if(cola) partes.push(cola+(cola===1?' registro na fila':' registros na fila')+' (publica-se sozinho ao ter sinal)');
   if(sin) partes.push(sin+(sin===1?' registro sem salvar no banco':' registros sem salvar no banco'));
   if(partes.length){ pm.classList.remove('hidden'); pm.textContent=partes.join(' · ')+'.'; } else pm.classList.add('hidden');
   all.forEach(w=>{ const b=document.createElement('button');
-    if(w.estado==='borrador'){ const s=w.borrador||{}; b.className='item'+(s.tipo?' tipo-'+s.tipo:''); const bdb=w.borrador_db||null; b.innerHTML='<div class="main"><b></b><span></span></div><span class="badge draft">'+(bdb&&bdb.enviado_en?'Rascunho · no banco':bdb&&bdb.pendiente?'Rascunho · por enviar':'Rascunho')+'</span>'; b.querySelector('b').textContent=(s.tipo?TIPO_LABEL[s.tipo]:'Sem tipo'); b.querySelector('span').textContent='salvo '+fmtDT(w.actualizado_en||w.creado_en)+(s.fecha?' · evento '+fmtDate(s.fecha):''); b.addEventListener('click',()=>openDraft(w)); list.appendChild(envolverSwipe(b, w)); return; }
+    if(w.estado==='borrador'){ const s=w.borrador||{}; b.className='item'+(s.tipo?' tipo-'+s.tipo:''); const bdb=w.borrador_db||null; b.innerHTML='<div class="main"><b></b><span></span></div><span class="badge draft">'+(bdb&&bdb.enviado_en?'Rascunho · no banco':bdb&&bdb.pendiente?'Rascunho · por enviar':'Rascunho')+'</span>'; b.querySelector('b').textContent=(s.tipo?TIPO_LABEL[s.tipo]:'Sem tipo'); b.querySelector('span').textContent='salvo '+fmtDT(w.actualizado_en||w.creado_en)+(s.fecha?' · evento '+fmtDate(s.fecha):'')+(s.respondente&&SESSAO&&s.respondente!==SESSAO.nome?' · de '+s.respondente:''); b.addEventListener('click',()=>openDraft(w)); list.appendChild(envolverSwipe(b, w)); return; }
     const r=w.registro; if(!r) return; b.className='item tipo-'+r.tipo_evento;
     b.innerHTML='<div class="main"><b></b><span></span></div><span class="badge"></span>'; b.querySelector('b').textContent=(TIPO_LABEL[r.tipo_evento]||r.tipo_evento)+(r.version>1?' · v'+r.version:''); b.querySelector('span').textContent=fmtDate(r.fecha_evento)+' · '+detalleCorto(r)+(r.lote_controlpasto&&!['transf_pasto','transf_lote'].includes(r.tipo_evento)?' · lote '+r.lote_controlpasto:'')+(r.piquete&&!['transf_pasto','transf_lote'].includes(r.tipo_evento)?' · '+r.piquete:'')+' · '+r.respondente;
     const bd=b.querySelector('.badge'); bd.textContent = w.estado==='enviado'?'No banco':w.publicar?'Na fila':w.estado==='compartido'?'Compartilhado':'Sem salvar no banco'; bd.classList.add(w.estado==='enviado'?'ok':(w.publicar||w.estado==='compartido')?'warn':'bad');
     b.addEventListener('click',()=>openDone(w)); list.appendChild(envolverSwipe(b, w)); });
+  if(SESSAO && typeof pintarNubeEquipe==='function') pintarNubeEquipe(list, localIds);   // v1.6: o que a equipe tem na nuvem
+  if(typeof pintarSync==='function') pintarSync();
 }
 let swipeAbierto=null;
 function envolverSwipe(item, w){
@@ -284,7 +287,7 @@ async function borrarItem(w){
   const etiqueta=(w.estado==='borrador'?'este rascunho':'este registro');
   const aviso=(w.estado!=='borrador' && w.estado!=='enviado') ? ' Ainda NÃO está salvo no banco de dados.' : '';
   if(!confirm('Apagar '+etiqueta+' deste telefone?'+aviso)) return;
-  await dbDel(w.id); borrarNube(w.id); toast('Apagado'); await recomputarEstado(); renderHome();
+  await dbDel(w.id); borrarNube(w.id); if(typeof marcarNoBajar==='function') marcarNoBajar(w.id); toast('Apagado'); await recomputarEstado(); renderHome();
 }
 $('btn-export-all').addEventListener('click',async()=>{ const all=(await dbAll()).filter(w=>w.estado!=='borrador'); const out={formato:'manejo-itavera/export-1', exportado_en:new Date().toISOString(), app_version:APP_VERSION, registros:all.map(w=>({id:w.id, estado:w.estado, publicar:!!w.publicar, envios:w.envios||[], historial:w.historial||[], version:w.version||1, registro:w.registro}))}; const f=new File([JSON.stringify(out,null,2)],'itavera_export_'+todayISO()+'.json',{type:'application/json'}); if(!(navigator.share && navigator.canShare && navigator.canShare({files:[f]}) && await navigator.share({files:[f],title:'Exportação de registros'}).then(()=>true).catch(()=>false))) await saveFile(f); });
 let importBatch=null;
@@ -336,12 +339,12 @@ function abrirNube(){ $('nube-msg').classList.add('hidden'); $('nube-prog').clas
 $('nube-periodo').addEventListener('input',()=>{ if(nubePlan){ nubePlan=null; $('nube-ok').textContent='Buscar'; } });
 $('nube-cancel').addEventListener('click',()=>{ $('nube-modal').classList.add('hidden'); renderHome(); });
 $('btn-nube').addEventListener('click',abrirNube); $('btn-nube-cfg').addEventListener('click',abrirNube);
-function wrapperDesdeNube(it){ const ahora=new Date().toISOString(); const c=it.contenido||{};
+function wrapperDesdeNube(it, sinLog){ const ahora=new Date().toISOString(); const c=it.contenido||{};
   if(it.fuente==='respaldo' && c.sessao){ return {sessao:true, restaurada:restaurarSessao(c)}; }
-  if(it.fuente==='respaldo'){ const w=c; w.historial=w.historial||[]; w.nube={pendiente:false, subido_en:it.actualizado_en||ahora}; logEntry(w,'recuperado da nuvem','cópia de segurança'); return w; }
+  if(it.fuente==='respaldo'){ const w=c; w.historial=w.historial||[]; w.nube={pendiente:false, subido_en:it.actualizado_en||ahora}; if(!sinLog) logEntry(w,'recuperado da nuvem','cópia de segurança'); return w; }
   const r=Object.assign({}, c); const hist=r.historial||[]; delete r.historial; delete r.estado_local;
   const w={id:r.id, creado_en:r.creado_en, actualizado_en:ahora, estado:'enviado', publicar:true, envios:[{canal:'servidor', fecha:it.recibido_en||ahora, detalle:'recuperado', version:r.version||1}], historial:hist, version:r.version||1, registro:r, nube:{pendiente:false}};
-  logEntry(w,'recuperado da nuvem','registro publicado no banco de dados'); return w; }
+  if(!sinLog) logEntry(w,'recuperado da nuvem','registro publicado no banco de dados'); return w; }
 $('nube-ok').addEventListener('click',async()=>{
   if(nubePlan){ return ejecutarRecuperacion(); }
   const est=ESTANCIA;

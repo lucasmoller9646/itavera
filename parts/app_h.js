@@ -65,6 +65,6 @@ function pintarNubeHome(){ const b=$('nube-pill'); if(!b) return; dbAll().then(w
 /* ---------- arranque destes serviços ---------- */
 setInterval(cicloNube, 20000);
 setTimeout(()=>{ checarConfigRemota(); checarVersao(); checarBaseServidor(); }, 4000);
-setInterval(checarVersao, 15*60*1000); setInterval(checarBaseServidor, 60*60*1000);
+setInterval(()=>{ if(document.visibilityState==='visible') checarVersao(); }, 2*60*1000);   // v1.6: versão nova chega em até 2 min com o app aberto setInterval(checarBaseServidor, 60*60*1000);
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ checarVersao(); } else { sessoesGuardar(); cicloNube(); } });
 window.addEventListener('online',()=>{ cicloNube(); checarVersao(); });

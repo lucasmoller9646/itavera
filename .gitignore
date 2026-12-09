@@ -1,0 +1,11 @@
+contrasenas*
+*.xlsx
+*.xls
+*.csv
+Base_Nascimentos*
+parts/_app_all.js
+__pycache__/
+_chat.txt
+*.zip
+tools/whatsapp/*.json
+tools/whatsapp/*.txt
