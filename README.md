@@ -1,8 +1,19 @@
-# Manejo e rastreabilidade · Estancia Itavera — versão 1.6
+# Manejo e rastreabilidade · Estancia Itavera — versão 1.7
 
 App de celular (PWA, funciona sem sinal) para o registro de manejo e a rastreabilidade da Fazenda Itaverá.
 É uma **duplicata do "Registro de manejo" da Rural Bioenergía (v3.11)** adaptada para a Itaverá — outro grupo
 econômico: pasta do Drive, planilha, senhas, e-mail e base de animais próprios, sem nada em comum com a Ypoti.
+
+## Novidades da versão 1.7 (só o app; o servidor continua o 1.6)
+
+Motivo: até 21/12/2026, 56 registros completos do Alejandro tinham ficado só no telefone. O app salvava no telefone ao tocar «Salvar» e pedia um segundo toque em «Salvar no banco de dados», que não era dado; e o telefone (Android 10, Samsung Internet) fecha o app quando se troca de app ou se abre a câmera, e o app voltava ao início em vez do registro.
+
+- **Salvar já vai ao banco de dados.** O último botão do formulário salva e envia na hora, em nome de quem está no app. Sem sinal, fica na fila e vai sozinho quando o sinal voltar; a tela diz isso («não precisa fazer de novo»). O botão «Salvar no banco de dados» só aparece se algo não foi.
+- **Os registros que estavam só no telefone vão sozinhos**, uma vez, ao abrir a v1.7 com o código da pessoa que os fez. Quatro deles repetem outro registro do mesmo animal no mesmo dia (6825 de 10/12, 872 e 866 de 11/12, 866 de 18/12): esses ficam marcados «Repetido?» e não vão; se não forem repetidos, abrir e tocar «Salvar no banco mesmo assim».
+- **Volta ao registro aberto.** Se o telefone fecha o app no meio de um registro, ao abrir de novo ele volta ao mesmo registro e ao mesmo passo, com o que já foi preenchido.
+- **Antes da câmera ou da galeria** o que já está preenchido é salvo na hora.
+- Lista do início: «No banco», «Na fila», «Só no telefone» e «Repetido?».
+- Corrigido: a conferência automática da base de animais do servidor (a cada hora) tinha deixado de rodar na v1.6.
 
 ## Novidades da versão 1.6 (app e servidor)
 

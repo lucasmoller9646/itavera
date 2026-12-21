@@ -205,10 +205,10 @@ async function publicarBD(w, files){
   if(w.estado==='enviado'){ msg.className='msg ok'; msg.textContent='Este registro já está publicado no banco de dados (versão '+(w.version||1)+').'; return; }
   if(!cfg.endpoint){ msg.className='msg warn'; msg.textContent='O servidor ainda não está configurado neste app (Configuração › Servidor). Enquanto isso, compartilhe os arquivos.'; return; }
   const clave=await pedirClave(ESTANCIA, {titulo:'Salvar no banco de dados'}); if(clave===null){ msg.classList.add('hidden'); return; }
-  const w2=await dbGet(w.id); w2.publicar=true; w2.clave=clave; w2.autorizado_en=new Date().toISOString(); logEntry(w2,'autorizado para publicar'); await dbPut(w2); if(doneW&&doneW.id===w.id) doneW=w2;
-  if(!navigator.onLine){ msg.className='msg warn'; msg.textContent='Sem sinal: o registro ficou autorizado e na fila. Publica-se sozinho quando o telefone tiver sinal.'; renderDoneStatus(w2); renderHome(); return; }
-  try{ msg.textContent='Salvando no banco de dados…'; await postToEndpoint(w2,files); await markEnvio(w.id,'servidor'); msg.className='msg ok'; msg.textContent='Salvo no banco de dados.'+(cfg.mail?' O servidor também envia a '+cfg.mail+'.':''); }
-  catch(e){ const txt=String(e.message||e); if(/clave|contrase|senha|sess[aã]o|c[oó]digo|acesso|inativo/i.test(txt)){ w2.publicar=false; w2.clave=null; logEntry(w2,'recusado pelo servidor: '+txt); await dbPut(w2); msg.className='msg bad'; msg.textContent='O servidor recusou: '+txt+'. Não foi publicado.'; } else { msg.className='msg warn'; msg.textContent='O servidor não respondeu ('+txt+'). O registro ficou na fila e será reenviado sozinho.'; } }
+  const w2=await dbGet(w.id); if(!w2.publicar){ w2.publicar=true; w2.autorizado_en=new Date().toISOString(); delete w2.repetido; logEntry(w2,'autorizado para publicar'); } w2.clave=clave; await dbPut(w2); if(doneW&&doneW.id===w.id) doneW=w2;
+  if(!navigator.onLine){ msg.className='msg warn'; msg.textContent='Sem sinal agora: o registro está salvo no telefone e vai sozinho ao banco de dados quando houver sinal. Não precisa fazer de novo.'; renderDoneStatus(w2); renderHome(); return; }
+  try{ msg.textContent='Enviando ao banco de dados…'; renderDoneStatus(w2, true); if(!files) files=await buildFiles(w2); await postToEndpoint(w2,files); await markEnvio(w.id,'servidor'); msg.className='msg ok'; msg.textContent='✓ Salvo no banco de dados. Pronto, não precisa fazer mais nada.'; }
+  catch(e){ const txt=String(e.message||e); if(/clave|contrase|senha|sess[aã]o|c[oó]digo|acesso|inativo/i.test(txt)){ w2.publicar=false; w2.clave=null; logEntry(w2,'recusado pelo servidor: '+txt); await dbPut(w2); msg.className='msg bad'; msg.textContent='O servidor recusou: '+txt+'. Não foi publicado.'; } else { msg.className='msg warn'; msg.textContent='O sinal não deu agora ('+txt+'). O registro está salvo no telefone e será reenviado sozinho. Não precisa fazer de novo.'; } }
   const wf=await dbGet(w.id); renderDoneStatus(wf); if(doneW&&doneW.id===w.id) doneW=wf; renderHome();
 }
 async function compartir(w, files){
@@ -222,14 +222,17 @@ async function compartir(w, files){
 
 /* ---------- tela do registro salvo ---------- */
 let doneFiles=null, doneW=null;
-function estadoLabel(w){ if(w.estado==='borrador') return ['draft','Rascunho']; if(w.estado==='enviado') return ['ok','Salvo no banco de dados']; if(w.publicar) return ['warn','Autorizado · na fila para publicar']; if(w.estado==='compartido') return ['warn','Compartilhado, sem salvar no banco']; return ['','Salvo no telefone, sem publicar']; }
-function renderDoneStatus(w){ const st=$('done-status'); st.innerHTML=''; const b=document.createElement('span'); const [cls,txt]=estadoLabel(w); b.className='badge '+cls; b.textContent=txt; st.appendChild(b);
+function estadoLabel(w){ if(w.estado==='borrador') return ['draft','Rascunho']; if(w.estado==='enviado') return ['ok','Salvo no banco de dados']; if(w.publicar) return ['warn','Na fila: vai sozinho ao banco de dados']; if(w.repetido) return ['bad','Provável repetido · não foi ao banco']; if(w.estado==='compartido') return ['warn','Compartilhado, sem salvar no banco']; return ['bad','Só no telefone · falta salvar no banco']; }
+function renderDoneStatus(w, enviando){ const st=$('done-status');
+  { const t=$('done-title'); if(t) t.textContent = w.estado==='enviado' ? '✓ Salvo no banco de dados' : enviando ? 'Enviando ao banco de dados…' : w.publicar ? 'Salvo no telefone · vai ao banco sozinho' : 'Salvo só no telefone'; }
+  { const bt=$('btn-publish-db'); if(bt){ bt.style.display = w.estado==='enviado' ? 'none' : ''; bt.firstChild.textContent = w.publicar ? 'Tentar enviar agora' : w.repetido ? 'Salvar no banco mesmo assim' : 'Salvar no banco de dados'; } } st.innerHTML=''; const b=document.createElement('span'); const [cls,txt]=estadoLabel(w); b.className='badge '+cls; b.textContent=txt; st.appendChild(b);
   const lg=$('done-log'); const h=w.historial||[]; if(h.length){ lg.classList.remove('hidden'); lg.innerHTML=''; h.slice(-8).forEach(e=>lg.appendChild(el('div',null,fmtDT(e.fecha)+' · v'+(e.version||1)+' · '+e.accion+(e.detalle?' — '+e.detalle:'')))); } else lg.classList.add('hidden'); }
 async function openDone(w){
-  doneW=w; const r=w.registro; show('scr-done'); $('btn-edit-rec').textContent = w.edicion ? '✎ Continuar a edição não terminada' : '✎ Editar registro'; $('btn-edit-rec').style.display = TIPOS_FORM.includes(r.tipo_evento) ? '' : 'none';
+  doneW=w; doneFiles=null; const r=w.registro; show('scr-done'); $('btn-edit-rec').textContent = w.edicion ? '✎ Continuar a edição não terminada' : '✎ Editar registro'; $('btn-edit-rec').style.display = TIPOS_FORM.includes(r.tipo_evento) ? '' : 'none';
   $('done-tipo').className='badge tipo-'+r.tipo_evento; $('done-tipo').textContent=TIPO_LABEL[r.tipo_evento]||r.tipo_evento;
   renderKv($('done-kv'), r, false); renderDoneStatus(w); $('done-msg').classList.add('hidden');
-  { const sub = w.estado==='enviado' ? 'Já está salvo (versão '+(w.version||1)+')' : cfg.endpoint ? 'Pede a senha da fazenda' : 'Servidor ainda não configurado'; $('btn-publish-db').innerHTML='Salvar no banco de dados<span class="sub" id="db-sub"></span>'; $('db-sub').textContent=sub; }
+  { const sub = w.estado==='enviado' ? 'Já está salvo (versão '+(w.version||1)+')' : !cfg.endpoint ? 'Servidor ainda não configurado' : w.repetido ? 'Parece repetir outro registro: confira antes' : SESSAO ? 'Vai em nome de '+SESSAO.nome : 'Pede o seu código pessoal'; $('btn-publish-db').innerHTML='Salvar no banco de dados<span class="sub" id="db-sub"></span>'; $('db-sub').textContent=sub; }
+  renderDoneStatus(w);
   const fl=$('done-files'); fl.innerHTML='<div class="msg">Gerando PDF…</div>';
   ['btn-share-both','btn-publish-db'].forEach(id=>$(id).disabled=true);
   try{ doneFiles=await buildFiles(w); }catch(e){ fl.innerHTML='<div class="msg bad">Não foi possível gerar o PDF: '+esc(e.message)+'</div>'; console.error(e); return; }
@@ -254,13 +257,13 @@ async function renderHome(){
   const regs=all; const cola=regs.filter(w=>w.publicar && w.estado!=='enviado' && w.estado!=='borrador').length, sin=regs.filter(w=>!w.publicar && w.estado!=='enviado' && w.estado!=='borrador').length, bor=regs.filter(w=>w.estado==='borrador').length; const pm=$('pend-msg'); const partes=[];
   if(bor) partes.push(bor+(bor===1?' rascunho':' rascunhos'));
   if(cola) partes.push(cola+(cola===1?' registro na fila':' registros na fila')+' (publica-se sozinho ao ter sinal)');
-  if(sin) partes.push(sin+(sin===1?' registro sem salvar no banco':' registros sem salvar no banco'));
+  if(sin) partes.push(sin+(sin===1?' registro só neste telefone (abra e toque «Salvar no banco de dados»)':' registros só neste telefone (abra cada um e toque «Salvar no banco de dados»)'));
   if(partes.length){ pm.classList.remove('hidden'); pm.textContent=partes.join(' · ')+'.'; } else pm.classList.add('hidden');
   all.forEach(w=>{ const b=document.createElement('button');
     if(w.estado==='borrador'){ const s=w.borrador||{}; b.className='item'+(s.tipo?' tipo-'+s.tipo:''); const bdb=w.borrador_db||null; b.innerHTML='<div class="main"><b></b><span></span></div><span class="badge draft">'+(bdb&&bdb.enviado_en?'Rascunho · no banco':bdb&&bdb.pendiente?'Rascunho · por enviar':'Rascunho')+'</span>'; b.querySelector('b').textContent=(s.tipo?TIPO_LABEL[s.tipo]:'Sem tipo'); b.querySelector('span').textContent='salvo '+fmtDT(w.actualizado_en||w.creado_en)+(s.fecha?' · evento '+fmtDate(s.fecha):'')+(s.respondente&&SESSAO&&s.respondente!==SESSAO.nome?' · de '+s.respondente:''); b.addEventListener('click',()=>openDraft(w)); list.appendChild(envolverSwipe(b, w)); return; }
     const r=w.registro; if(!r) return; b.className='item tipo-'+r.tipo_evento;
     b.innerHTML='<div class="main"><b></b><span></span></div><span class="badge"></span>'; b.querySelector('b').textContent=(TIPO_LABEL[r.tipo_evento]||r.tipo_evento)+(r.version>1?' · v'+r.version:''); b.querySelector('span').textContent=fmtDate(r.fecha_evento)+' · '+detalleCorto(r)+(r.lote_controlpasto&&!['transf_pasto','transf_lote'].includes(r.tipo_evento)?' · lote '+r.lote_controlpasto:'')+(r.piquete&&!['transf_pasto','transf_lote'].includes(r.tipo_evento)?' · '+r.piquete:'')+' · '+r.respondente;
-    const bd=b.querySelector('.badge'); bd.textContent = w.estado==='enviado'?'No banco':w.publicar?'Na fila':w.estado==='compartido'?'Compartilhado':'Sem salvar no banco'; bd.classList.add(w.estado==='enviado'?'ok':(w.publicar||w.estado==='compartido')?'warn':'bad');
+    const bd=b.querySelector('.badge'); bd.textContent = w.estado==='enviado'?'No banco':w.publicar?'Na fila':w.repetido?'Repetido?':w.estado==='compartido'?'Compartilhado':'Só no telefone'; bd.classList.add(w.estado==='enviado'?'ok':(w.publicar||w.estado==='compartido')?'warn':'bad');
     b.addEventListener('click',()=>openDone(w)); list.appendChild(envolverSwipe(b, w)); });
   if(SESSAO && typeof pintarNubeEquipe==='function') pintarNubeEquipe(list, localIds);   // v1.6: o que a equipe tem na nuvem
   if(typeof pintarSync==='function') pintarSync();
@@ -424,6 +427,8 @@ $('ab-next').addEventListener('click',async()=>{
   if(editing){ w=Object.assign({}, prev||editing); delete w.edicion; const cambios=diffRecords(editing.registro, r); w.registro=r; w.version=r.version; w.estado='pendiente'; w.publicar=false; w.clave=null; w.actualizado_en=new Date().toISOString(); logEntry(w,'editado', cambios.length?('mudou: '+cambios.join(', ')):'sem mudanças de conteúdo'); }
   else { w={id:r.id, creado_en:r.creado_en, actualizado_en:new Date().toISOString(), estado:'pendiente', publicar:false, envios:[], historial:(prev&&prev.historial)||[], version:1, registro:r}; delete w.borrador; logEntry(w,'criado'); }
   w.guardado_en=new Date().toISOString(); w.nube={pendiente:true};
+  // v1.7: salvar já manda ao banco de dados (antes era preciso tocar «Salvar no banco de dados» na tela seguinte, e muitos registros ficavam só no telefone)
+  w.publicar=true; w.clave=SESSAO.token; w.autorizado_en=w.guardado_en; logEntry(w,'autorizado para publicar','ao salvar');
   $('ab-next').disabled=true;
   try{ await enCola(()=>dbPut(w)); }catch(e){ toast('Não foi possível salvar: '+e.message); $('ab-next').disabled=false; autoOff=false; return; }
   programarSubida(3000);
@@ -434,7 +439,8 @@ $('ab-next').addEventListener('click',async()=>{
   if(r.tipo_evento==='transf_lote'){ asegurarLote(r.datos.lote_destino); asegurarLote(r.datos.lote_origen); }
   if(r.lote_controlpasto && !['transf_pasto','transf_lote'].includes(r.tipo_evento)) asegurarLote(r.lote_controlpasto, r.piquete||''); if(r.piquete) asegurarPasto(r.piquete);
   if(!editing && navigator.geolocation){ navigator.geolocation.getCurrentPosition(async p=>{ try{ const w2=await dbGet(r.id); if(w2&&w2.registro){ w2.registro.geo={lat:+p.coords.latitude.toFixed(6), lon:+p.coords.longitude.toFixed(6), precision_m:Math.round(p.coords.accuracy)}; await dbPut(w2); if(doneW && doneW.id===r.id) doneW=w2; } }catch(e){} }, ()=>{}, {timeout:8000, maximumAge:60000}); }
-  editing=null; await recomputarEstado(); toast('Registro salvo'); await openDone(w); renderHome();
+  editing=null; await recomputarEstado(); await openDone(w); renderHome();
+  publicarBD(w, doneFiles);   // envia agora; sem sinal fica na fila e vai sozinho quando voltar a conexão
 });
 document.querySelectorAll('#tiles .tile').forEach(t=>t.addEventListener('click',()=>setTipo(t.dataset.tipo)));
 ['seg-proveniencia','seg-medic-modo','seg-raza','seg-sexo'].forEach(id=>$(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ const seg=$(id); setSeg(seg,b.dataset.v); dirty=true; if(id==='seg-proveniencia'){ provManual=true; renderCamiones(); } if(id==='seg-medic-modo' && step===2) renderGroups(); })));
