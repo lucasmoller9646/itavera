@@ -4,6 +4,12 @@ App de celular (PWA, funciona sem sinal) para o registro de manejo e a rastreabi
 É uma **duplicata do "Registro de manejo" da Rural Bioenergía (v3.11)** adaptada para a Itaverá — outro grupo
 econômico: pasta do Drive, planilha, senhas, e-mail e base de animais próprios, sem nada em comum com a Ypoti.
 
+## Novidades da versão 1.8 (app e servidor)
+
+- **Câmera dentro do app.** O botão «📷 Câmera» das fotos (animal morto, brinco, nascimento, enfermidade, remédio) abre a câmera dentro do próprio app. O app não sai da frente, e o Android deixa de fechá-lo no meio do registro, que era o que fazia perder a foto e o lugar. «🖼 Galeria» continua igual. Se o telefone não deixar usar a câmera assim, o botão abre a câmera do telefone, como antes.
+- **Aviso de registros parados (servidor).** `vigiarPendentes` roda de hora em hora e manda um e-mail quando um registro completo está há mais de 6 h salvo no telefone sem chegar ao banco: quem, o tipo, quando foi salvo e há quanto tempo. Um e-mail quando aparece um parado novo e um resumo por dia (7 h) enquanto houver parados. Os marcados «Repetido?» e os que já estão no banco não entram. Instalar uma vez com `instalarAvisoPendentes`; destino na Propriedade `ALERTA_EMAIL` (senão `MAIL_DEFAULT`).
+- A aba `respaldos` ganha as colunas `publicar` e `repetido` (criadas sozinhas).
+
 ## Novidades da versão 1.7 (só o app; o servidor continua o 1.6)
 
 Motivo: até 21/12/2026, 56 registros completos do Alejandro tinham ficado só no telefone. O app salvava no telefone ao tocar «Salvar» e pedia um segundo toque em «Salvar no banco de dados», que não era dado; e o telefone (Android 10, Samsung Internet) fecha o app quando se troca de app ou se abre a câmera, e o app voltava ao início em vez do registro.

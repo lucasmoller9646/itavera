@@ -244,3 +244,16 @@ body.login-on{overflow:hidden}
 .sync-estado.ok{color:var(--ok)} .sync-estado.bad{color:var(--bad)}
 .item.nube-solo{opacity:.92;border-style:dashed}
 .badge.nube{background:transparent;border:1px solid var(--brand);color:var(--brand)}
+/* v1.8 · câmera dentro do app */
+.cam-ov{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column}
+.cam-ov.hidden{display:none}
+body.cam-on{overflow:hidden}
+#cam-video{flex:1;width:100%;height:100%;object-fit:cover;background:#000}
+.cam-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;background:linear-gradient(#000a,#0000);color:#fff;font-size:15px}
+.cam-x{width:44px;height:44px;border-radius:22px;border:0;background:#0008;color:#fff;font-size:20px}
+.cam-bar{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-around;padding:18px 16px calc(env(safe-area-inset-bottom) + 22px);background:linear-gradient(#0000,#000b)}
+.cam-shot{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:#fff3;padding:0}
+.cam-shot:active{background:#fff}
+.cam-shot:disabled{opacity:.4}
+.cam-lat{width:64px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:#fff;font-size:22px}
+.cam-lat span{font-size:12px}

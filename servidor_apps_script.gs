@@ -19,6 +19,8 @@
  * Registros editados: o app manda o mesmo id com version 2, 3, … O servidor substitui a linha, substitui os animais, guarda os
  * arquivos novos com sufixo _vN e anota em "log" o que mudou. Se chega de novo a mesma versão (reenvio sem sinal), não duplica.
  *
+ * AVISO (v1.8): instalarAvisoPendentes cria o gatilho de hora em hora de vigiarPendentes, que manda e-mail quando um registro
+ *   completo fica mais de 6 h sem chegar ao banco (Propriedade ALERTA_EMAIL para escolher o destino).
  * SINCRONIZAÇÃO (v1.6): 'sync_lista' devolve a lista (sem conteúdo) dos registros e das cópias de rascunhos de toda a equipe; o app baixa
  *   sozinho o que é da pessoa e mostra o resto em «Na nuvem · da equipe»; 'recuperar_items' traz o conteúdo (qualquer pessoa com sessão).
  * USUÁRIOS (v1.5): cada pessoa tem um código pessoal de 6 números, na aba "usuarios" da planilha (o back-office do Lucas):
@@ -75,14 +77,14 @@ const CABECERA_LOTES = ['lote', 'pasto', 'cabecas', 'ultima_mudanca_pasto', 'ult
 const CABECERA_CAMIONES = ['registro_id', 'tipo_evento', 'fecha_evento', 'nro', 'chapa', 'foto_precinto', 'version', 'proveniencia', 'foto_camion'];
 const CABECERA_COTAS = ['registro_id', 'tipo_evento', 'fecha_evento', 'nro', 'cota_nro', 'nro_guia', 'fecha_emision', 'propietario_origen', 'establecimiento_origen', 'lat_origen', 'lon_origen', 'propietario_destino', 'establecimiento_destino', 'lat_destino', 'lon_destino', 'finalidad', 'animales_declarados', 'total_declarado', 'cota_qr', 'version', 'foto_guia', 'modo', 'cantidad_animales', 'peso_promedio_kg', 'respondente'];
 const CABECERA_FOTOS = ['registro_id', 'tipo_evento', 'fecha_evento', 'tipo_foto', 'nro', 'url', 'version'];
-const CABECERA_RESPALDOS = ['id', 'estancia', 'tipo_evento', 'estado_local', 'edicion', 'respondente', 'version', 'actualizado_en', 'recibido_en', 'id_archivo', 'url', 'tamano_kb', 'dispositivo', 'app_version', 'usuario'];
+const CABECERA_RESPALDOS = ['id', 'estancia', 'tipo_evento', 'estado_local', 'edicion', 'respondente', 'version', 'actualizado_en', 'recibido_en', 'id_archivo', 'url', 'tamano_kb', 'dispositivo', 'app_version', 'usuario', 'publicar', 'repetido'];
 const CABECERA_LOG = ['registro_id', 'version', 'fecha', 'accion', 'detalle', 'app_version', 'recibido_en', 'tipo_evento'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
     const body = JSON.parse(e.postData.contents || '{}');
-    if (body.tipo === 'ping') return json_({ ok: true, mensaje: 'servidor Itaverá pronto (v1.6)' });
+    if (body.tipo === 'ping') return json_({ ok: true, mensaje: 'servidor Itaverá pronto (v1.8)' });
     if (body.tipo === 'base_info') return baseInfo_();
     if (body.tipo === 'login') return login_(body);
     // daqui em diante tudo exige sessão (código pessoal); o módulo é conferido rota a rota
@@ -204,7 +206,7 @@ function doPost(e) {
     try { lock.releaseLock(); } catch (x) {}
   }
 }
-function doGet(e) { const ss = planilla_(); return json_({ ok: true, mensaje: 'servidor Itaverá v1.6 (use POST)', planilla: ss.getUrl(), carpeta: DriveApp.getFolderById(CONFIG.FOLDER_ID).getUrl() }); }
+function doGet(e) { const ss = planilla_(); return json_({ ok: true, mensaje: 'servidor Itaverá v1.8 (use POST)', planilla: ss.getUrl(), carpeta: DriveApp.getFolderById(CONFIG.FOLDER_ID).getUrl() }); }
 
 /* ===================== eventos por animal (uma linha por animal e por registro) ===================== */
 function eventosDe_(r, version, esBorrador, ahora) {
@@ -355,7 +357,7 @@ function respaldo_(body, lock, u) {
   const hR = hoja_(ss, 'respaldos', CABECERA_RESPALDOS); const cab = cabecera_(hR, CABECERA_RESPALDOS); const q = filaPor_(hR, 'id', id);
   let file = null; if (q && q.fila.id_archivo) { try { file = DriveApp.getFileById(String(q.fila.id_archivo)); file.setContent(contenido); } catch (e) { file = null; } }
   if (!file) file = subcarpeta_(DriveApp.getFolderById(CONFIG.FOLDER_ID), 'respaldos_telefones').createFile(Utilities.newBlob(contenido, 'application/json', 'respaldo_' + id + '.json'));
-  const v = { id: id, estancia: CONFIG.ESTANCIA, tipo_evento: body.tipo_evento || '', estado_local: body.estado_local || '', edicion: String(!!body.edicion), respondente: (u && u.nome) || body.respondente || '', version: version, actualizado_en: body.actualizado_en || '', recibido_en: new Date(), id_archivo: file.getId(), url: file.getUrl(), tamano_kb: Math.round(contenido.length / 1024), dispositivo: body.dispositivo || '', app_version: body.app_version || '', usuario: (u && u.usuario) || '' };
+  const v = { id: id, estancia: CONFIG.ESTANCIA, tipo_evento: body.tipo_evento || '', estado_local: body.estado_local || '', edicion: String(!!body.edicion), respondente: (u && u.nome) || body.respondente || '', version: version, actualizado_en: body.actualizado_en || '', recibido_en: new Date(), id_archivo: file.getId(), url: file.getUrl(), tamano_kb: Math.round(contenido.length / 1024), dispositivo: body.dispositivo || '', app_version: body.app_version || '', usuario: (u && u.usuario) || '', publicar: body.publicar == null ? '' : String(!!body.publicar), repetido: body.repetido ? 'sim' : '' };
   const fila = cab.map(k => (k in v) ? v[k] : ''); if (q) hR.getRange(q.nro, 1, 1, fila.length).setValues([fila]); else hR.appendRow(fila);
   return json_({ ok: true, mensaje: 'cópia guardada', id_archivo: file.getId() });
 }
@@ -376,6 +378,44 @@ function syncLista_(u) {
   const respaldos = filasDe_(ss, 'respaldos').filter(o => o.id && !/^sessao_/.test(String(o.tipo_evento || '')))
     .map(o => ({ id: o.id, version: Number(o.version) || 0, tipo_evento: o.tipo_evento, estado_local: o.estado_local, edicion: String(o.edicion) === 'true', respondente: o.respondente || '', usuario: o.usuario || '', actualizado_en: String(o.actualizado_en || '') }));
   return json_({ ok: true, usuario: perfilPublico_(u), registros: registros, respaldos: respaldos, agora: new Date().toISOString() });
+}
+// ===== v1.8 · aviso de registros parados =====
+// Roda a cada hora (instale uma vez com instalarAvisoPendentes). Olha a aba «respaldos»: registro completo (estado «pendiente»)
+// salvo no telefone há mais de HORAS_PARADO horas e que não chegou ao banco = algo travou (sem sinal por muito tempo, erro ao
+// enviar, app antigo que esperava o segundo toque). Manda um e-mail quando aparece um parado novo e, se ainda houver parados,
+// um resumo por dia às 7 h. Destino: Propriedade do script ALERTA_EMAIL, senão MAIL_DEFAULT, senão o dono do script.
+const HORAS_PARADO = 6;
+function vigiarPendentes() {
+  const ss = planilla_(); const agora = new Date(); const props = PropertiesService.getScriptProperties();
+  const noBanco = {}; filasDe_(ss, 'registros').forEach(r => { if (r.id) noBanco[r.id] = 1; });
+  const parados = filasDe_(ss, 'respaldos').filter(o => o.id && !noBanco[o.id] && String(o.estado_local) === 'pendiente' && String(o.edicion) !== 'true' && !o.repetido)
+    .map(o => ({ o: o, quando: new Date(String(o.actualizado_en || o.recibido_en)) }))
+    .filter(x => !isNaN(x.quando) && (agora - x.quando) > HORAS_PARADO * 3600000)
+    .sort((a, b) => a.quando - b.quando);
+  let vistos = {}; try { vistos = JSON.parse(props.getProperty('AVISO_PARADOS') || '{}'); } catch (e) {}
+  const atuais = {}; parados.forEach(x => { atuais[x.o.id] = vistos[x.o.id] || agora.toISOString(); });
+  props.setProperty('AVISO_PARADOS', JSON.stringify(atuais));
+  const novos = parados.filter(x => !vistos[x.o.id]);
+  const hoje = Utilities.formatDate(agora, CONFIG.TZ, 'yyyy-MM-dd'); const hora = Number(Utilities.formatDate(agora, CONFIG.TZ, 'H'));
+  const resumoDia = parados.length && hora >= 7 && props.getProperty('AVISO_PARADOS_DIA') !== hoje;
+  if (!novos.length && !resumoDia) return { parados: parados.length, enviado: false };
+  const to = prop_('ALERTA_EMAIL') || mailDefault_() || Session.getEffectiveUser().getEmail(); if (!to) return { parados: parados.length, enviado: false, erro: 'sem e-mail' };
+  const porPessoa = {}; parados.forEach(x => { const k = x.o.respondente || x.o.usuario || '(sem nome)'; (porPessoa[k] = porPessoa[k] || []).push(x); });
+  const linhas = []; Object.keys(porPessoa).forEach(p => { linhas.push('', p + ' — ' + porPessoa[p].length + (porPessoa[p].length === 1 ? ' registro' : ' registros') + ':');
+    porPessoa[p].forEach(x => { const h = Math.round((agora - x.quando) / 3600000); const ja = String(x.o.publicar) === 'true' ? 'já tentou enviar' : String(x.o.publicar) === 'false' ? 'ainda não mandou ao banco (app antigo)' : '';
+      linhas.push('  • ' + etiqueta_(x.o.tipo_evento) + ' · salvo em ' + Utilities.formatDate(x.quando, CONFIG.TZ, 'dd/MM HH:mm') + ' (há ' + (h < 48 ? h + ' h' : Math.round(h / 24) + ' dias') + ')' + (ja ? ' · ' + ja : '') + (novos.some(n => n.o.id === x.o.id) ? ' · NOVO' : '')); }); });
+  const asunto = 'Itaverá: ' + parados.length + (parados.length === 1 ? ' registro parado' : ' registros parados') + ' sem chegar ao banco de dados';
+  const corpo = 'Estes registros estão completos e salvos no telefone (com cópia na nuvem), mas há mais de ' + HORAS_PARADO + ' h não chegam ao banco de dados.\n' + linhas.join('\n') +
+    '\n\nO que fazer: pedir à pessoa que abra o app com sinal e deixe aberto alguns minutos (o app manda sozinho). Se continuar, ver a aba «log» ou chamar o suporte.\n\nAviso automático do servidor Itaverá (função vigiarPendentes, a cada hora).';
+  MailApp.sendEmail({ to: to, subject: asunto, body: corpo });
+  if (resumoDia) props.setProperty('AVISO_PARADOS_DIA', hoje);
+  return { parados: parados.length, novos: novos.length, enviado: true, para: to };
+}
+// Rodar UMA vez no editor (Executar › instalarAvisoPendentes): cria o gatilho de hora em hora e já faz a primeira conferência.
+function instalarAvisoPendentes() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'vigiarPendentes').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('vigiarPendentes').timeBased().everyHours(1).create();
+  const r = vigiarPendentes(); Logger.log('Aviso instalado (a cada hora). Agora: ' + JSON.stringify(r)); return r;
 }
 function idArchivo_(o) { if (o.id_json) return String(o.id_json); const m = /\/d\/([A-Za-z0-9_-]+)/.exec(String(o.url_json || '')) || /[?&]id=([A-Za-z0-9_-]+)/.exec(String(o.url_json || '')); return m ? m[1] : ''; }
 function recuperarItems_(body, u) {

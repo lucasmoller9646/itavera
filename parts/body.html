@@ -871,6 +871,11 @@
     <div class="row"><button class="btn" type="button" id="mapa-cancel">✕ Cancelar</button><button class="btn ok" type="button" id="mapa-ok">✓ OK</button></div>
   </div>
 </div>
+<div id="cam-ov" class="cam-ov hidden" role="dialog" aria-label="Câmera">
+  <video id="cam-video" playsinline muted autoplay></video>
+  <div class="cam-top"><span id="cam-msg">Abrindo a câmera…</span><button type="button" id="cam-fechar" class="cam-x" aria-label="Fechar">✕</button></div>
+  <div class="cam-bar"><button type="button" id="cam-galeria" class="cam-lat">🖼<span>Galeria</span></button><button type="button" id="cam-tirar" class="cam-shot" aria-label="Tirar foto"></button><span class="cam-lat"></span></div>
+</div>
 <div id="scanner">
   <video id="scan-video" playsinline muted autoplay></video>
   <div class="frame"></div>

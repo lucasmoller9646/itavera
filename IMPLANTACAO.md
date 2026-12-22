@@ -34,10 +34,13 @@ Antes de começar: conta Google da Itaverá, conta GitHub, este pacote descompac
 |---|---|---|
 | `usuarios` (aba da planilha) | uma linha por pessoa | Código pessoal de 6 números, módulos liberados e estado (v1.5; criada por `criarUsuarios`) |
 | `MAIL_DEFAULT` | e-mail | Recebe cada registro com PDF e JSON |
+| `ALERTA_EMAIL` (opcional) | e-mail | Recebe o aviso de registros parados (v1.8); sem ela vai para o `MAIL_DEFAULT` |
 
 Os `0000` que ficaram em `CONFIG` são só o padrão de fábrica; com as propriedades criadas eles nunca são usados.
 
 **B3. Autorizar e testar por dentro.** No seletor de função escolha `probarConfiguracion` › *Executar* › *Revisar permissões* › conta da Itaverá › (se aparecer "app não verificado": *Avançado* › *Acessar Servidor Itaverá*) › *Permitir*. No *Registro de execução* devem aparecer `Pasta: ... -> https://...` e `Planilha: ... -> https://...`. `ATENÇÃO: troque a senha` = propriedade `CLAVE_ITAVERA` não salva; `AVISO: ainda não há base_itavera.json` = falta o passo A3.
+
+**B3b. Aviso de registros parados (v1.8, uma vez).** No seletor de função escolha `instalarAvisoPendentes` › *Executar* › aceite as permissões novas (enviar e-mail e rodar em segundo plano). Ela cria o gatilho de hora em hora de `vigiarPendentes`, que manda um e-mail quando um registro completo fica mais de 6 h no telefone sem chegar ao banco. Conferir em *Acionadores* (ícone do relógio): uma linha `vigiarPendentes · De hora em hora`.
 
 **B4. Publicar como App da Web.** *Atualização (já implantado):* Implantar › Gerenciar implantações › lápis › Versão: **Nova versão** › Implantar — a URL `/exec` continua a mesma e os celulares não precisam de nada. *Primeira vez:* *Implantar* › *Nova implantação* › tipo *App da Web* › Descrição `Itavera v1.1` · **Executar como: Eu** · **Quem pode acessar: Qualquer pessoa** (obrigatório: os celulares não estão logados no Google; a proteção é a senha de 4 números) › *Implantar* › copie a **URL do app da Web** (`https://script.google.com/macros/s/AKfycb.../exec`).
 
@@ -85,7 +88,7 @@ Pages em repositório **privado** exige GitHub Pro ou Team (conta gratuita só p
 
 | O que mudou | Passos | Chega ao celular |
 |---|---|---|
-| O app | Editar `parts/*` → `python3 tools/build_app.py` → `node --check parts/_app_all.js` (opcional) → `git add . && git commit && git push` | Sozinho: em até 15 min (ou na próxima abertura), ao voltar à tela inicial |
+| O app | Editar `parts/*` → `python3 tools/build_app.py` → `node --check parts/_app_all.js` (opcional) → `git add . && git commit && git push` | Sozinho: em até 2 min (ou na próxima abertura), ao voltar à tela inicial |
 | Lotes / contagem do capataz | Novo `dados/estoque_capataz_AAAA-MM-DD.json` → `python3 tools/aplicar_estoque.py` → `python3 tools/build_app.py` → push; subir também `base_itavera.json` para a pasta do Drive | Sozinho, como o app |
 | A base de animais | `python3 tools/gen_base.py` (gera `base_itavera.json` e `parts/base.js`) → substituir `base_itavera.json` na pasta do Drive (e, se quiser, remontar e publicar o app) | Sozinho: o app pergunta a data da base ao servidor e baixa a nova (a cada abertura e a cada hora) |
 | O servidor (`.gs`) | Colar o código novo no editor › salvar › **Implantar › Gerenciar implantações › lápis › Versão: Nova versão › Implantar** | Imediato; a URL `/exec` não muda |

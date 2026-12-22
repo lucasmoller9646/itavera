@@ -319,7 +319,7 @@ async function subirRespaldos(){ if(!SESSAO) return;   // v1.5: sem login não s
   if(subiendo || !cfg.endpoint || !navigator.onLine) return; subiendo=true;
   try{ const lista=(await dbAll()).filter(necesitaRespaldo);
     for(const w of lista){ const marca=w.guardado_en||w.actualizado_en||''; const b=w.borrador||{}; const r=w.registro||{};
-      const body={tipo:'respaldo', id:w.id, estancia:ESTANCIA, tipo_evento:r.tipo_evento||b.tipo||'', estado_local:w.estado, edicion:!!w.edicion, version:w.version||0, respondente:r.respondente||b.respondente||'', actualizado_en:marca, dispositivo:dispositivoId(), app_version:APP_VERSION, wrapper:paraNube(w)};
+      const body={tipo:'respaldo', id:w.id, estancia:ESTANCIA, tipo_evento:r.tipo_evento||b.tipo||'', estado_local:w.estado, edicion:!!w.edicion, version:w.version||0, respondente:r.respondente||b.respondente||'', actualizado_en:marca, dispositivo:dispositivoId(), app_version:APP_VERSION, publicar:!!w.publicar, repetido:w.repetido?'1':'', wrapper:paraNube(w)};
       try{ const res=await fetch(cfg.endpoint,{method:'POST', body:api(body), redirect:'follow'}); const txt=await res.text(); let j={}; try{ j=JSON.parse(txt); }catch(e){} if(!res.ok||j.ok===false) throw new Error(j.error||('HTTP '+res.status));
         await enCola(async()=>{ const w2=await dbGet(w.id); if(!w2) return; const igual=(w2.guardado_en||w2.actualizado_en||'')===marca; w2.nube=Object.assign({}, w2.nube||{}, {pendiente:!igual, subido_en:new Date().toISOString(), error:null}); await dbPut(w2); });
       }catch(e){ console.warn('cópia na nuvem', w.id, e); try{ await enCola(async()=>{ const w2=await dbGet(w.id); if(w2&&w2.nube){ w2.nube.error=new Date().toISOString(); await dbPut(w2); } }); }catch(x){} } }
