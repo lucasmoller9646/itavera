@@ -178,10 +178,16 @@ let syncing=false;
 async function syncPendientes(){ if(!SESSAO) return;
   if(syncing || !cfg.endpoint || !navigator.onLine) return; syncing=true;
   try{ await procesarBorradosNube(); await subirRespaldos();
-    const todos=await dbAll(); const all=todos.filter(w=>w.publicar && w.estado!=='enviado' && w.estado!=='borrador'); for(const w of all){ try{ const files=await buildFiles(w); await postToEndpoint(w,files); await markEnvio(w.id,'servidor'); }catch(e){ console.warn('sync',w.id,e); if(/clave|contrase|senha/i.test(String(e.message||e))){ await enCola(async()=>{ const w2=await dbGet(w.id); if(w2){ w2.publicar=false; w2.clave=null; logEntry(w2,'senha recusada pelo servidor', String(e.message||e)); await dbPut(w2); } }); } } }
+    const todos=await dbAll(); const all=todos.filter(w=>w.publicar && w.estado!=='enviado' && w.estado!=='borrador').sort((x,y)=>String(x.creado_en||'').localeCompare(String(y.creado_en||''))); envioFila={total:all.length, feitos:0}; if(all.length) await segurarTela(true); for(const w of all){ pintarEnvioFila(); try{ const files=await buildFiles(w); await postToEndpoint(w,files); await markEnvio(w.id,'servidor'); envioFila.feitos++; }catch(e){ console.warn('sync',w.id,e); if(/clave|contrase|senha/i.test(String(e.message||e))){ await enCola(async()=>{ const w2=await dbGet(w.id); if(w2){ w2.publicar=false; w2.clave=null; logEntry(w2,'senha recusada pelo servidor', String(e.message||e)); await dbPut(w2); } }); } } }
     for(const w of todos.filter(w=>w.estado==='borrador' && w.borrador_db && w.borrador_db.pendiente)){ await enviarBorradorBD(w.id); } }
-  finally{ syncing=false; renderHome(); }
+  finally{ syncing=false; envioFila=null; segurarTela(false); pintarEnvioFila(); renderHome(); }
 }
+/* v1.8: enquanto há registros indo ao banco, a tela fica acesa (o Android não põe o app em segundo plano) e o início mostra quantos faltam */
+let envioFila=null, telaLock=null;
+async function segurarTela(on){ try{ if(on){ if(!telaLock && navigator.wakeLock && document.visibilityState==='visible'){ telaLock=await navigator.wakeLock.request('screen'); telaLock.addEventListener('release',()=>{ telaLock=null; }); } } else if(telaLock){ const l=telaLock; telaLock=null; await l.release(); } }catch(e){ telaLock=null; } }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && envioFila) segurarTela(true); });
+function pintarEnvioFila(){ const el=$('sync-estado'); if(!el) return; if(!envioFila || !envioFila.total){ if(typeof pintarSync==='function') pintarSync(); return; }
+  const falta=envioFila.total-envioFila.feitos; el.textContent='⟳ Enviando ao banco: '+(falta===1?'falta 1 registro':'faltam '+falta+' registros')+' · deixe o app aberto'; el.className='sync-estado'; }
 /* teclado numérico: 4 números, envia-se sozinho ao completar; com sinal, o servidor verifica antes de fechar */
 const PIN_LARGO=4;
 function pedirPin(opc){ return new Promise(res=>{ const m=$('pwd-modal'), err=$('pwd-err'), pad=$('pin-pad'), dots=$('pin-dots').children; let v='', ocupado=false;
@@ -254,10 +260,11 @@ async function renderHome(){
   const list=$('home-list'); list.innerHTML='';
   const localIds=new Set(all.map(w=>w.id)); const naNuvem=(typeof nubeSolo!=='undefined'&&SESSAO)?nubeSolo.filter(x=>!localIds.has(x.id)).length:0;
   $('home-empty').style.display = (all.length||naNuvem)?'none':'block'; $('home-tools').style.display = 'flex'; $('home-hint').style.display = all.length?'':'none';
-  const regs=all; const cola=regs.filter(w=>w.publicar && w.estado!=='enviado' && w.estado!=='borrador').length, sin=regs.filter(w=>!w.publicar && w.estado!=='enviado' && w.estado!=='borrador').length, bor=regs.filter(w=>w.estado==='borrador').length; const pm=$('pend-msg'); const partes=[];
+  const regs=all; const cola=regs.filter(w=>w.publicar && w.estado!=='enviado' && w.estado!=='borrador').length, sin=regs.filter(w=>!w.publicar && !w.repetido && w.estado!=='enviado' && w.estado!=='borrador').length, rep=regs.filter(w=>!w.publicar && w.repetido && w.estado!=='enviado' && w.estado!=='borrador').length, bor=regs.filter(w=>w.estado==='borrador').length; const pm=$('pend-msg'); const partes=[];
   if(bor) partes.push(bor+(bor===1?' rascunho':' rascunhos'));
-  if(cola) partes.push(cola+(cola===1?' registro na fila':' registros na fila')+' (publica-se sozinho ao ter sinal)');
+  if(cola) partes.push(cola+(cola===1?' registro na fila':' registros na fila')+' (vai sozinho ao banco com sinal e o app aberto)');
   if(sin) partes.push(sin+(sin===1?' registro só neste telefone (abra e toque «Salvar no banco de dados»)':' registros só neste telefone (abra cada um e toque «Salvar no banco de dados»)'));
+  if(rep) partes.push(rep+(rep===1?' provável repetido (não vai ao banco; abra só se foi outra aplicação)':' prováveis repetidos (não vão ao banco; abra só se foi outra aplicação)'));
   if(partes.length){ pm.classList.remove('hidden'); pm.textContent=partes.join(' · ')+'.'; } else pm.classList.add('hidden');
   all.forEach(w=>{ const b=document.createElement('button');
     if(w.estado==='borrador'){ const s=w.borrador||{}; b.className='item'+(s.tipo?' tipo-'+s.tipo:''); const bdb=w.borrador_db||null; b.innerHTML='<div class="main"><b></b><span></span></div><span class="badge draft">'+(bdb&&bdb.enviado_en?'Rascunho · no banco':bdb&&bdb.pendiente?'Rascunho · por enviar':'Rascunho')+'</span>'; b.querySelector('b').textContent=(s.tipo?TIPO_LABEL[s.tipo]:'Sem tipo'); b.querySelector('span').textContent='salvo '+fmtDT(w.actualizado_en||w.creado_en)+(s.fecha?' · evento '+fmtDate(s.fecha):'')+(s.respondente&&SESSAO&&s.respondente!==SESSAO.nome?' · de '+s.respondente:''); b.addEventListener('click',()=>openDraft(w)); list.appendChild(envolverSwipe(b, w)); return; }

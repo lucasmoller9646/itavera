@@ -15,7 +15,7 @@ function noBajar(){ try{ return JSON.parse(localStorage.getItem(NO_BAJAR_KEY)||'
 function marcarNoBajar(id){ const l=noBajar(); if(!l.includes(id)){ l.push(id); try{ localStorage.setItem(NO_BAJAR_KEY, JSON.stringify(l.slice(-500))); }catch(e){} } }
 function desmarcarNoBajar(id){ try{ localStorage.setItem(NO_BAJAR_KEY, JSON.stringify(noBajar().filter(x=>x!==id))); }catch(e){} }
 function souEu(c){ if(!SESSAO) return false; if(c.usuario) return c.usuario===SESSAO.usuario; return !!c.respondente && c.respondente===SESSAO.nome; }
-function pintarSync(){ const el=$('sync-estado'); if(!el) return;
+function pintarSync(){ const el=$('sync-estado'); if(!el) return; if(typeof envioFila!=='undefined' && envioFila && envioFila.total){ pintarEnvioFila(); return; }
   el.textContent = !SESSAO ? '☁ Entre com o seu código para sincronizar' : sincronizando ? '⟳ Sincronizando…' : !navigator.onLine ? '☁ Sem sinal: sincroniza quando a conexão voltar' : syncError ? '⚠ Não foi possível sincronizar ('+syncError+')' : ultimaSync ? '✓ Sincronizado com a nuvem às '+hhmm(ultimaSync) : '☁ Sincroniza a cada minuto';
   el.className='sync-estado'+(syncError?' bad':ultimaSync&&!sincronizando?' ok':''); }
 function sincronizar(){ if(!SESSAO || !navigator.onLine || !cfg.endpoint){ pintarSync(); return Promise.resolve(false); } if(sincronizando) return sincronizando;
@@ -37,14 +37,16 @@ async function bajarNube(){ if(!SESSAO) return;
     if((Number(x.version)||1) >= (Number(l.version)||1)){ try{ const w2=await markEnvio(l.id,'servidor','confirmado ao sincronizar: o banco já tinha a versão '+(Number(x.version)||1)); if(w2) locales.set(l.id,w2); }catch(e){ console.warn('confirmar',l.id,e); } } }
   (j.registros||[]).forEach(x=>{ if(/^RASCUNHO/i.test(String(x.estado_registro||''))) return; porId.set(x.id,{id:x.id, fuente:'registro', version:Number(x.version)||1, usuario:x.usuario||'', respondente:x.respondente||'', tipo_evento:x.tipo_evento, fecha:x.fecha_evento||'', marca:String(x.actualizado||'')}); });
   (j.respaldos||[]).forEach(x=>{ const v=Number(x.version)||0; const p=porId.get(x.id); if(p && (p.version>v || (p.version===v && !x.edicion))) return; porId.set(x.id,{id:x.id, fuente:'respaldo', version:v, usuario:x.usuario||(p&&p.usuario)||'', respondente:x.respondente||(p&&p.respondente)||'', tipo_evento:x.tipo_evento, fecha:(p&&p.fecha)||'', marca:String(x.actualizado_en||''), estado_local:x.estado_local, edicion:!!x.edicion}); });
-  const bajar=[], solo=[]; const limite=new Date(Date.now()-90*86400000).toISOString().slice(0,10);
+  const bajar=[], solo=[]; const limite=new Date(Date.now()-90*86400000).toISOString().slice(0,10), limEquipe=new Date(Date.now()-60*86400000).toISOString().slice(0,10);
   porId.forEach(c=>{ const l=locales.get(c.id);
     if(l){ if((l.nube&&l.nube.pendiente) || (formActivo()&&formId===c.id)) return; const lv=Number(l.version)||0;
       if(c.version>lv || (c.fuente==='respaldo' && c.version===lv && c.marca && c.marca>String(l.guardado_en||l.actualizado_en||''))) bajar.push(c); return; }
-    if(!nb.has(c.id) && souEu(c)) bajar.push(c); else if(String(c.fecha||c.marca||'').slice(0,10)>=limite || !(c.fecha||c.marca)) solo.push(c); });
+    // v1.8: além do que é da própria pessoa, traz sozinho os registros da equipe que já estão no banco (últimos 60 dias),
+    // para aparecerem na lista junto com os seus, na ordem das datas. Rascunhos dos outros continuam em «Na nuvem · da equipe».
+    if(!nb.has(c.id) && (souEu(c) || (c.fuente==='registro' && String(c.fecha||c.marca||'').slice(0,10)>=limEquipe))) bajar.push(c); else if(String(c.fecha||c.marca||'').slice(0,10)>=limite || !(c.fecha||c.marca)) solo.push(c); });
   nubeSolo=solo.map(c=>({id:c.id, fuente:c.fuente, version:c.version, tipo_evento:c.tipo_evento, fecha:c.fecha, respondente:c.respondente, usuario:c.usuario, estado_local:c.estado_local||null, edicion:!!c.edicion, marca:c.marca})).sort((x,y)=>String(y.fecha||y.marca).localeCompare(String(x.fecha||x.marca)));
   try{ localStorage.setItem(NUBE_LISTA_KEY, JSON.stringify(nubeSolo.slice(0,300))); }catch(e){}
-  const lote=bajar.slice(0,12); let n=0; for(let i=0;i<lote.length;i+=3){ const items=await traerItems(lote.slice(i,i+3)); for(const it of items){ try{ if(await guardarDeNube(it)) n++; }catch(e){ console.warn('baixar',it&&it.id,e); } } }
+  bajar.sort((x,y)=>(souEu(y)-souEu(x)) || String(y.fecha||y.marca).localeCompare(String(x.fecha||x.marca))); const lote=bajar.slice(0,18); let n=0; for(let i=0;i<lote.length;i+=3){ const items=await traerItems(lote.slice(i,i+3)); for(const it of items){ try{ if(await guardarDeNube(it)) n++; }catch(e){ console.warn('baixar',it&&it.id,e); } } }
   if(n){ try{ await recomputarEstado(); }catch(e){} }
   return n; }
 async function bajarYAbrir(x){ if(!navigator.onLine){ toast('Sem sinal: para trazer da nuvem é preciso conexão.'); return; } if(!SESSAO){ exigirLogin('Para ver os registros da equipe, entre com o seu código.'); return; } toast('Trazendo da nuvem…');
